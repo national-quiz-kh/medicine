@@ -43,13 +43,13 @@
 
     <meta property="og:title" content="National General Medicine Quiz">
     <meta property="og:description" content="ព្យាយាម ធ្វើតេស្តសាកល្បង និងហ្វឹកហាត់ការចងចាំរបស់អ្នកឲ្យកាន់តែឆាប់ចាំ (General Medicine).">
-    <meta property="og:image" content="https://raw.githubusercontent.com/national-quiz-kh/medicine/refs/heads/main/MD%20Picture%20Crawling.png">
+    <meta property="og:image" content="https://github.com/national-quiz-kh/midwifery/blob/main/web%20crawling.png?raw=true">
 
     <link rel="icon" href="https://raw.githubusercontent.com/chamroeunchet-blip/icon/refs/heads/main/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Firebase SDK សម្រាប់ជាស្ពានចម្លងទិន្នន័យស្វ័យប្រវត្តិនៅខាងក្រោយ -->
+    <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
@@ -66,7 +66,8 @@
         -webkit-user-select: none;
         user-select: none;
       }
-      input, select { user-select: text; -webkit-user-select: text; }
+      input, select, textarea { user-select: text; -webkit-user-select: text; }
+      .selectable-q-text { user-select: text; -webkit-user-select: text; }
 
       body::before {
         content: "";
@@ -81,7 +82,7 @@
         filter: blur(2.5px); 
       }
 
-      /* SPLASH SCREEN STYLES */
+      /* SPLASH SCREEN */
       #splash-screen {
         position: fixed;
         inset: 0;
@@ -179,7 +180,7 @@
       .social img { width: 27px; height: 27px; object-fit: cover; }
       .social small { display: block; font-size: 12px; color: #374151; margin-top: 6px; }
 
-      /* VIEWER (QUIZ CONTAINER) */
+      /* VIEWER */
       #viewer {
         display: none;
         position: fixed;
@@ -212,7 +213,7 @@
       }
       @media (hover: hover) and (pointer: fine) { #fullscreenBtn { display: flex; } }
 
-      /* EXAM FOCUS MODE (លាក់ Menu Bar & ក្បាលទំព័រក្នុង Game Mode) */
+      /* FULL SCREEN FOCUS MODE (Lesson, Game, Checklist) */
       body.exam-focus-mode #top-black-bar,
       body.exam-focus-mode #home-main-btn,
       body.exam-focus-mode #fullscreenBtn,
@@ -221,28 +222,110 @@
       body.exam-focus-mode #main-tabs-nav {
           display: none !important;
       }
-      body.exam-focus-mode #viewer {
-          padding-top: 0 !important;
-      }
-      body.exam-focus-mode #sidebar-tracker {
-          padding-top: 0 !important;
-      }
-      body.exam-focus-mode #section-quiz {
+      body.exam-focus-mode #viewer { padding-top: 0 !important; }
+      body.exam-focus-mode #sidebar-tracker { padding-top: 0 !important; }
+      body.exam-focus-mode #section-lesson,
+      body.exam-focus-mode #section-quiz,
+      body.exam-focus-mode #section-checklist {
           border-radius: 0.75rem;
           box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
           border: 1px solid #e2e8f0;
       }
-      body.exam-focus-mode #btn-exit-exam-focus {
-          display: inline-flex !important;
-      }
-      body.exam-focus-mode #btn-mobile-sidebar-exam {
-          display: inline-flex;
-      }
+      body.exam-focus-mode .btn-exit-focus-mode { display: inline-flex !important; }
+      body.exam-focus-mode .btn-mobile-sidebar-focus { display: inline-flex; }
       @media (min-width: 768px) {
-          body.exam-focus-mode #btn-mobile-sidebar-exam {
-              display: none !important;
-          }
+          body.exam-focus-mode .btn-mobile-sidebar-focus { display: none !important; }
       }
+
+      /* LIVE 3-BAR PROGRESS HUD (TOP-RIGHT + AUTO-MINIMIZE RIPPLE DOT) */
+      #live-progress-hud {
+          position: fixed;
+          top: 42px;
+          right: 14px;
+          z-index: 1800;
+          width: 245px;
+          max-width: calc(100vw - 28px);
+          background: rgba(255, 255, 255, 0.96);
+          backdrop-filter: blur(8px);
+          border: 1px solid #cbd5e1;
+          border-radius: 12px;
+          box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+          transition: width 0.3s ease, height 0.3s ease, border-radius 0.3s ease, background 0.3s ease;
+      }
+      body.exam-focus-mode #live-progress-hud { top: 10px; }
+
+      #live-progress-hud.hud-minimized:not(.hidden) {
+          width: 28px !important;
+          height: 28px !important;
+          padding: 0 !important;
+          border-radius: 9999px !important;
+          background: #10b981 !important;
+          border: 2px solid #ffffff !important;
+          box-shadow: 0 3px 10px rgba(16, 185, 129, 0.45);
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: visible;
+      }
+      #live-progress-hud.hud-minimized #hud-expanded-view {
+          display: none !important;
+      }
+      #live-progress-hud:not(.hud-minimized) #hud-dot-view {
+          display: none !important;
+      }
+      #live-progress-hud.hud-minimized::before,
+      #live-progress-hud.hud-minimized::after {
+          content: "";
+          position: absolute;
+          inset: -2px;
+          border-radius: 9999px;
+          border: 2px solid rgba(16, 185, 129, 0.55);
+          animation: hudSoftWave 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+          pointer-events: none;
+      }
+      #live-progress-hud.hud-minimized::after {
+          animation-delay: 1.2s;
+      }
+      @keyframes hudSoftWave {
+          0% { transform: scale(1); opacity: 0.65; }
+          100% { transform: scale(2.15); opacity: 0; }
+      }
+
+      .hud-mini-bar-track {
+          width: 100%; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 3px;
+      }
+      .hud-mini-bar-fill {
+          height: 100%; border-radius: 999px; transition: width 0.5s ease; position: relative; overflow: hidden;
+      }
+      .hud-mini-bar-fill::after {
+          content: ""; position: absolute; inset: 0;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+          animation: shimmerSlide 1.8s infinite;
+      }
+      @keyframes shimmerSlide {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+      }
+
+      /* AI KEYWORDS HIGHLIGHT (ពណ៌លឿង) & USER HIGHLIGHT (ពណ៌បៃតង) */
+      mark.kw-highlight {
+          background-color: #fef08a;
+          color: #713f12;
+          padding: 1px 4px;
+          border-radius: 4px;
+          font-weight: 600;
+          box-shadow: 0 1px 0 rgba(202, 138, 4, 0.35);
+      }
+      mark.user-highlight {
+          background-color: #bbf7d0;
+          color: #14532d;
+          padding: 1px 4px;
+          border-radius: 4px;
+          border-bottom: 2px solid #16a34a;
+      }
+      .access-toggle-checkbox:checked + .access-toggle-bg { background-color: #059669; }
+      .access-toggle-checkbox:checked + .access-toggle-bg .access-toggle-dot { transform: translateX(1.25rem); }
 
       /* PWA BANNER */
       .pwa-install-banner {
@@ -255,7 +338,7 @@
 
       /* QUIZ APP SPECIFIC STYLES */
       .correct-answer-highlight { background-color: #d1fae5; border-left: 4px solid #059669; }
-      .checklist-item { scroll-margin-top: 2rem; }
+      .checklist-item { scroll-margin-top: 4.5rem; }
       input:checked ~ #bg-toggle-q, input:checked ~ #bg-toggle-a, input:checked ~ #bg-toggle-auto, input:checked ~ #bg-toggle-cal-popup, input:checked ~ #bg-toggle-batch { background-color: #059669; }
       input:checked ~ #dot-toggle-q, input:checked ~ #dot-toggle-a, input:checked ~ #dot-toggle-auto, input:checked ~ #dot-toggle-cal-popup, input:checked ~ #dot-toggle-batch { transform: translateX(1.25rem); }
       .custom-scrollbar::-webkit-scrollbar { width: 6px; }
@@ -263,13 +346,11 @@
       .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
       .module-btn.active { background-color: #059669; color: white; border-color: #059669; }
 
-      /* ========================================================= */
-      /* 3D ANIMATED CHARGING BATTERY STYLES                       */
-      /* ========================================================= */
+      /* 3D ANIMATED CHARGING BATTERY + BOTTOM LOADING BAR */
       .battery-card-box {
           background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
           border-radius: 20px;
-          padding: 18px 22px;
+          padding: 16px 20px;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -280,103 +361,65 @@
           overflow: hidden;
       }
       .battery-cap {
-          width: 44px;
-          height: 12px;
+          width: 44px; height: 11px;
           background: linear-gradient(90deg, #94a3b8 0%, #f8fafc 50%, #64748b 100%);
-          border-radius: 6px 6px 0 0;
-          margin-bottom: -2px;
-          z-index: 2;
+          border-radius: 6px 6px 0 0; margin-bottom: -2px; z-index: 2;
           box-shadow: 0 -2px 8px rgba(255,255,255,0.2);
       }
       .battery-shell {
-          width: 118px;
-          height: 205px;
+          width: 112px; height: 185px;
           background: linear-gradient(90deg, #0f172a 0%, #334155 32%, #1e293b 70%, #090d16 100%);
           border: 3px solid rgba(226, 232, 240, 0.85);
-          border-radius: 18px;
-          padding: 7px;
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          justify-content: flex-end;
-          overflow: hidden;
+          border-radius: 18px; padding: 6px; position: relative;
+          display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
           transition: box-shadow 0.5s ease, border-color 0.5s ease;
       }
       .battery-shell::before {
-          content: "";
-          position: absolute;
-          top: 0; bottom: 0; left: 16%; width: 22%;
+          content: ""; position: absolute; top: 0; bottom: 0; left: 16%; width: 22%;
           background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.18), rgba(255,255,255,0.02));
-          z-index: 6;
-          pointer-events: none;
+          z-index: 6; pointer-events: none;
       }
       .battery-liquid {
-          width: 100%;
-          height: 0%;
-          border-radius: 11px;
-          position: relative;
+          width: 100%; height: 0%; border-radius: 11px; position: relative;
           transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.5s ease, box-shadow 0.5s ease;
-          z-index: 2;
-          overflow: hidden;
+          z-index: 2; overflow: hidden;
       }
       .battery-liquid::after {
-          content: "";
-          position: absolute;
-          inset: -40px 0 0 0;
-          background-image: repeating-linear-gradient(
-              0deg,
-              rgba(255, 255, 255, 0.28) 0px,
-              rgba(255, 255, 255, 0.28) 10px,
-              transparent 10px,
-              transparent 22px
-          );
+          content: ""; position: absolute; inset: -40px 0 0 0;
+          background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.28) 0px, rgba(255,255,255,0.28) 10px, transparent 10px, transparent 22px);
           animation: chargeBarsFlow 1.4s linear infinite;
       }
       .battery-charging-wave {
-          position: absolute;
-          left: 0; right: 0; bottom: 0;
-          height: 100%;
+          position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
           background: linear-gradient(0deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
-          background-size: 100% 60px;
-          animation: chargePulseUp 1.8s ease-in-out infinite;
-          z-index: 3;
-          pointer-events: none;
+          background-size: 100% 60px; animation: chargePulseUp 1.8s ease-in-out infinite;
+          z-index: 3; pointer-events: none;
       }
-      @keyframes chargeBarsFlow {
-          0% { transform: translateY(22px); }
-          100% { transform: translateY(0px); }
-      }
-      @keyframes chargePulseUp {
-          0% { transform: translateY(100%); opacity: 0; }
-          50% { opacity: 0.75; }
-          100% { transform: translateY(-100%); opacity: 0; }
-      }
+      @keyframes chargeBarsFlow { 0% { transform: translateY(22px); } 100% { transform: translateY(0px); } }
+      @keyframes chargePulseUp { 0% { transform: translateY(100%); opacity: 0; } 50% { opacity: 0.75; } 100% { transform: translateY(-100%); opacity: 0; } }
       .battery-bolt-wrap {
-          position: absolute;
-          inset: 0;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          z-index: 8;
-          pointer-events: none;
+          position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          z-index: 8; pointer-events: none;
       }
-      .battery-bolt-svg {
-          width: 48px;
-          height: 68px;
-          animation: boltGlowPulse 1.5s infinite ease-in-out;
-      }
+      .battery-bolt-svg { width: 44px; height: 62px; animation: boltGlowPulse 1.5s infinite ease-in-out; }
       @keyframes boltGlowPulse {
           0%, 100% { transform: scale(0.94); filter: drop-shadow(0 0 8px currentColor); opacity: 0.9; }
           50% { transform: scale(1.08); filter: drop-shadow(0 0 18px currentColor); opacity: 1; }
       }
-      .battery-pct-badge {
-          font-size: 1.45rem;
-          font-weight: 900;
-          color: #ffffff;
-          text-shadow: 0 2px 8px rgba(0,0,0,0.85);
-          margin-top: 2px;
+      .battery-pct-badge { font-size: 1.35rem; font-weight: 900; color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,0.85); margin-top: 2px; }
+      .battery-bottom-loader-track {
+          width: 100%; height: 12px; background: rgba(255,255,255,0.14); border-radius: 999px;
+          overflow: hidden; border: 1px solid rgba(255,255,255,0.22); position: relative;
       }
+      .battery-bottom-loader-fill {
+          height: 100%; border-radius: 999px; transition: width 0.6s ease, background 0.5s ease; position: relative; overflow: hidden;
+      }
+      .battery-bottom-loader-fill::after {
+          content: ""; position: absolute; inset: 0;
+          background-image: linear-gradient(45deg, rgba(255,255,255,0.32) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0.32) 75%, transparent 75%, transparent);
+          background-size: 20px 20px; animation: stripeMove 1s linear infinite;
+      }
+      @keyframes stripeMove { 0% { background-position: 0 0; } 100% { background-position: 20px 0; } }
     </style>
 </head>
 <body>
@@ -450,11 +493,57 @@
   <div id="approvalOverlay" style="display:none"></div>
 
   <!-- ========================================================= -->
-  <!-- VIEWER: ផ្ទុកកម្មវិធី QUIZ វេជ្ជសាស្ត្រទូទៅ (GENERAL MEDICINE)   -->
+  <!-- VIEWER: កម្មវិធី QUIZ វេជ្ជសាស្ត្រទូទៅ (GENERAL MEDICINE)    -->
   <!-- ========================================================= -->
   <div id="viewer" class="pt-9">
+    <!-- របារ Loading ៣ កម្រិតនៅផ្នែកខាងលើខាងស្តាំ (Auto-Minimize ជាចំណុចមូលតូចមានរលក) -->
+    <div id="live-progress-hud" onclick="handleHudContainerClick(event)" class="hidden hud-minimized p-2.5 text-xs" title="ចុចដើម្បីមើលវឌ្ឍនភាពសិក្សា">
+        <div id="hud-dot-view" class="w-full h-full flex items-center justify-center text-white text-[10px]">
+            <i class="fa-solid fa-chart-simple"></i>
+        </div>
+        <div id="hud-expanded-view">
+            <div class="flex justify-between items-center pb-1.5 mb-1.5 border-b border-slate-200">
+                <span class="font-bold text-slate-700 flex items-center gap-1.5">
+                    <i class="fa-solid fa-chart-simple text-emerald-600"></i> វឌ្ឍនភាពសិក្សា
+                </span>
+                <button onclick="minimizeLiveHud(event)" id="hud-collapse-btn" class="text-slate-500 hover:text-slate-800 px-1.5 py-0.5 rounded bg-slate-100 text-[11px] font-bold" title="បង្រួមទុក">
+                    <i class="fa-solid fa-minus"></i>
+                </button>
+            </div>
+            <div id="live-hud-body" class="space-y-2">
+                <div>
+                    <div class="flex justify-between text-[11px] font-bold text-slate-700">
+                        <span>ថ្ងៃនេះ (Day):</span>
+                        <span id="hud-day-text" class="text-emerald-700">ធ្វើ 0 | សល់ 0</span>
+                    </div>
+                    <div class="hud-mini-bar-track">
+                        <div id="hud-day-bar" class="hud-mini-bar-fill bg-emerald-500" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-[11px] font-bold text-slate-700">
+                        <span id="hud-part-label">ផ្នែក Basic:</span>
+                        <span id="hud-part-text" class="text-sky-700">ធ្វើ 0 | សល់ 0</span>
+                    </div>
+                    <div class="hud-mini-bar-track">
+                        <div id="hud-part-bar" class="hud-mini-bar-fill bg-sky-500" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-[11px] font-bold text-slate-700">
+                        <span>សរុប (All):</span>
+                        <span id="hud-all-text" class="text-amber-700">ធ្វើ 0 | សល់ 0</span>
+                    </div>
+                    <div class="hud-mini-bar-track">
+                        <div id="hud-all-bar" class="hud-mini-bar-fill bg-amber-500" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="text-slate-800 bg-slate-100 h-full overflow-hidden flex">
-        <!-- Sidebar Tracker -->
+        <!-- Sidebar Tracker & Public Share Note / My Note -->
         <aside id="sidebar-tracker" class="fixed inset-y-0 left-0 z-40 w-72 bg-white border-r border-slate-200 shadow-2xl md:shadow-none transform -translate-x-full md:relative md:translate-x-0 transition-transform duration-300 flex flex-col pt-9 md:pt-0">
             <div class="p-4 border-b flex justify-between items-center bg-slate-50">
                 <h2 class="font-bold text-lg text-emerald-800 flex items-center gap-2">
@@ -465,6 +554,26 @@
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
+
+            <div class="p-3 bg-gradient-to-r from-indigo-50 to-sky-50 border-b border-indigo-100 space-y-2 shrink-0">
+                <div class="flex gap-2">
+                    <button onclick="openPublicNotesModal('browse')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2 px-3 rounded-lg shadow-sm flex items-center justify-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-earth-asia"></i> Public Share Note
+                    </button>
+                    <button onclick="openPublicNotesModal('requests')" class="relative bg-white hover:bg-amber-50 text-amber-600 border border-amber-300 px-3 py-2 rounded-lg shadow-sm flex items-center justify-center transition-colors" title="ដំណឹងស្នើសុំ Note">
+                        <i class="fa-solid fa-bell text-sm"></i>
+                        <span id="sidebar-bell-badge" class="hidden absolute -top-1.5 -right-1.5 bg-rose-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center shadow">0</span>
+                    </button>
+                </div>
+                <div class="bg-white p-2 rounded-lg border border-slate-200 space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600">
+                        <span><i class="fa-solid fa-pen-nib text-emerald-600 mr-1"></i> គម្រូ My Note៖</span>
+                        <button onclick="renameActiveNoteTemplate()" class="text-sky-600 hover:text-sky-800 underline">✏️ Rename</button>
+                    </div>
+                    <select id="sidebar-note-template-select" onchange="switchNoteTemplate(this.value)" class="w-full text-xs font-bold text-slate-700 border border-slate-300 rounded px-2 py-1.5 bg-slate-50"></select>
+                </div>
+            </div>
+
             <div class="p-4 bg-white text-xs text-slate-600 flex flex-col gap-2.5 border-b shrink-0 shadow-sm z-10">
                 <div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full border border-slate-300 bg-white shadow-sm"></div> មិនទាន់ឆ្លើយ (Unanswered)</div>
                 <div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full border-2 border-sky-400 bg-sky-100 shadow-sm"></div> កំពុងឆ្លើយ (Current)</div>
@@ -476,9 +585,9 @@
 
         <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/40 z-30 hidden md:hidden backdrop-blur-sm transition-opacity" onclick="toggleSidebar()"></div>
 
-        <!-- Main Quiz Content -->
+        <!-- Main Content -->
         <main class="flex-1 h-full overflow-y-auto relative custom-scrollbar scroll-smooth">
-            <div class="max-w-4xl mx-auto p-4 md:p-6 pb-24">
+            <div class="max-w-4xl mx-auto p-4 md:p-6 pb-28">
                 <header id="main-app-header" class="text-center mb-6 relative flex items-center justify-center flex-col">
                     <div class="w-full flex justify-between items-center mb-4 md:hidden">
                         <button onclick="toggleSidebar()" class="p-2 text-slate-600 hover:bg-slate-200 rounded-md bg-white shadow-sm border border-slate-200">
@@ -500,7 +609,6 @@
                         <button onclick="switchModule('ALL')" id="mod-ALL" class="module-btn flex-1 min-w-[120px] py-2 px-3 bg-gradient-to-r from-emerald-500 to-teal-500 border border-transparent rounded-md text-sm font-bold text-white hover:from-emerald-600 hover:to-teal-600 transition-colors shadow-md">Quiz រួម (All)</button>
                     </div>
 
-                    <!-- របារបង្ហាញផែនការសិក្សាប្រចាំថ្ងៃ សង្ខេប -->
                     <div id="daily-goal-banner" class="w-full mt-2 bg-gradient-to-r from-sky-50 to-emerald-50 border border-emerald-200 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 text-xs md:text-sm shadow-sm hidden">
                         <div class="flex items-center gap-2 font-bold text-emerald-800">
                             <i class="fa-solid fa-calendar-check text-emerald-600 text-base"></i>
@@ -522,10 +630,29 @@
                 </div>
 
                 <!-- 1. Lesson Section -->
-                <div id="section-lesson" class="bg-white p-6 rounded-b-lg shadow-sm">
-                    <div class="flex justify-between items-center mb-6 border-b pb-4 flex-wrap gap-4">
-                        <h2 class="text-xl font-bold text-slate-800" id="lesson-title">មេរៀន Basic</h2>
-                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">ចម្លើយត្រូវមានពណ៌បៃតង</span>
+                <div id="section-lesson" class="bg-white p-6 rounded-b-lg shadow-sm relative">
+                    <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-sm py-3 mb-5 border-b flex flex-wrap justify-between items-center gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="toggleSidebar()" class="btn-mobile-sidebar-focus hidden p-2 text-slate-600 hover:bg-slate-200 rounded-md bg-slate-100 border border-slate-200 items-center justify-center" title="លំដាប់សំណួរ">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                            </button>
+                            <h2 class="text-lg md:text-xl font-bold text-slate-800" id="lesson-title">មេរៀន Basic</h2>
+                        </div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button onclick="toggleKeywordsHighlight()" id="btn-keywords-lesson" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold border transition-all flex items-center gap-1.5 shadow-sm bg-yellow-100 text-amber-900 border-yellow-400">
+                                🔑 AI Keywords: <span id="kw-status-lesson">ON</span>
+                            </button>
+                            <button onclick="openPublicNotesModal('browse')" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold border bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200 flex items-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-share-nodes"></i> Share Note
+                            </button>
+                            <button onclick="openPublicNotesModal('requests')" class="relative px-2.5 py-1.5 rounded-lg text-xs md:text-sm font-bold border bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-300 flex items-center gap-1 shadow-sm" title="ដំណឹងស្នើសុំ Note">
+                                <i class="fa-solid fa-bell"></i>
+                                <span id="lesson-bell-badge" class="hidden absolute -top-1.5 -right-1.5 bg-rose-600 text-white text-[10px] font-bold px-1.5 rounded-full">0</span>
+                            </button>
+                            <button onclick="setExamFocusMode(false)" class="btn-exit-focus-mode hidden items-center justify-center w-9 h-9 rounded-md bg-slate-200 hover:bg-rose-500 hover:text-white text-slate-700 font-bold text-base transition-colors border border-slate-300 shadow-sm" title="បង្ហាញម៉ឺនុយ និងក្បាលទំព័រឡើងវិញ (Unhide)">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
                     </div>
                     <div id="lesson-container" class="space-y-8"></div>
                 </div>
@@ -534,8 +661,7 @@
                 <div id="section-quiz" class="bg-white p-6 rounded-b-lg shadow-sm hidden">
                     <div class="flex flex-wrap justify-between items-center mb-6 border-b pb-4 gap-3">
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <!-- ប៊ូតុងបើក Sidebar លើទូរស័ព្ទ ពេលលាក់ក្បាលទំព័រ -->
-                            <button id="btn-mobile-sidebar-exam" onclick="toggleSidebar()" class="hidden p-2 text-slate-600 hover:bg-slate-200 rounded-md bg-slate-100 border border-slate-200 items-center justify-center" title="លំដាប់សំណួរ">
+                            <button onclick="toggleSidebar()" class="btn-mobile-sidebar-focus hidden p-2 text-slate-600 hover:bg-slate-200 rounded-md bg-slate-100 border border-slate-200 items-center justify-center" title="លំដាប់សំណួរ">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                             </button>
                             <span id="question-tracker" class="font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-md shadow-inner text-sm">សំណួរទី 1</span>
@@ -544,30 +670,38 @@
                                 <i class="fa-regular fa-clock"></i> <span id="quiz-timer-text">00:00</span>
                             </span>
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button onclick="toggleKeywordsHighlight()" id="btn-keywords-quiz" class="px-2.5 py-2 rounded-md text-xs font-bold border transition-all flex items-center gap-1 shadow-sm bg-yellow-100 text-amber-900 border-yellow-400" title="បើក/បិទ AI Keywords">
+                                🔑 <span id="kw-status-quiz">ON</span>
+                            </button>
                             <button onclick="openSettings()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-md text-sm font-bold border border-slate-200">កំណត់</button>
                             <button onclick="promptRestart()" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-md text-sm font-bold border border-red-100">ចាប់ផ្តើមថ្មី</button>
-                            <!-- ប៊ូតុង X សម្រាប់ Unhide Menu Bar & ក្បាលទំព័រឡើងវិញ -->
-                            <button id="btn-exit-exam-focus" onclick="setExamFocusMode(false)" class="hidden items-center justify-center w-9 h-9 rounded-md bg-slate-200 hover:bg-rose-500 hover:text-white text-slate-700 font-bold text-base transition-colors border border-slate-300 shadow-sm" title="បង្ហាញម៉ឺនុយ និងក្បាលទំព័រឡើងវិញ (Unhide)">
+                            <button onclick="setExamFocusMode(false)" class="btn-exit-focus-mode hidden items-center justify-center w-9 h-9 rounded-md bg-slate-200 hover:bg-rose-500 hover:text-white text-slate-700 font-bold text-base transition-colors border border-slate-300 shadow-sm" title="បង្ហាញម៉ឺនុយ និងក្បាលទំព័រឡើងវិញ (Unhide)">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
                         </div>
                     </div>
 
-                    <div id="quiz-active-area">
-                        <!-- អក្សរសំណួរធម្មតា (Normal) និងទំហំស្មើចម្លើយ (text-base) -->
-                        <h3 id="quiz-question-text" class="text-base font-normal text-slate-800 mb-4 leading-relaxed"></h3>
+                    <div id="quiz-active-area" onclick="handleQuestionAreaClick(event)">
+                        <h3 id="quiz-question-text" class="selectable-q-text text-base font-normal text-slate-800 mb-4 leading-relaxed"></h3>
                         <div id="quiz-image-container" class="mb-6 hidden">
                             <img id="quiz-image" src="" alt="Question Image" class="max-w-full md:max-w-2xl h-auto rounded-lg shadow-sm border border-slate-200">
                         </div>
                         <div id="quiz-options-container" class="space-y-3 mb-6"></div>
                         <div id="quiz-feedback" class="hidden p-4 rounded-lg mb-4 font-bold text-base"></div>
                         
-                        <div id="quiz-note-wrapper" class="hidden mb-6">
+                        <div id="quiz-note-wrapper" class="hidden mb-4">
                             <button onclick="toggleQuizNote()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-800 text-sm font-bold rounded-md border border-amber-300 shadow-sm">
                                 [បញ្ជាក់]
                             </button>
                             <div id="quiz-note-content" class="hidden mt-2 p-4 bg-amber-50 border-l-4 border-amber-500 text-slate-700 text-sm rounded-r-md leading-relaxed shadow-inner"></div>
+                        </div>
+
+                        <div id="quiz-ai-wrapper" class="hidden mb-6">
+                            <button id="btn-quiz-ai-explain" onclick="askAIForCurrentQuizQuestion()" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-lg shadow-sm transition-colors">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ ពន្យល់ & ពាក្យគន្លឹះ (AI)
+                            </button>
+                            <div id="quiz-ai-box" class="hidden mt-2.5 p-4 bg-indigo-50/90 border-l-4 border-indigo-500 rounded-r-lg shadow-inner"></div>
                         </div>
 
                         <div class="flex gap-4">
@@ -576,7 +710,6 @@
                         </div>
                     </div>
 
-                    <!-- ផ្ទាំងបញ្ចប់ការប្រឡងក្នុង Game Mode -->
                     <div id="quiz-completed-area" class="hidden text-center py-10">
                         <h2 id="quiz-completed-title" class="text-3xl font-bold text-slate-800 mb-2">ការប្រឡងបានបញ្ចប់!</h2>
                         <div class="text-5xl font-bold text-emerald-600 my-6" id="final-score-text"></div>
@@ -597,14 +730,23 @@
 
                 <!-- 3. Checklist Section -->
                 <div id="section-checklist" class="bg-white p-6 rounded-b-lg shadow-sm hidden">
-                    <div class="flex flex-wrap justify-between items-center mb-6 border-b pb-4 gap-4">
-                        <div class="flex items-center gap-4">
-                            <h2 class="text-xl font-bold text-slate-800">Checklist Mode</h2>
-                            <span id="checklist-tracker" class="font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-md border border-emerald-100">បញ្ចប់: 0/0</span>
+                    <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-sm py-3 mb-6 border-b flex flex-wrap justify-between items-center gap-3">
+                        <div class="flex items-center gap-3">
+                            <button onclick="toggleSidebar()" class="btn-mobile-sidebar-focus hidden p-2 text-slate-600 hover:bg-slate-200 rounded-md bg-slate-100 border border-slate-200 items-center justify-center" title="លំដាប់សំណួរ">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                            </button>
+                            <h2 class="text-lg md:text-xl font-bold text-slate-800">Checklist Mode</h2>
+                            <span id="checklist-tracker" class="font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-md border border-emerald-100 text-sm">បញ្ចប់: 0/0</span>
                         </div>
-                        <div class="flex gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button onclick="toggleKeywordsHighlight()" id="btn-keywords-chk" class="px-2.5 py-2 rounded-md text-xs font-bold border transition-all flex items-center gap-1 shadow-sm bg-yellow-100 text-amber-900 border-yellow-400" title="បើក/បិទ AI Keywords">
+                                🔑 <span id="kw-status-chk">ON</span>
+                            </button>
                             <button onclick="openSettings()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-md text-sm font-bold border border-slate-200">កំណត់</button>
                             <button onclick="promptRestart()" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-md text-sm font-bold border border-red-100">ចាប់ផ្តើមថ្មី</button>
+                            <button onclick="setExamFocusMode(false)" class="btn-exit-focus-mode hidden items-center justify-center w-9 h-9 rounded-md bg-slate-200 hover:bg-rose-500 hover:text-white text-slate-700 font-bold text-base transition-colors border border-slate-300 shadow-sm" title="បង្ហាញម៉ឺនុយ និងក្បាលទំព័រឡើងវិញ (Unhide)">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
                         </div>
                     </div>
                     <div id="checklist-container" class="space-y-8"></div>
@@ -624,7 +766,7 @@
                     </div>
                 </div>
 
-                <!-- 4. Study Plan Section (ជាមួយប្រតិទិន និង រូបថ្មធំកំពុងសាកភ្លើងនៅខាងលើខាងស្តាំ) -->
+                <!-- 4. Study Plan Section -->
                 <div id="section-plan" class="bg-white p-6 rounded-b-lg shadow-sm hidden">
                     <div class="border-b pb-4 mb-6 flex flex-wrap justify-between items-center gap-4">
                         <div>
@@ -726,11 +868,21 @@
                                         <div id="plan-battery-pct" class="battery-pct-badge">0%</div>
                                     </div>
                                 </div>
-                                <div id="plan-battery-round-badge" class="mt-3 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                <div id="plan-battery-round-badge" class="mt-2.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                                     ជុំទី 1 (ស ➔ បៃតង)
                                 </div>
-                                <div id="plan-battery-subtext" class="text-[11px] text-slate-400 mt-1 text-center">
-                                    សំណួរថ្ងៃនេះ៖ 0 / 0
+                                <div class="w-full mt-3 pt-2.5 border-t border-white/10 space-y-1.5">
+                                    <div class="flex justify-between items-center text-[11px] font-bold text-slate-200">
+                                        <span>វឌ្ឍនភាពថ្ងៃនេះ៖</span>
+                                        <span id="plan-battery-bar-pct" class="text-emerald-300">0%</span>
+                                    </div>
+                                    <div class="battery-bottom-loader-track">
+                                        <div id="plan-battery-bottom-bar" class="battery-bottom-loader-fill bg-emerald-500" style="width: 0%;"></div>
+                                    </div>
+                                    <div class="flex justify-between items-center text-[11px] font-bold pt-0.5">
+                                        <span id="plan-battery-done-count" class="text-emerald-400">✓ បានធ្វើ: 0</span>
+                                        <span id="plan-battery-left-count" class="text-rose-400">⏳ នៅសល់: 0</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -772,7 +924,7 @@
                                         <tr class="bg-slate-50 border-b text-slate-600">
                                             <th class="p-3 font-bold">ផ្នែកមុខវិជ្ជា (Module)</th>
                                             <th class="p-3 font-bold text-center">ចំនួនសំណួរ</th>
-                                            <th class="p-3 font-bold text-center">បានធ្វើ (Answered)</th>
+                                            <th class="p-3 font-bold text-center">បានធ្វើ (Unique)</th>
                                             <th class="p-3 font-bold text-center">អត្រាត្រូវ (Accuracy)</th>
                                             <th class="p-3 font-bold text-center">ចំនួនជុំបានធ្វើ</th>
                                             <th class="p-3 font-bold">ដំបូន្មាន Repeat</th>
@@ -789,13 +941,8 @@
     </div>
   </div>
 
-
-
-
-
-
-    <!-- ========================================================= -->
-  <!-- QUIZ MODALS (Settings, Resume, Confirm, Wrong, Calendar)  -->
+  <!-- ========================================================= -->
+  <!-- ALL MODALS                                                -->
   <!-- ========================================================= -->
   <div id="modal-settings" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex justify-center items-center z-[3000] p-4">
       <div class="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
@@ -804,7 +951,6 @@
               <button onclick="closeSettings()" class="text-slate-400 hover:text-slate-700 bg-slate-200 rounded p-1">&times;</button>
           </div>
           <div class="p-6 space-y-5 overflow-y-auto custom-scrollbar grow">
-              <!-- ១. ជួរលេខសំណួរ (Question Range) -->
               <div class="border-b pb-5">
                   <div class="font-bold text-slate-800 mb-1">ជួរលេខសំណួរ (Question Range)</div>
                   <div class="text-sm text-slate-500 mb-3">មានសរុប <span id="total-q-count" class="font-bold text-emerald-600">0</span> សំណួរក្នុងផ្នែកនេះ។</div>
@@ -821,7 +967,6 @@
                   <div id="range-error" class="text-red-500 text-xs mt-2 hidden bg-red-50 p-2 rounded">ជួរលេខមិនត្រឹមត្រូវទេ!</div>
               </div>
 
-              <!-- ២. កំណត់ចំនួនសំណួរលេខរៀងបន្តបន្ទាប់ស្វ័យប្រវត្តិ (Auto Sequential Batch) -->
               <div class="border-b pb-5 bg-sky-50/60 p-3.5 rounded-lg border border-sky-100">
                   <label class="flex items-center justify-between cursor-pointer mb-2">
                       <div>
@@ -840,27 +985,56 @@
                   </div>
               </div>
 
-              <!-- ៣. កំណត់ម៉ោងប្រឡង (Timer) -->
-              <div class="border-b pb-5">
-                  <div class="font-bold text-slate-800 text-sm mb-2"><i class="fa-regular fa-clock text-rose-500 mr-1"></i> កំណត់ម៉ោងប្រឡង (Timer)</div>
-                  <select id="setting-timer-mode" onchange="toggleCustomTimerInput()" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white font-bold text-slate-700">
-                      <option value="0">មិនកំណត់ម៉ោង (No Timer)</option>
-                      <option value="5">5 នាទី</option>
-                      <option value="10">10 នាទី</option>
-                      <option value="15">15 នាទី</option>
-                      <option value="20">20 នាទី</option>
-                      <option value="30">30 នាទី</option>
-                      <option value="45">45 នាទី</option>
-                      <option value="60">60 នាទី (1 ម៉ោង)</option>
-                      <option value="custom">បំពេញដោយខ្លួនឯង (Custom Minutes)...</option>
+              <div class="border-b pb-5 space-y-3">
+                  <div class="font-bold text-slate-800 text-sm"><i class="fa-regular fa-clock text-rose-500 mr-1"></i> កំណត់ម៉ោងប្រឡង (Timer)</div>
+                  <select id="setting-timer-type" onchange="toggleTimerTypeUI()" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white font-bold text-slate-700">
+                      <option value="none">មិនកំណត់ម៉ោង (No Timer)</option>
+                      <option value="quiz">ម៉ោងសរុបក្នុង ១ ការប្រឡង (Per Quiz - នាទី)</option>
+                      <option value="question">ម៉ោងក្នុង ១ សំណួរ (Per Question - វិនាទី)</option>
                   </select>
-                  <div id="custom-timer-wrapper" class="hidden mt-2.5 flex items-center gap-2">
-                      <label class="text-xs font-bold text-slate-600 shrink-0">បំពេញចំនួននាទី៖</label>
-                      <input type="number" id="setting-timer-custom" min="1" max="300" value="25" class="w-full border border-slate-300 rounded-md px-3 py-1.5 text-sm font-bold text-rose-600" placeholder="ឧ. 25 នាទី">
+
+                  <div id="timer-quiz-wrapper" class="hidden space-y-2 bg-rose-50/50 p-3 rounded-lg border border-rose-100">
+                      <label class="block text-xs font-bold text-slate-600">ជ្រើសរើសនាទីសរុប៖</label>
+                      <select id="setting-timer-mode" onchange="toggleCustomTimerInput()" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white font-bold text-slate-700">
+                          <option value="5">5 នាទី</option>
+                          <option value="10">10 នាទី</option>
+                          <option value="15" selected>15 នាទី</option>
+                          <option value="20">20 នាទី</option>
+                          <option value="30">30 នាទី</option>
+                          <option value="45">45 នាទី</option>
+                          <option value="60">60 នាទី (1 ម៉ោង)</option>
+                          <option value="custom">បំពេញដោយខ្លួនឯង (Custom Minutes)...</option>
+                      </select>
+                      <div id="custom-timer-wrapper" class="hidden flex items-center gap-2">
+                          <label class="text-xs font-bold text-slate-600 shrink-0">ចំនួននាទី៖</label>
+                          <input type="number" id="setting-timer-custom" min="1" max="300" value="25" class="w-full border border-slate-300 rounded-md px-3 py-1.5 text-sm font-bold text-rose-600 bg-white" placeholder="ឧ. 25">
+                      </div>
+                  </div>
+
+
+
+
+
+
+
+                  <div id="timer-question-wrapper" class="hidden space-y-2 bg-amber-50/70 p-3 rounded-lg border border-amber-200">
+                      <label class="block text-xs font-bold text-slate-600">ជ្រើសរើសវិនាទីក្នុង ១ សំណួរ (អស់ម៉ោងលោតទៅសំណួរបន្ទាប់ស្វ័យប្រវត្តិ)៖</label>
+                      <select id="setting-q-timer-mode" onchange="toggleCustomQTimerInput()" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white font-bold text-slate-700">
+                          <option value="15">15 វិនាទី / សំណួរ</option>
+                          <option value="30" selected>30 វិនាទី / សំណួរ</option>
+                          <option value="45">45 វិនាទី / សំណួរ</option>
+                          <option value="60">60 វិនាទី (1 នាទី) / សំណួរ</option>
+                          <option value="90">90 វិនាទី / សំណួរ</option>
+                          <option value="120">120 វិនាទី (2 នាទី) / សំណួរ</option>
+                          <option value="custom">បំពេញដោយខ្លួនឯង (Custom Seconds)...</option>
+                      </select>
+                      <div id="custom-q-timer-wrapper" class="hidden flex items-center gap-2">
+                          <label class="text-xs font-bold text-slate-600 shrink-0">ចំនួនវិនាទី៖</label>
+                          <input type="number" id="setting-q-timer-custom" min="5" max="600" value="40" class="w-full border border-slate-300 rounded-md px-3 py-1.5 text-sm font-bold text-amber-700 bg-white" placeholder="ឧ. 40">
+                      </div>
                   </div>
               </div>
 
-              <!-- ៤. Toggles ផ្សេងៗ -->
               <label class="flex items-center justify-between cursor-pointer pb-4 border-b">
                   <div>
                       <div class="font-bold text-slate-800">Auto Next (Game Mode)</div>
@@ -873,9 +1047,7 @@
                   </div>
               </label>
               <label class="flex items-center justify-between cursor-pointer pb-4 border-b">
-                  <div>
-                      <div class="font-bold text-slate-800">ច្របល់សំណួរ (Shuffle Questions)</div>
-                  </div>
+                  <div><div class="font-bold text-slate-800">ច្របល់សំណួរ (Shuffle Questions)</div></div>
                   <div class="relative ml-4 shrink-0">
                       <input type="checkbox" id="setting-shuffle-q" class="sr-only">
                       <div class="block bg-slate-200 w-11 h-6 rounded-full transition-colors" id="bg-toggle-q"></div>
@@ -883,9 +1055,7 @@
                   </div>
               </label>
               <label class="flex items-center justify-between cursor-pointer">
-                  <div>
-                      <div class="font-bold text-slate-800">ច្របល់ចម្លើយ (Shuffle Answers)</div>
-                  </div>
+                  <div><div class="font-bold text-slate-800">ច្របល់ចម្លើយ (Shuffle Answers)</div></div>
                   <div class="relative ml-4 shrink-0">
                       <input type="checkbox" id="setting-shuffle-a" class="sr-only">
                       <div class="block bg-slate-200 w-11 h-6 rounded-full transition-colors" id="bg-toggle-a"></div>
@@ -922,7 +1092,7 @@
       </div>
   </div>
 
-  <!-- FULL PAGE MODAL: ផ្ទាំងលទ្ធផលបង្ហាញសំណួរដែលឆ្លើយខុស និងប្រវត្តិធ្វើត្រូវ/ខុស -->
+  <!-- FULL PAGE MODAL: លទ្ធផលសំណួរខុស -->
   <div id="modal-wrong-results" class="hidden fixed inset-0 bg-slate-100 z-[3500] flex flex-col overflow-hidden">
       <div class="bg-white border-b border-slate-200 px-4 md:px-8 py-4 flex justify-between items-center shadow-sm shrink-0">
           <div>
@@ -964,7 +1134,7 @@
       </div>
   </div>
 
-  <!-- POPUP MODAL: ប្រតិទិនក្រើនរំឭកប្រចាំថ្ងៃ + រូបថ្មកំពុងសាកភ្លើងនៅខាងស្តាំខាងលើចំហៀងប្រតិទិន -->
+  <!-- POPUP MODAL: ប្រតិទិន + រូបថ្ម 3D -->
   <div id="modal-calendar-popup" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[4000] flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]">
           <div class="bg-emerald-600 text-white px-6 py-4 flex justify-between items-center shrink-0">
@@ -1004,11 +1174,21 @@
                                   <div id="popup-battery-pct" class="battery-pct-badge">0%</div>
                               </div>
                           </div>
-                          <div id="popup-battery-round-badge" class="mt-3 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                          <div id="popup-battery-round-badge" class="mt-2.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                               ជុំទី 1 (ស ➔ បៃតង)
                           </div>
-                          <div id="popup-battery-subtext" class="text-[11px] text-slate-400 mt-1 text-center">
-                              សំណួរថ្ងៃនេះ៖ 0 / 0
+                          <div class="w-full mt-3 pt-2.5 border-t border-white/10 space-y-1.5">
+                              <div class="flex justify-between items-center text-[11px] font-bold text-slate-200">
+                                  <span>វឌ្ឍនភាពថ្ងៃនេះ៖</span>
+                                  <span id="popup-battery-bar-pct" class="text-emerald-300">0%</span>
+                              </div>
+                              <div class="battery-bottom-loader-track">
+                                  <div id="popup-battery-bottom-bar" class="battery-bottom-loader-fill bg-emerald-500" style="width: 0%;"></div>
+                              </div>
+                              <div class="flex justify-between items-center text-[11px] font-bold pt-0.5">
+                                  <span id="popup-battery-done-count" class="text-emerald-400">✓ បានធ្វើ: 0</span>
+                                  <span id="popup-battery-left-count" class="text-rose-400">⏳ នៅសល់: 0</span>
+                              </div>
                           </div>
                       </div>
                   </div>
@@ -1021,6 +1201,142 @@
               </label>
               <button onclick="closeCalendarPopup()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-8 rounded-xl shadow text-sm">
                   [បន្តផែនការណ៍]
+              </button>
+          </div>
+      </div>
+  </div>
+
+  <!-- MODAL: MY NOTE EDITOR -->
+  <div id="modal-my-note-editor" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[4200] flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div class="bg-emerald-700 text-white px-5 py-3.5 flex justify-between items-center">
+              <h3 class="font-bold text-base flex items-center gap-2">
+                  <i class="fa-solid fa-pen-to-square"></i> My Note & Highlight (<span id="editor-tpl-name">គម្រូទី ១</span>)
+              </h3>
+              <button onclick="closeMyNoteEditor()" class="text-white/80 hover:text-white bg-emerald-800/50 rounded-lg px-2.5 py-1">&times;</button>
+          </div>
+          <div class="p-5 overflow-y-auto custom-scrollbar space-y-4">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                  <div class="flex justify-between items-center mb-1.5">
+                      <span class="text-xs font-bold text-slate-500">អូសជ្រើសរើសពាក្យក្នុងសំណួរ រួចចុចប៊ូតុង «Highlight ពាក្យនេះ»៖</span>
+                      <button onclick="highlightSelectedTextInEditor()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-md shadow-sm">
+                          <i class="fa-solid fa-highlighter mr-1"></i> Highlight ពាក្យនេះ
+                      </button>
+                  </div>
+                  <div id="editor-question-preview" class="selectable-q-text text-sm text-slate-800 leading-relaxed bg-white p-3 rounded-lg border border-slate-200"></div>
+              </div>
+
+              <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">ពាក្យដែលអ្នកបាន Highlight លើសំណួរនេះ៖</label>
+                  <div id="editor-highlights-tags" class="flex flex-wrap gap-2 min-h-[28px] p-2 bg-slate-50 rounded-lg border border-slate-200"></div>
+              </div>
+
+              <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">សរសេរចំណាំផ្ទាល់ខ្លួន (Personal Note)៖</label>
+                  <textarea id="editor-note-textarea" rows="4" class="w-full border border-slate-300 rounded-xl p-3 text-sm text-slate-800 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="សរសេរការពន្យល់ គន្លឹះចងចាំ ឬរូបមន្តរបស់អ្នកនៅទីនេះ..."></textarea>
+              </div>
+          </div>
+          <div class="px-5 py-3.5 bg-slate-50 border-t flex justify-between items-center gap-3">
+              <button onclick="deleteCurrentQuestionNote()" class="text-rose-600 hover:text-rose-800 text-xs font-bold px-3 py-2 rounded-lg hover:bg-rose-50">
+                  <i class="fa-solid fa-trash mr-1"></i> លុប Note នេះ
+              </button>
+              <div class="flex gap-2">
+                  <button onclick="closeMyNoteEditor()" class="bg-white border border-slate-300 text-slate-700 font-bold py-2 px-4 rounded-lg text-sm">បិទ</button>
+                  <button onclick="saveMyNoteEditor()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-lg text-sm shadow">រក្សាទុក Note</button>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <!-- MODAL: PUBLIC SHARE NOTE & BELL CENTER -->
+  <div id="modal-public-notes" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[4100] flex items-center justify-center p-3 md:p-5">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]">
+          <div class="bg-indigo-700 text-white px-5 py-4 flex justify-between items-center shrink-0">
+              <h3 class="font-bold text-base md:text-lg flex items-center gap-2">
+                  <i class="fa-solid fa-earth-asia"></i> មជ្ឈមណ្ឌលចែករំលែក Note (Public Share Note)
+              </h3>
+              <button onclick="closePublicNotesModal()" class="text-white/80 hover:text-white bg-indigo-800/50 rounded-lg px-2.5 py-1">&times;</button>
+          </div>
+
+          <div class="flex border-b bg-slate-50 text-xs md:text-sm font-bold shrink-0">
+              <button id="pub-tab-browse" onclick="switchPublicNotesTab('browse')" class="flex-1 py-3 px-2 border-b-2 border-indigo-600 text-indigo-700 bg-white">
+                  <i class="fa-solid fa-globe mr-1"></i> Public Notes ទាំងអស់
+              </button>
+              <button id="pub-tab-share" onclick="switchPublicNotesTab('share')" class="flex-1 py-3 px-2 border-b-2 border-transparent text-slate-500 hover:bg-slate-100">
+                  <i class="fa-solid fa-share-from-square mr-1"></i> Share & គ្រប់គ្រងសិទ្ធិ
+              </button>
+              <button id="pub-tab-requests" onclick="switchPublicNotesTab('requests')" class="flex-1 py-3 px-2 border-b-2 border-transparent text-slate-500 hover:bg-slate-100 relative">
+                  <i class="fa-solid fa-bell text-amber-500 mr-1"></i> សំណើសុំ Note
+                  <span id="pub-tab-bell-badge" class="hidden ml-1 bg-rose-600 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+              </button>
+          </div>
+
+          <div class="p-5 overflow-y-auto custom-scrollbar grow bg-slate-50/50">
+              <div id="pub-panel-browse" class="space-y-4">
+                  <div class="flex justify-between items-center">
+                      <p class="text-xs text-slate-600">ស្វែងរក និងទាញយកគម្រូ Note ដែលអ្នកសិក្សាដទៃបានចែករំលែក (Full Share ឬ Approval Share)</p>
+                      <button onclick="loadPublicNotesList()" class="text-xs font-bold text-indigo-600 hover:underline"><i class="fa-solid fa-rotate mr-1"></i> ផ្ទុកឡើងវិញ</button>
+                  </div>
+                  <div id="public-notes-list-container" class="space-y-3"></div>
+              </div>
+
+              <div id="pub-panel-share" class="hidden space-y-6">
+                  <div class="bg-white p-4 rounded-xl border border-indigo-100 shadow-sm space-y-3">
+                      <h4 class="font-bold text-sm text-indigo-900"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> ចែករំលែកគម្រូ Note របស់អ្នកទៅកាន់ Public</h4>
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          <div>
+                              <label class="block text-xs font-bold text-slate-600 mb-1">ជ្រើសរើសគម្រូ Note របស់អ្នក៖</label>
+                              <select id="share-template-select" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold text-slate-700 bg-white"></select>
+                          </div>
+                          <div>
+                              <label class="block text-xs font-bold text-slate-600 mb-1">ប្រភេទនៃការចែករំលែក៖</label>
+                              <select id="share-type-select" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold text-slate-700 bg-white">
+                                  <option value="full">Full Share (អ្នកណាក៏អាចទាញយកប្រើភ្លាមៗបាន)</option>
+                                  <option value="approval">Approval Share (ត្រូវសុំការយល់ព្រមពីអ្នកជាមុន)</option>
+                              </select>
+                          </div>
+                      </div>
+                      <div class="flex justify-end">
+                          <button onclick="publishMyNoteToPublic()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-lg text-sm shadow">
+                              <i class="fa-solid fa-paper-plane mr-1"></i> ចែករំលែកទៅ Public (Share Now)
+                          </button>
+                      </div>
+                  </div>
+
+                  <div class="space-y-3">
+                      <h4 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-users-gear text-emerald-600 mr-1"></i> បញ្ជី Note ដែលអ្នកបាន Share & គ្រប់គ្រងសិទ្ធិអ្នកប្រើប្រាស់ (ON/OFF)៖</h4>
+                      <div id="my-shared-notes-container" class="space-y-4"></div>
+                  </div>
+              </div>
+
+              <div id="pub-panel-requests" class="hidden space-y-3">
+                  <p class="text-xs text-slate-600">បញ្ជីអ្នកប្រើប្រាស់ដែលបានផ្ញើសារស្នើសុំសិទ្ធិប្រើប្រាស់ Note របស់អ្នក៖</p>
+                  <div id="incoming-requests-container" class="space-y-3"></div>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <!-- MODAL: REQUEST NOTE ACCESS -->
+  <div id="modal-request-note" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[4300] flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+          <div class="bg-amber-500 text-white px-5 py-3.5 flex justify-between items-center">
+              <h3 class="font-bold text-base flex items-center gap-2">
+                  <i class="fa-solid fa-envelope-open-text"></i> ស្នើសុំសិទ្ធិប្រើប្រាស់ Note
+              </h3>
+              <button onclick="closeRequestNoteModal()" class="text-white/80 hover:text-white bg-amber-600/50 rounded-lg px-2 py-0.5">&times;</button>
+          </div>
+          <div class="p-5 space-y-3">
+              <div id="req-target-note-info" class="bg-amber-50 border border-amber-200 p-3 rounded-lg text-xs text-amber-900 font-bold"></div>
+              <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">សរសេរសារ (Message) ទៅកាន់ម្ចាស់ Note៖</label>
+                  <textarea id="req-message-input" rows="3" class="w-full border border-slate-300 rounded-xl p-3 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-amber-500" placeholder="ឧ. សួស្តីបង! ខ្ញុំសូមអនុញ្ញាតប្រើប្រាស់ Note នេះដើម្បីត្រៀមប្រឡងផង..."></textarea>
+              </div>
+          </div>
+          <div class="px-5 py-3.5 bg-slate-50 border-t flex justify-end gap-2">
+              <button onclick="closeRequestNoteModal()" class="bg-white border border-slate-300 text-slate-700 font-bold py-2 px-4 rounded-lg text-sm">បោះបង់</button>
+              <button onclick="submitNoteAccessRequest()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-6 rounded-lg text-sm shadow">
+                  <i class="fa-solid fa-paper-plane mr-1"></i> ស្នើសុំ (Send Request)
               </button>
           </div>
       </div>
@@ -1041,7 +1357,14 @@
     </div>
   </div>
 
-<script>
+
+
+
+
+
+
+
+    <script>
 // =========================================================
 // ប្រព័ន្ធការពារការលួចចម្លងកូដ (ANTI-INSPECT & ANTI-COPY)
 // =========================================================
@@ -1137,7 +1460,6 @@ async function pullDataFromFirebaseBridgeAndClean() {
       if (data.settings) localStorage.setItem(keys.settings, data.settings);
       if (data.state) localStorage.setItem(keys.state, data.state);
       if (data.plan) localStorage.setItem(keys.plan, data.plan);
-
       await bridgeRef.remove();
       return true;
     }
@@ -1165,6 +1487,7 @@ let isQuizScriptLoaded = false;
 
 window.addEventListener('load', () => {
   const splashScreen = document.getElementById('splash-screen');
+  if (!splashScreen) return;
   setTimeout(() => {
     splashScreen.classList.add('splash-hidden');
     setTimeout(() => splashScreen.remove(), 500);
@@ -1182,6 +1505,7 @@ function getDeviceId() {
 
 function showMsg(text, isError=true) {
   const el = document.getElementById("msg");
+  if (!el) return;
   el.style.color = isError ? "#dc2626" : "#059669";
   el.textContent = text;
 }
@@ -1214,17 +1538,23 @@ window.addEventListener("beforeunload", () => {
   }
 });
 
-// មុខងារបើក/បិទ Exam Focus Mode (លាក់ Menu Bar & ក្បាលទំព័រក្នុង Game Mode)
 function setExamFocusMode(enabled) {
-  if (enabled) {
-    document.body.classList.add('exam-focus-mode');
-  } else {
-    document.body.classList.remove('exam-focus-mode');
-  }
+  if (enabled) document.body.classList.add('exam-focus-mode');
+  else document.body.classList.remove('exam-focus-mode');
+}
+
+function handleQuestionAreaClick(event) {
+  if (document.body.classList.contains('exam-focus-mode')) return;
+  const sel = window.getSelection ? window.getSelection().toString() : '';
+  if (sel && sel.trim().length > 0) return;
+  if (event.target.closest('button, input, label, a, img, textarea')) return;
+  setExamFocusMode(true);
 }
 
 async function forceLocalLogout(reasonMsg) {
   stopQuizTimer();
+  stopNotificationBellListener();
+  minimizeLiveHud();
   setExamFocusMode(false);
   await pushDataToFirebaseBridge();
   sendLogoutRequestToBackend();
@@ -1236,11 +1566,8 @@ async function forceLocalLogout(reasonMsg) {
   stopFirstDevicePolling();
   stopSecondDeviceRetry();
     
-  document.getElementById("modal-settings").classList.add("hidden");
-  document.getElementById("modal-resume").classList.add("hidden");
-  document.getElementById("modal-confirm").classList.add("hidden");
-  document.getElementById("modal-wrong-results").classList.add("hidden");
-  document.getElementById("modal-calendar-popup").classList.add("hidden");
+  ["modal-settings","modal-resume","modal-confirm","modal-wrong-results","modal-calendar-popup","modal-my-note-editor","modal-public-notes","modal-request-note","live-progress-hud"]
+    .forEach(id => document.getElementById(id)?.classList.add("hidden"));
 
   document.getElementById("viewer").style.display = "none";
   document.getElementById("login-container").style.display = "flex";
@@ -1481,7 +1808,7 @@ function showWelcomeProfile(username) {
 }
 
 /* ========================================================= */
-/* ផ្នែកទី ២៖ QUIZ APPLICATION & STUDY PLANNER LOGIC           */
+/* ផ្នែកទី ២៖ CORE STATE, AI EXPLANATION & QUIZ LOGIC         */
 /* ========================================================= */
 const MODULE_KEYS = ['Basic', 'Medicine', 'Surgery', 'Gyneco', 'Pediatric'];
 let currentModuleData = [];
@@ -1491,17 +1818,23 @@ let appSettings = {
     shuffleQuestions: true,
     shuffleAnswers: true,
     autoNext: false,
+    showKeywords: true,
     rangeStart: 1,
     rangeEnd: 100,
     autoBatch: false,
     batchSize: 20,
-    timerMode: "0",
+    timerType: "none",
+    timerMode: "15",
     timerCustomMinutes: 25,
     timerMinutes: 0,
+    qTimerMode: "30",
+    qTimerCustomSeconds: 40,
+    qTimerSeconds: 30,
     perModuleRange: {} 
 };
 
 let quizTimerInterval = null;
+let currentQuestionRemainingSec = 0;
 
 function createEmptyModuleObj() {
     return { 
@@ -1522,6 +1855,9 @@ let appState = {
     activeModule: 'Basic',
     activeTab: 'lesson',
     questionStats: {},
+    completedUniqueIds: {
+        'Basic': [], 'Medicine': [], 'Surgery': [], 'Gyneco': [], 'Pediatric': []
+    },
     moduleData: {
         'Basic':     createEmptyModuleObj(),
         'Medicine':  createEmptyModuleObj(),
@@ -1539,11 +1875,245 @@ let studyPlan = {
     targetRepeats: 4,
     createdAt: null,
     dailyLog: {},
+    dailyUniqueIds: {},
     showPopupOnLogin: true
 };
 
 let quizState = appState.moduleData['Basic'];
 let autoNextTimeout = null;
+let aiExplanationCache = {};
+let hudAutoMinimizeTimer = null;
+
+function escapeHtml(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/* ========================================================= */
+/* AI EXPLANATION & SMART KEYWORD EXTRACTION (FIREBASE CACHE)*/
+/* ========================================================= */
+async function preloadAIExplanationsFromFirebase() {
+    if (!firebaseDb) return;
+    try {
+        const snap = await firebaseDb.ref('ai_explanations').get();
+        if (snap.exists()) {
+            const raw = snap.val() || {};
+            aiExplanationCache = {};
+            Object.keys(raw).forEach(k => {
+                if (raw[k] && raw[k].explanation && raw[k].explanation !== "មិនអាចបង្កើតការពន្យល់បានទេ។") {
+                    aiExplanationCache[k] = raw[k];
+                }
+            });
+            if (appState.activeTab === 'lesson') renderLessonMode();
+            else if (appState.activeTab === 'checklist') renderChecklist();
+            else if (appState.activeTab === 'quiz') renderQuiz();
+        }
+    } catch (e) {
+        console.warn("AI cache preload skipped:", e);
+    }
+}
+
+function renderQuestionWithKeywordsAndMyNotes(rawText, customKeywords, qUniqueId) {
+    let html = escapeHtml(rawText || "");
+    if (!html) return '(សំណួរមានរូបភាពខាងក្រោម)';
+
+    const safeKey = sanitizeFirebaseKey(qUniqueId);
+    const aiData = aiExplanationCache[safeKey] || aiExplanationCache[qUniqueId];
+
+    if (appSettings.showKeywords) {
+        let kwList = [];
+        if (aiData && Array.isArray(aiData.keywords)) kwList = kwList.concat(aiData.keywords);
+        if (Array.isArray(customKeywords)) kwList = kwList.concat(customKeywords);
+
+        const uniqueKw = [...new Set(kwList.filter(k => k && String(k).trim().length > 1))]
+            .sort((a, b) => b.length - a.length);
+
+        uniqueKw.forEach(kw => {
+            const safeKw = escapeHtml(String(kw).trim());
+            const re = new RegExp(`(?![^<]*>)(${escapeRegExp(safeKw)})`, 'gi');
+            html = html.replace(re, '<mark class="kw-highlight">$1</mark>');
+        });
+    }
+
+    const tpl = (typeof getActiveNoteTemplate === 'function') ? getActiveNoteTemplate() : null;
+    const item = tpl && tpl.items ? tpl.items[qUniqueId] : null;
+    if (item && Array.isArray(item.highlights) && item.highlights.length > 0) {
+        const sortedUser = [...new Set(item.highlights.filter(h => h && h.trim().length > 0))]
+            .sort((a, b) => b.length - a.length);
+        sortedUser.forEach(phrase => {
+            const safePhrase = escapeHtml(phrase.trim());
+            const re = new RegExp(`(?![^<]*>)(${escapeRegExp(safePhrase)})`, 'gi');
+            html = html.replace(re, '<mark class="user-highlight">$1</mark>');
+        });
+    }
+
+    return html;
+}
+
+async function askAIForQuestion(qUniqueId, encodedQ, encodedCorrect, encodedIncorrect, boxElementId, qHeadingId, indexPrefix = '', forceRefresh = false) {
+    const box = document.getElementById(boxElementId);
+    if (!box) return;
+
+    const questionText = decodeURIComponent(encodedQ || "");
+    const correctText = decodeURIComponent(encodedCorrect || "");
+    let incorrectArr = [];
+    try { incorrectArr = JSON.parse(decodeURIComponent(encodedIncorrect || "%5B%5D")); } catch (e) {}
+
+    box.classList.remove('hidden');
+    box.innerHTML = `<div class="flex items-center gap-2 text-indigo-700 text-sm font-bold animate-pulse">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> AI កំពុងវិភាគសំណួរ និងចាប់យកពាក្យគន្លឹះ...
+    </div>`;
+
+    const safeKey = sanitizeFirebaseKey(qUniqueId);
+    const isValidCache = (obj) => obj && obj.explanation && obj.explanation !== "មិនអាចបង្កើតការពន្យល់បានទេ។";
+
+    try {
+        if (forceRefresh) {
+            delete aiExplanationCache[safeKey];
+        }
+
+        if (!isValidCache(aiExplanationCache[safeKey]) && !forceRefresh && firebaseDb) {
+            const snap = await firebaseDb.ref(`ai_explanations/${safeKey}`).get();
+            if (snap.exists() && isValidCache(snap.val())) {
+                aiExplanationCache[safeKey] = snap.val();
+            }
+        }
+
+        if (!isValidCache(aiExplanationCache[safeKey])) {
+            const res = await fetch(BACKEND + "/ai-explain", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    question: questionText,
+                    correct: correctText,
+                    incorrect: incorrectArr
+                })
+            });
+            const result = await res.json();
+            if (!result.success || !result.explanation || result.explanation === "មិនអាចបង្កើតការពន្យល់បានទេ។") {
+                throw new Error(result.message || "Backend មិនបានបញ្ជូនចម្លើយពី AI មកទេ");
+            }
+
+            const savedPayload = {
+                keywords: Array.isArray(result.keywords) ? result.keywords : [],
+                explanation: result.explanation,
+                createdAt: Date.now()
+            };
+            aiExplanationCache[safeKey] = savedPayload;
+
+            if (firebaseDb) {
+                firebaseDb.ref(`ai_explanations/${safeKey}`).set(savedPayload).catch(() => {});
+            }
+        }
+
+        const aiData = aiExplanationCache[safeKey];
+
+        if (!appSettings.showKeywords) {
+            appSettings.showKeywords = true;
+            updateKeywordsButtonsUI();
+        }
+        const headingEl = document.getElementById(qHeadingId);
+        if (headingEl) {
+            headingEl.innerHTML = `${indexPrefix}${renderQuestionWithKeywordsAndMyNotes(questionText, null, qUniqueId)}`;
+        }
+
+        const kwBadges = (aiData.keywords || []).map(k =>
+            `<span class="inline-block bg-yellow-100 text-amber-900 border border-yellow-300 text-xs font-bold px-2.5 py-0.5 rounded-full">🔑 ${escapeHtml(k)}</span>`
+        ).join(' ');
+
+        const encPrefix = encodeURIComponent(indexPrefix || "");
+        box.innerHTML = `
+            <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-xs font-bold text-indigo-800 mr-1"><i class="fa-solid fa-wand-magic-sparkles"></i> ពាក្យគន្លឹះ AI៖</span>
+                        ${kwBadges || '<span class="text-xs text-slate-400">គ្មាន</span>'}
+                    </div>
+                    <button onclick="askAIForQuestion('${qUniqueId}', '${encodedQ}', '${encodedCorrect}', '${encodedIncorrect}', '${boxElementId}', '${qHeadingId}', decodeURIComponent('${encPrefix}'), true)" class="text-[11px] text-indigo-600 hover:underline font-bold">
+                        🔄 សួរម្តងទៀត
+                    </button>
+                </div>
+                <div class="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap border-t border-indigo-200/70 pt-2">
+                    <strong class="text-indigo-900">💡 ការពន្យល់ពី AI៖</strong><br>${escapeHtml(aiData.explanation)}
+                </div>
+            </div>
+        `;
+    } catch (err) {
+        box.innerHTML = `<div class="text-rose-600 text-xs font-bold">⚠️ មិនអាចភ្ជាប់ AI បានទេ៖ ${escapeHtml(err.message)}</div>`;
+    }
+}
+
+function askAIForCurrentQuizQuestion() {
+    const q = quizState.questions[quizState.currentIndex];
+    if (!q) return;
+    const correctObj = q.options.find(o => o.isCorrect);
+    const correctText = correctObj ? correctObj.text : "";
+    const incorrectArr = q.options.filter(o => !o.isCorrect).map(o => o.text);
+    const qInfoPrefix = `<span class="text-slate-400 font-normal text-sm block mb-1">[${q.module || currentModuleName}] សំណួរដើមទី ${q.originalIndex}</span>`;
+
+    askAIForQuestion(
+        q.id,
+        encodeURIComponent(q.question || ""),
+        encodeURIComponent(correctText),
+        encodeURIComponent(JSON.stringify(incorrectArr)),
+        'quiz-ai-box',
+        'quiz-question-text',
+        qInfoPrefix
+    );
+}
+
+function buildAIButtonBlock(qUniqueId, questionText, correctText, incorrectArr, uniqueDomSuffix, indexPrefixHtml = '') {
+    const boxId = `ai-box-${uniqueDomSuffix}`;
+    const headingId = `q-head-${uniqueDomSuffix}`;
+    const encQ = encodeURIComponent(questionText || "");
+    const encC = encodeURIComponent(correctText || "");
+    const encI = encodeURIComponent(JSON.stringify(incorrectArr || []));
+    const encPrefix = encodeURIComponent(indexPrefixHtml || "");
+
+    return `
+        <div class="mt-3">
+            <button onclick="askAIForQuestion('${qUniqueId}', '${encQ}', '${encC}', '${encI}', '${boxId}', '${headingId}', decodeURIComponent('${encPrefix}'))" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-md border border-indigo-200 shadow-sm transition-colors">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ ពន្យល់ & ពាក្យគន្លឹះ (AI)
+            </button>
+            <div id="${boxId}" class="hidden mt-2 p-3.5 bg-indigo-50/80 border-l-4 border-indigo-500 rounded-r-md shadow-inner"></div>
+        </div>
+    `;
+}
+
+function updateKeywordsButtonsUI() {
+    const isOn = !!appSettings.showKeywords;
+    const activeClasses = "bg-yellow-100 text-amber-900 border-yellow-400";
+    const inactiveClasses = "bg-slate-100 text-slate-500 border-slate-300";
+
+    ['lesson', 'quiz', 'chk'].forEach(key => {
+        const btn = document.getElementById(`btn-keywords-${key}`);
+        const st = document.getElementById(`kw-status-${key}`);
+        if (st) st.innerText = isOn ? "ON" : "OFF";
+        if (btn) {
+            btn.classList.remove("bg-yellow-100", "text-amber-900", "border-yellow-400", "bg-slate-100", "text-slate-500", "border-slate-300");
+            (isOn ? activeClasses : inactiveClasses).split(" ").forEach(c => btn.classList.add(c));
+        }
+    });
+}
+
+function toggleKeywordsHighlight() {
+    appSettings.showKeywords = !appSettings.showKeywords;
+    const keys = getUserStorageKeys();
+    localStorage.setItem(keys.settings, JSON.stringify(appSettings));
+    scheduleAutoBridgePush();
+    updateKeywordsButtonsUI();
+
+    if (appState.activeTab === 'lesson') renderLessonMode();
+    else if (appState.activeTab === 'quiz') renderQuiz();
+    else if (appState.activeTab === 'checklist') renderChecklist();
+}
 
 function normalizeQuestionItem(q) {
     if (q.correct !== undefined && Array.isArray(q.incorrect)) {
@@ -1592,6 +2162,10 @@ function initQuizApplication() {
     loadSettings();
     loadAppState();
     loadStudyPlan();
+    loadMyNotesState();
+    startNotificationBellListener();
+    preloadAIExplanationsFromFirebase();
+    updateKeywordsButtonsUI();
     
     for (const mod in appState.moduleData) {
         if (hasUnfinishedSession(appState.moduleData[mod])) {
@@ -1600,6 +2174,7 @@ function initQuizApplication() {
     }
     
     switchTab(appState.activeTab);
+    showLiveHudTemporarily(5000);
 
     setTimeout(() => {
         checkAndShowCalendarPopupOnLogin();
@@ -1620,6 +2195,39 @@ function toggleSidebar() {
     const overlay = document.getElementById('sidebar-overlay');
     sidebar.classList.toggle('-translate-x-full');
     overlay.classList.toggle('hidden');
+}
+
+/* ========================================================= */
+/* AUTO-MINIMIZE LIVE PROGRESS HUD (20s TIMER + RIPPLE DOT)  */
+/* ========================================================= */
+function showLiveHudTemporarily(durationMs = 5000) {
+    const hud = document.getElementById('live-progress-hud');
+    if (!hud) return;
+    updateLiveProgressHud();
+    hud.classList.remove('hidden', 'hud-minimized');
+
+    if (hudAutoMinimizeTimer) clearTimeout(hudAutoMinimizeTimer);
+    hudAutoMinimizeTimer = setTimeout(() => {
+        minimizeLiveHud();
+    }, durationMs);
+}
+
+function minimizeLiveHud(event) {
+    if (event) event.stopPropagation();
+    const hud = document.getElementById('live-progress-hud');
+    if (hud) hud.classList.add('hud-minimized');
+    if (hudAutoMinimizeTimer) {
+        clearTimeout(hudAutoMinimizeTimer);
+        hudAutoMinimizeTimer = null;
+    }
+}
+
+function handleHudContainerClick(event) {
+    const hud = document.getElementById('live-progress-hud');
+    if (!hud) return;
+    if (hud.classList.contains('hud-minimized')) {
+        showLiveHudTemporarily(5000);
+    }
 }
 
 function shuffleArray(array) {
@@ -1679,6 +2287,7 @@ function switchModule(moduleName) {
     
     saveAppState();
     switchTab(appState.activeTab);
+    updateLiveProgressHud();
 }
 
 function switchTab(tab) {
@@ -1692,8 +2301,7 @@ function switchTab(tab) {
     appState.activeTab = tab;
     saveAppState();
 
-    // លាក់ Menu Bar & ក្បាលទំព័រដោយស្វ័យប្រវត្តិពេលចូល Game Mode ហើយបង្ហាញវិញពេលចេញទៅ Tab ផ្សេង
-    if (tab === 'quiz') {
+    if (tab === 'lesson' || tab === 'quiz' || tab === 'checklist') {
         setExamFocusMode(true);
     } else {
         setExamFocusMode(false);
@@ -1744,11 +2352,39 @@ function switchTab(tab) {
         renderTracker();
     }
     updateTopStudyBanner();
+    updateLiveProgressHud();
+
+    if (tab === 'quiz' || tab === 'checklist') {
+        showLiveHudTemporarily(5000);
+    }
+}
+
+function toggleTimerTypeUI() {
+    const type = document.getElementById('setting-timer-type').value;
+    const quizWrap = document.getElementById('timer-quiz-wrapper');
+    const qWrap = document.getElementById('timer-question-wrapper');
+    if (type === 'quiz') {
+        quizWrap.classList.remove('hidden');
+        qWrap.classList.add('hidden');
+    } else if (type === 'question') {
+        quizWrap.classList.add('hidden');
+        qWrap.classList.remove('hidden');
+    } else {
+        quizWrap.classList.add('hidden');
+        qWrap.classList.add('hidden');
+    }
 }
 
 function toggleCustomTimerInput() {
     const mode = document.getElementById('setting-timer-mode').value;
     const wrap = document.getElementById('custom-timer-wrapper');
+    if (mode === 'custom') wrap.classList.remove('hidden');
+    else wrap.classList.add('hidden');
+}
+
+function toggleCustomQTimerInput() {
+    const mode = document.getElementById('setting-q-timer-mode').value;
+    const wrap = document.getElementById('custom-q-timer-wrapper');
     if (mode === 'custom') wrap.classList.remove('hidden');
     else wrap.classList.add('hidden');
 }
@@ -1774,6 +2410,7 @@ function loadSettings() {
         try { appSettings = {...appSettings, ...JSON.parse(saved)}; } catch(e) {}
     }
     if (!appSettings.perModuleRange) appSettings.perModuleRange = {};
+    if (appSettings.showKeywords === undefined) appSettings.showKeywords = true;
 }
 
 function updateSettingsUI() {
@@ -1787,9 +2424,16 @@ function updateSettingsUI() {
 
     document.getElementById('setting-auto-batch').checked = !!appSettings.autoBatch;
     document.getElementById('setting-batch-size').value = appSettings.batchSize || 20;
-    document.getElementById('setting-timer-mode').value = appSettings.timerMode || "0";
+
+    document.getElementById('setting-timer-type').value = appSettings.timerType || "none";
+    document.getElementById('setting-timer-mode').value = appSettings.timerMode || "15";
     document.getElementById('setting-timer-custom').value = appSettings.timerCustomMinutes || 25;
+    document.getElementById('setting-q-timer-mode').value = appSettings.qTimerMode || "30";
+    document.getElementById('setting-q-timer-custom').value = appSettings.qTimerCustomSeconds || 40;
+    
+    toggleTimerTypeUI();
     toggleCustomTimerInput();
+    toggleCustomQTimerInput();
 }
 
 function saveSettings() {
@@ -1817,11 +2461,20 @@ function saveSettings() {
     appSettings.autoBatch = autoBatch;
     appSettings.batchSize = batchSize;
 
+    const timerType = document.getElementById('setting-timer-type').value;
+    appSettings.timerType = timerType;
+
     const timerMode = document.getElementById('setting-timer-mode').value;
     const customMin = Math.max(1, parseInt(document.getElementById('setting-timer-custom').value) || 15);
     appSettings.timerMode = timerMode;
     appSettings.timerCustomMinutes = customMin;
-    appSettings.timerMinutes = (timerMode === 'custom') ? customMin : (parseInt(timerMode) || 0);
+    appSettings.timerMinutes = (timerType === 'quiz') ? ((timerMode === 'custom') ? customMin : (parseInt(timerMode) || 0)) : 0;
+
+    const qTimerMode = document.getElementById('setting-q-timer-mode').value;
+    const customSec = Math.max(5, parseInt(document.getElementById('setting-q-timer-custom').value) || 30);
+    appSettings.qTimerMode = qTimerMode;
+    appSettings.qTimerCustomSeconds = customSec;
+    appSettings.qTimerSeconds = (timerType === 'question') ? ((qTimerMode === 'custom') ? customSec : (parseInt(qTimerMode) || 30)) : 0;
 
     if (!appSettings.perModuleRange) appSettings.perModuleRange = {};
     appSettings.perModuleRange[currentModuleName] = { start: start, end: end };
@@ -1855,34 +2508,83 @@ function startOrResumeQuizTimer() {
     const timerText = document.getElementById('quiz-timer-text');
     if (!timerBadge || !timerText) return;
 
-    const totalMins = appSettings.timerMinutes || 0;
-    if (totalMins <= 0 || appState.activeTab !== 'quiz' || !quizState.questions || quizState.currentIndex >= quizState.questions.length) {
+    if (appState.activeTab !== 'quiz' || !quizState.questions || quizState.currentIndex >= quizState.questions.length) {
         timerBadge.classList.add('hidden');
         return;
     }
 
-    if (!quizState.remainingSeconds || quizState.remainingSeconds <= 0) {
-        quizState.remainingSeconds = totalMins * 60;
-    }
-
-    timerBadge.classList.remove('hidden');
-    timerText.innerText = formatSecondsMMSS(quizState.remainingSeconds);
-
-    quizTimerInterval = setInterval(() => {
-        if (appState.activeTab !== 'quiz' || !document.getElementById('modal-resume').classList.contains('hidden')) return;
-        quizState.remainingSeconds--;
-        if (quizState.remainingSeconds <= 0) {
-            quizState.remainingSeconds = 0;
-            stopQuizTimer();
-            quizState.currentIndex = quizState.questions.length;
-            quizState.roundsCompleted = (quizState.roundsCompleted || 0) + 1;
-            quizState.needsResumePrompt = false;
-            saveAppState();
-            renderQuiz(true);
+    if (appSettings.timerType === 'question' && (appSettings.qTimerSeconds || 0) > 0) {
+        if (quizState.hasAnsweredCurrent) {
+            timerBadge.classList.add('hidden');
             return;
         }
+        currentQuestionRemainingSec = appSettings.qTimerSeconds;
+        timerBadge.classList.remove('hidden');
+        timerText.innerText = `${formatSecondsMMSS(currentQuestionRemainingSec)} / សំណួរ`;
+
+        quizTimerInterval = setInterval(() => {
+            if (appState.activeTab !== 'quiz' || !document.getElementById('modal-resume').classList.contains('hidden')) return;
+            if (quizState.hasAnsweredCurrent) { stopQuizTimer(); return; }
+
+            currentQuestionRemainingSec--;
+            if (currentQuestionRemainingSec <= 0) {
+                currentQuestionRemainingSec = 0;
+                stopQuizTimer();
+                handleQuestionTimeOut();
+                return;
+            }
+            timerText.innerText = `${formatSecondsMMSS(currentQuestionRemainingSec)} / សំណួរ`;
+        }, 1000);
+        return;
+    }
+
+    if (appSettings.timerType === 'quiz' && (appSettings.timerMinutes || 0) > 0) {
+        if (!quizState.remainingSeconds || quizState.remainingSeconds <= 0) {
+            quizState.remainingSeconds = appSettings.timerMinutes * 60;
+        }
+        timerBadge.classList.remove('hidden');
         timerText.innerText = formatSecondsMMSS(quizState.remainingSeconds);
-    }, 1000);
+
+        quizTimerInterval = setInterval(() => {
+            if (appState.activeTab !== 'quiz' || !document.getElementById('modal-resume').classList.contains('hidden')) return;
+            quizState.remainingSeconds--;
+            if (quizState.remainingSeconds <= 0) {
+                quizState.remainingSeconds = 0;
+                stopQuizTimer();
+                quizState.currentIndex = quizState.questions.length;
+                quizState.roundsCompleted = (quizState.roundsCompleted || 0) + 1;
+                quizState.needsResumePrompt = false;
+                saveAppState();
+                renderQuiz(true);
+                showLiveHudTemporarily(5000);
+                return;
+            }
+            timerText.innerText = formatSecondsMMSS(quizState.remainingSeconds);
+        }, 1000);
+        return;
+    }
+
+    timerBadge.classList.add('hidden');
+}
+
+function handleQuestionTimeOut() {
+    if (quizState.hasAnsweredCurrent) return;
+    const currentQ = quizState.questions[quizState.currentIndex];
+    if (!currentQ) return;
+
+    quizState.hasAnsweredCurrent = true;
+    quizState.needsResumePrompt = false;
+    quizState.gameProgress[quizState.currentIndex] = {
+        isCorrect: false,
+        selectedText: "(អស់ម៉ោង - មិនបានឆ្លើយ)"
+    };
+    recordDailyQuestionActivity(currentQ.id, currentQ.module || currentModuleName);
+    recordQuestionHistoryStat(currentQ.id, false);
+    saveAppState();
+    updateTopStudyBanner();
+    updateLiveProgressHud();
+
+    nextQuestion();
 }
 
 function updateNextBatchButtonsUI() {
@@ -1964,6 +2666,9 @@ function loadAppState() {
             }
             appState.activeTab = parsed.activeTab || 'lesson';
             appState.questionStats = parsed.questionStats || {};
+            if (parsed.completedUniqueIds) {
+                appState.completedUniqueIds = { ...appState.completedUniqueIds, ...parsed.completedUniqueIds };
+            }
             for(const mod in appState.moduleData) {
                 if(parsed.moduleData && parsed.moduleData[mod]) {
                     appState.moduleData[mod] = { ...createEmptyModuleObj(), ...parsed.moduleData[mod] };
@@ -1971,6 +2676,10 @@ function loadAppState() {
             }
         } catch(e) {}
     }
+    MODULE_KEYS.forEach(k => {
+        if (!Array.isArray(appState.completedUniqueIds[k])) appState.completedUniqueIds[k] = [];
+    });
+
     currentModuleName = appState.activeModule;
     currentModuleData = window.allModulesData[currentModuleName] || [];
     quizState = appState.moduleData[currentModuleName];
@@ -1998,13 +2707,14 @@ function generateQuizData() {
         if (appSettings.shuffleAnswers) options = shuffleArray(options);
 
         const origIndex = currentModuleData.findIndex(item => item.id === q.id && item.question === q.question) + 1;
-        const uniqueKey = `${q.module || currentModuleName}_${q.id}_${origIndex}`;
+        const uniqueKey = `${q.module || currentModuleName}_${q.id}`;
 
         return {
             id: uniqueKey,
             rawId: q.id,
             module: q.module || currentModuleName,
             question: q.question,
+            keywords: q.keywords || null,
             image: q.image || null,
             note: q.note || null,
             options: options,
@@ -2032,13 +2742,14 @@ function forceRestart(isNextRound = false) {
         gameProgress: {},
         roundsCompleted: isNextRound ? prevRounds + 1 : prevRounds,
         needsResumePrompt: false,
-        remainingSeconds: (appSettings.timerMinutes || 0) * 60
+        remainingSeconds: (appSettings.timerType === 'quiz' ? (appSettings.timerMinutes || 0) * 60 : 0)
     };
     quizState = appState.moduleData[currentModuleName];
     saveAppState();
     if(currentMode === 'quiz') renderQuiz();
     else renderChecklist();
     updateTopStudyBanner();
+    showLiveHudTemporarily(5000);
 }
 
 function resumeSession() {
@@ -2047,6 +2758,7 @@ function resumeSession() {
     document.getElementById('modal-resume').classList.add('hidden');
     if(quizState.mode === 'quiz') renderQuiz();
     else renderChecklist();
+    showLiveHudTemporarily(5000);
 }
 
 function renderLessonMode() {
@@ -2061,16 +2773,17 @@ function renderLessonMode() {
 
     displayData.forEach((q, index) => {
         const item = document.createElement('div');
-        item.className = 'border rounded-lg p-5 bg-slate-50 relative shadow-sm';
+        item.className = 'border rounded-lg p-5 bg-slate-50 relative shadow-sm cursor-pointer';
+        item.onclick = handleQuestionAreaClick;
 
         let imageHtml = '';
         if (q.image && String(q.image).trim() !== '') {
             imageHtml = `<div class="my-3"><img src="${q.image}" alt="Question Image" class="max-w-full md:max-w-xl h-auto rounded-lg border border-slate-200 shadow-sm"></div>`;
         }
 
-        let optionsHtml = `<div class="p-3 mb-2 rounded-md correct-answer-highlight text-emerald-900 text-base font-normal flex gap-2"><span>✓</span> <span>${q.correct}</span></div>`;
+        let optionsHtml = `<div class="p-3 mb-2 rounded-md correct-answer-highlight text-emerald-900 text-base font-normal flex gap-2"><span>✓</span> <span>${escapeHtml(q.correct)}</span></div>`;
         q.incorrect.forEach(inc => {
-            optionsHtml += `<div class="p-3 mb-2 rounded-md bg-white border text-slate-700 text-base font-normal flex gap-2"><span>✗</span> <span>${inc}</span></div>`;
+            optionsHtml += `<div class="p-3 mb-2 rounded-md bg-white border text-slate-700 text-base font-normal flex gap-2"><span>✗</span> <span>${escapeHtml(inc)}</span></div>`;
         });
 
         const realIndex = (appSettings.rangeStart - 1) + index + 1;
@@ -2091,12 +2804,17 @@ function renderLessonMode() {
             `;
         }
 
+        const qUniqueId = `${q.module || currentModuleName}_${q.id}`;
+        const qRendered = q.question ? renderQuestionWithKeywordsAndMyNotes(q.question, q.keywords, qUniqueId) : '(សំណួរមានរូបភាពខាងក្រោម)';
+
         item.innerHTML = `
             <div class="absolute top-0 right-0 bg-slate-200 text-slate-600 font-bold text-xs px-3 py-1.5 rounded-bl-lg rounded-tr-lg">${moduleBadgeText}</div>
-            <h3 class="text-base font-normal text-slate-800 mb-3 pt-2 leading-relaxed">${q.question || '(សំណួរមានរូបភាពខាងក្រោម)'}</h3>
+            <h3 id="q-head-lesson-${realIndex}" class="selectable-q-text text-base font-normal text-slate-800 mb-3 pt-2 leading-relaxed">${qRendered}</h3>
             ${imageHtml}
             <div class="mt-4">${optionsHtml}</div>
             ${noteHtml}
+            ${buildAIButtonBlock(qUniqueId, q.question, q.correct, q.incorrect, 'lesson-' + realIndex)}
+            ${renderMyNoteCardBlock(qUniqueId, q.question)}
         `;
         container.appendChild(item);
     });
@@ -2177,20 +2895,21 @@ function renderQuiz(isTimeUp = false) {
         return;
     }
 
-    startOrResumeQuizTimer();
-
     activeArea.classList.remove('hidden');
     completedArea.classList.add('hidden');
 
     const q = quizState.questions[quizState.currentIndex];
     const answeredData = quizState.gameProgress[quizState.currentIndex];
     quizState.hasAnsweredCurrent = !!answeredData;
+
+    startOrResumeQuizTimer();
     
     trackerQ.innerText = `សំណួរទី ${quizState.currentIndex + 1} / ${quizState.questions.length}`;
     trackerS.innerText = `ពិន្ទុ: ${quizState.score}`;
 
     let qInfo = `[${q.module || currentModuleName}] សំណួរដើមទី ${q.originalIndex}`;
-    document.getElementById('quiz-question-text').innerHTML = `<span class="text-slate-400 font-normal text-sm block mb-1">${qInfo}</span>${q.question || '(សូមពិនិត្យមើលរូបភាពសំណួរខាងក្រោម)'}`;
+    const qRendered = q.question ? renderQuestionWithKeywordsAndMyNotes(q.question, q.keywords, q.id) : '(សូមពិនិត្យមើលរូបភាពសំណួរខាងក្រោម)';
+    document.getElementById('quiz-question-text').innerHTML = `<span class="text-slate-400 font-normal text-sm block mb-1">${qInfo}</span>${qRendered}`;
 
     const imgContainer = document.getElementById('quiz-image-container');
     const imgEl = document.getElementById('quiz-image');
@@ -2218,7 +2937,7 @@ function renderQuiz(isTimeUp = false) {
             <div class="flex items-center justify-center w-6 h-6 rounded-full border ${isChecked ? 'border-emerald-600' : 'border-slate-300'} mr-4 shrink-0 bg-white relative z-10 check-indicator">
                 <div class="w-3 h-3 bg-emerald-600 rounded-full ${isChecked ? '' : 'hidden'}"></div>
             </div>
-            <span class="text-base font-normal text-slate-800 relative z-10">${opt.text}</span>
+            <span class="text-base font-normal text-slate-800 relative z-10">${escapeHtml(opt.text)}</span>
         `;
         
         const radio = label.querySelector('input');
@@ -2255,9 +2974,16 @@ function renderQuiz(isTimeUp = false) {
     const feedback = document.getElementById('quiz-feedback');
     const noteWrapper = document.getElementById('quiz-note-wrapper');
     const noteContent = document.getElementById('quiz-note-content');
+    const aiWrapper = document.getElementById('quiz-ai-wrapper');
+    const aiBox = document.getElementById('quiz-ai-box');
     
     noteContent.classList.add('hidden');
     noteContent.innerHTML = q.note || '';
+
+    if (aiBox) {
+        aiBox.classList.add('hidden');
+        aiBox.innerHTML = '';
+    }
 
     if (quizState.hasAnsweredCurrent) {
         feedback.classList.remove('hidden');
@@ -2267,12 +2993,13 @@ function renderQuiz(isTimeUp = false) {
         } else {
             const correctObj = q.options.find(o => o.isCorrect);
             const correctText = correctObj ? correctObj.text : '';
-            feedback.innerHTML = `✗ មិនត្រឹមត្រូវ! <br><span class="text-sm font-normal mt-1 block">ចម្លើយត្រឹមត្រូវគឺ៖ ${correctText}</span>`;
+            feedback.innerHTML = `✗ មិនត្រឹមត្រូវ! <br><span class="text-sm font-normal mt-1 block">ចម្លើយត្រឹមត្រូវគឺ៖ ${escapeHtml(correctText)}</span>`;
             feedback.className = "p-4 rounded-lg mb-4 font-bold text-base bg-red-100 text-red-800 border border-red-200 block";
         }
 
         if (q.note) noteWrapper.classList.remove('hidden');
         else noteWrapper.classList.add('hidden');
+        if (aiWrapper) aiWrapper.classList.remove('hidden');
         
         document.querySelectorAll('input[name="answer_radio"]').forEach(input => {
             const parent = input.parentNode;
@@ -2290,6 +3017,7 @@ function renderQuiz(isTimeUp = false) {
     } else {
         feedback.classList.add('hidden');
         noteWrapper.classList.add('hidden');
+        if (aiWrapper) aiWrapper.classList.add('hidden');
         if(appSettings.autoNext) btnSubmit.classList.add('hidden');
         else btnSubmit.classList.remove('hidden');
         btnNext.classList.add('hidden');
@@ -2308,6 +3036,8 @@ function submitAnswer() {
         return;
     }
 
+    if (appSettings.timerType === 'question') stopQuizTimer();
+
     quizState.hasAnsweredCurrent = true;
     quizState.needsResumePrompt = false;
     const isCorrect = selected.value === 'true';
@@ -2315,7 +3045,7 @@ function submitAnswer() {
     const currentQ = quizState.questions[quizState.currentIndex];
     
     quizState.gameProgress[quizState.currentIndex] = { isCorrect, selectedText };
-    recordDailyQuestionActivity();
+    recordDailyQuestionActivity(currentQ.id, currentQ.module || currentModuleName);
     recordQuestionHistoryStat(currentQ.id, isCorrect);
 
     const feedback = document.getElementById('quiz-feedback');
@@ -2328,11 +3058,12 @@ function submitAnswer() {
     } else {
         const correctObj = currentQ.options.find(o => o.isCorrect);
         const correctText = correctObj ? correctObj.text : '';
-        feedback.innerHTML = `✗ មិនត្រឹមត្រូវ! <br><span class="text-sm font-normal mt-1 block">ចម្លើយត្រឹមត្រូវគឺ៖ ${correctText}</span>`;
+        feedback.innerHTML = `✗ មិនត្រឹមត្រូវ! <br><span class="text-sm font-normal mt-1 block">ចម្លើយត្រឹមត្រូវគឺ៖ ${escapeHtml(correctText)}</span>`;
         feedback.className = "p-4 rounded-lg mb-4 font-bold text-base bg-red-100 text-red-800 border border-red-200 block";
     }
 
     if (currentQ.note) document.getElementById('quiz-note-wrapper').classList.remove('hidden');
+    document.getElementById('quiz-ai-wrapper')?.classList.remove('hidden');
 
     document.querySelectorAll('input[name="answer_radio"]').forEach(input => {
         input.disabled = true;
@@ -2352,6 +3083,7 @@ function submitAnswer() {
     saveAppState();
     renderTracker();
     updateTopStudyBanner();
+    updateLiveProgressHud();
     
     if(appSettings.autoNext && !currentQ.note) {
         autoNextTimeout = setTimeout(() => nextQuestion(), 1500); 
@@ -2363,12 +3095,17 @@ function submitAnswer() {
 function nextQuestion() {
     quizState.currentIndex++;
     quizState.hasAnsweredCurrent = false;
+    let justFinishedQuiz = false;
     if (quizState.questions && quizState.currentIndex === quizState.questions.length) {
         quizState.roundsCompleted = (quizState.roundsCompleted || 0) + 1;
         quizState.needsResumePrompt = false;
+        justFinishedQuiz = true;
     }
     saveAppState();
     renderQuiz();
+    if (justFinishedQuiz) {
+        showLiveHudTemporarily(5000);
+    }
 }
 
 function renderChecklist() {
@@ -2385,7 +3122,8 @@ function renderChecklist() {
     quizState.questions.forEach((q, index) => {
         const itemDiv = document.createElement('div');
         itemDiv.id = `checklist-item-${q.id}`;
-        itemDiv.className = 'checklist-item border rounded-lg p-5 bg-slate-50 relative shadow-sm';
+        itemDiv.className = 'checklist-item border rounded-lg p-5 bg-slate-50 relative shadow-sm cursor-pointer';
+        itemDiv.onclick = handleQuestionAreaClick;
         
         const answeredData = quizState.checklistProgress[q.id];
         const isAnswered = !!answeredData;
@@ -2414,7 +3152,7 @@ function renderChecklist() {
                     <div class="flex items-center justify-center w-5 h-5 rounded-full border ${isChecked ? 'border-emerald-600' : 'border-slate-300'} mr-3 shrink-0 bg-white relative z-10 check-indicator">
                         <div class="w-2.5 h-2.5 bg-emerald-600 rounded-full ${isChecked ? '' : 'hidden'}"></div>
                     </div>
-                    <span class="text-base font-normal text-slate-800 relative z-10">${opt.text}</span>
+                    <span class="text-base font-normal text-slate-800 relative z-10">${escapeHtml(opt.text)}</span>
                 </label>
             `;
         });
@@ -2449,13 +3187,21 @@ function renderChecklist() {
             `;
         }
 
+        const correctOpt = q.options.find(o => o.isCorrect);
+        const correctText = correctOpt ? correctOpt.text : '';
+        const incorrectArr = q.options.filter(o => !o.isCorrect).map(o => o.text);
+
         let qInfo = `[${q.module || currentModuleName}] សំណួរដើមទី ${q.originalIndex}`;
+        const qRendered = q.question ? renderQuestionWithKeywordsAndMyNotes(q.question, q.keywords, q.id) : '(សំណួរមានរូបភាពខាងក្រោម)';
+
         itemDiv.innerHTML = `
             <div class="absolute top-0 right-0 bg-slate-200 text-slate-600 font-bold text-xs px-3 py-1.5 rounded-bl-lg rounded-tr-lg shadow-sm">${qInfo}</div>
-            <h3 class="text-base font-normal text-slate-800 mb-3 pt-2 leading-relaxed"><span class="text-emerald-700 font-bold mr-1">${index + 1}.</span> ${q.question || '(សំណួរមានរូបភាពខាងក្រោម)'}</h3>
+            <h3 id="q-head-chk-${index}" class="selectable-q-text text-base font-normal text-slate-800 mb-3 pt-2 leading-relaxed"><span class="text-emerald-700 font-bold mr-1">${index + 1}.</span> ${qRendered}</h3>
             ${imageHtml}
             ${optionsHtml}
             ${actionHtml}
+            ${buildAIButtonBlock(q.id, q.question, correctText, incorrectArr, 'chk-' + index, '<span class="text-emerald-700 font-bold mr-1">' + (index + 1) + '.</span> ')}
+            ${renderMyNoteCardBlock(q.id, q.question)}
         `;
         container.appendChild(itemDiv);
         
@@ -2506,8 +3252,10 @@ function checkChecklistAnswer(questionId) {
     const qObj = quizState.questions.find(item => item.id === questionId);
     
     quizState.checklistProgress[questionId] = { answered: true, isCorrect, selectedText };
-    recordDailyQuestionActivity();
-    if (qObj) recordQuestionHistoryStat(qObj.id, isCorrect);
+    if (qObj) {
+        recordDailyQuestionActivity(qObj.id, qObj.module || currentModuleName);
+        recordQuestionHistoryStat(qObj.id, isCorrect);
+    }
     saveAppState();
 
     const itemDiv = document.getElementById(`checklist-item-${questionId}`);
@@ -2539,25 +3287,31 @@ function checkChecklistAnswer(questionId) {
     updateChecklistTracker();
     renderTracker();
     updateTopStudyBanner();
+    updateLiveProgressHud();
 }
 
 function updateChecklistTracker() {
     const total = quizState.questions ? quizState.questions.length : 0;
     const answered = Object.keys(quizState.checklistProgress || {}).length;
     document.getElementById('checklist-tracker').innerText = `បញ្ចប់: ${answered}/${total}`;
-    if(total > 0 && answered === total) {
+    const msgEl = document.getElementById('checklist-completed-message');
+    if (total > 0 && answered === total) {
+        const justFinished = msgEl && msgEl.classList.contains('hidden');
         quizState.roundsCompleted = (quizState.roundsCompleted || 0) + 1;
         quizState.needsResumePrompt = false;
         saveAppState();
         updateNextBatchButtonsUI();
-        document.getElementById('checklist-completed-message').classList.remove('hidden');
+        if (msgEl) msgEl.classList.remove('hidden');
+        if (justFinished) {
+            showLiveHudTemporarily(5000);
+        }
     } else {
-        document.getElementById('checklist-completed-message').classList.add('hidden');
+        if (msgEl) msgEl.classList.add('hidden');
     }
 }
 
 /* ========================================================= */
-/* មុខងារកត់ត្រាប្រវត្តិឆ្លើយត្រូវ/ខុស និងទំព័រលទ្ធផលសំណួរខុស         */
+/* មុខងារលទ្ធផលសំណួរខុស & ធ្វើសំណួរខុសឡើងវិញ                  */
 /* ========================================================= */
 let currentReviewMode = 'quiz';
 
@@ -2567,11 +3321,8 @@ function recordQuestionHistoryStat(qUniqueId, isCorrect) {
     if (!appState.questionStats[qUniqueId]) {
         appState.questionStats[qUniqueId] = { correctCount: 0, wrongCount: 0 };
     }
-    if (isCorrect) {
-        appState.questionStats[qUniqueId].correctCount += 1;
-    } else {
-        appState.questionStats[qUniqueId].wrongCount += 1;
-    }
+    if (isCorrect) appState.questionStats[qUniqueId].correctCount += 1;
+    else appState.questionStats[qUniqueId].wrongCount += 1;
 }
 
 function openWrongAnswersPage(mode = 'quiz') {
@@ -2588,11 +3339,8 @@ function openWrongAnswersPage(mode = 'quiz') {
     questions.forEach((q, idx) => {
         let ansData = (mode === 'quiz') ? quizState.gameProgress[idx] : quizState.checklistProgress[q.id];
         if (ansData) {
-            if (ansData.isCorrect) {
-                correctCount++;
-            } else {
-                wrongItems.push({ questionObj: q, indexInRound: idx + 1, selectedText: ansData.selectedText });
-            }
+            if (ansData.isCorrect) correctCount++;
+            else wrongItems.push({ questionObj: q, indexInRound: idx + 1, selectedText: ansData.selectedText });
         }
     });
 
@@ -2615,6 +3363,7 @@ function openWrongAnswersPage(mode = 'quiz') {
             const q = item.questionObj;
             const correctOpt = q.options.find(o => o.isCorrect);
             const correctText = correctOpt ? correctOpt.text : '';
+            const incorrectArr = q.options.filter(o => !o.isCorrect).map(o => o.text);
             
             const stat = (appState.questionStats && appState.questionStats[q.id]) 
                 ? appState.questionStats[q.id] 
@@ -2629,6 +3378,8 @@ function openWrongAnswersPage(mode = 'quiz') {
             if (q.note) {
                 noteHtml = `<div class="mt-3 p-3 bg-amber-50 border-l-4 border-amber-500 text-slate-700 text-xs md:text-sm rounded-r-md"><strong>[បញ្ជាក់]៖</strong> ${q.note}</div>`;
             }
+
+            const qRendered = q.question ? renderQuestionWithKeywordsAndMyNotes(q.question, q.keywords, q.id) : '(សូមពិនិត្យមើលរូបភាពសំណួរខាងក្រោម)';
 
             const card = document.createElement('div');
             card.className = 'bg-white border border-rose-200 rounded-xl p-5 shadow-sm relative';
@@ -2647,22 +3398,23 @@ function openWrongAnswersPage(mode = 'quiz') {
                     </div>
                 </div>
 
-                <h3 class="text-base font-normal text-slate-800 mb-3 leading-relaxed">
-                    ${i + 1}. ${q.question || '(សូមពិនិត្យមើលរូបភាពសំណួរខាងក្រោម)'}
+                <h3 id="q-head-wrong-${i}" class="text-base font-normal text-slate-800 mb-3 leading-relaxed">
+                    ${i + 1}. ${qRendered}
                 </h3>
                 ${imageHtml}
 
                 <div class="space-y-2 mt-3 text-base font-normal">
                     <div class="p-3 rounded-lg bg-rose-50 border-l-4 border-rose-500 text-rose-900 flex items-start gap-2">
                         <span class="font-bold shrink-0">✗ ចម្លើយដែលអ្នកបានជ្រើសរើស៖</span>
-                        <span>${item.selectedText}</span>
+                        <span>${escapeHtml(item.selectedText)}</span>
                     </div>
                     <div class="p-3 rounded-lg bg-emerald-50 border-l-4 border-emerald-600 text-emerald-900 flex items-start gap-2">
                         <span class="font-bold shrink-0">✓ ចម្លើយត្រឹមត្រូវ៖</span>
-                        <span>${correctText}</span>
+                        <span>${escapeHtml(correctText)}</span>
                     </div>
                 </div>
                 ${noteHtml}
+                ${buildAIButtonBlock(q.id, q.question, correctText, incorrectArr, 'wrong-' + i, (i + 1) + '. ')}
             `;
             listContainer.appendChild(card);
         });
@@ -2684,10 +3436,7 @@ function retryWrongQuestionsOnly() {
         if (ansData && !ansData.isCorrect) {
             let newOptions = [...q.options];
             if (appSettings.shuffleAnswers) newOptions = shuffleArray(newOptions);
-            wrongQuestionsPool.push({
-                ...q,
-                options: newOptions
-            });
+            wrongQuestionsPool.push({ ...q, options: newOptions });
         }
     });
 
@@ -2696,10 +3445,7 @@ function retryWrongQuestionsOnly() {
         return;
     }
 
-    if (appSettings.shuffleQuestions) {
-        wrongQuestionsPool = shuffleArray(wrongQuestionsPool);
-    }
-
+    if (appSettings.shuffleQuestions) wrongQuestionsPool = shuffleArray(wrongQuestionsPool);
     if (autoNextTimeout) clearTimeout(autoNextTimeout);
     stopQuizTimer();
 
@@ -2713,23 +3459,21 @@ function retryWrongQuestionsOnly() {
         gameProgress: {},
         roundsCompleted: quizState.roundsCompleted || 0,
         needsResumePrompt: false,
-        remainingSeconds: (appSettings.timerMinutes || 0) * 60
+        remainingSeconds: (appSettings.timerType === 'quiz' ? (appSettings.timerMinutes || 0) * 60 : 0)
     };
 
     quizState = appState.moduleData[currentModuleName];
     saveAppState();
     closeWrongAnswersPage();
 
-    if (currentReviewMode === 'quiz') {
-        renderQuiz();
-    } else {
-        renderChecklist();
-    }
+    if (currentReviewMode === 'quiz') renderQuiz();
+    else renderChecklist();
     updateTopStudyBanner();
+    showLiveHudTemporarily(5000);
 }
 
 /* ========================================================= */
-/* ផ្នែកទី ២.១៖ STUDY PLANNER, CALENDAR & CHARGING BATTERY     */
+/* ផ្នែកទី ២.១៖ UNIQUE COUNTING, STUDY PLANNER, HUD & BATTERY  */
 /* ========================================================= */
 function getTodayKey() {
     const d = new Date();
@@ -2752,14 +3496,16 @@ function loadStudyPlan() {
     if (saved) {
         try { studyPlan = { ...studyPlan, ...JSON.parse(saved) }; } catch (e) {}
     }
+    if (!studyPlan.dailyUniqueIds) studyPlan.dailyUniqueIds = {};
+    if (!studyPlan.dailyLog) studyPlan.dailyLog = {};
+
     if (!studyPlan.examDate) {
         const defDate = new Date();
         defDate.setDate(defDate.getDate() + (studyPlan.totalDays || 30));
         studyPlan.examDate = formatDateYMD(defDate);
     }
-    if (!studyPlan.createdAt) {
-        studyPlan.createdAt = Date.now();
-    }
+    if (!studyPlan.createdAt) studyPlan.createdAt = Date.now();
+
     document.getElementById('plan-input-mode').value = studyPlan.inputMode || 'date';
     document.getElementById('plan-exam-date').value = studyPlan.examDate;
     document.getElementById('plan-total-days').value = studyPlan.totalDays || 30;
@@ -2794,11 +3540,57 @@ function togglePlanInputType() {
     }
 }
 
-function recordDailyQuestionActivity() {
+function recordDailyQuestionActivity(qUniqueId, modKey) {
+    if (!qUniqueId) return;
     const today = getTodayKey();
+    if (!studyPlan.dailyUniqueIds) studyPlan.dailyUniqueIds = {};
+    if (!Array.isArray(studyPlan.dailyUniqueIds[today])) studyPlan.dailyUniqueIds[today] = [];
     if (!studyPlan.dailyLog) studyPlan.dailyLog = {};
-    studyPlan.dailyLog[today] = (studyPlan.dailyLog[today] || 0) + 1;
-    saveStudyPlan();
+
+    let targetMod = MODULE_KEYS.includes(modKey) ? modKey : null;
+    if (!targetMod) {
+        const prefix = String(qUniqueId).split('_')[0];
+        if (MODULE_KEYS.includes(prefix)) targetMod = prefix;
+        else if (MODULE_KEYS.includes(currentModuleName)) targetMod = currentModuleName;
+    }
+
+    if (!appState.completedUniqueIds) appState.completedUniqueIds = {};
+    let alreadyCompletedEver = false;
+    MODULE_KEYS.forEach(k => {
+        if (Array.isArray(appState.completedUniqueIds[k]) && appState.completedUniqueIds[k].includes(qUniqueId)) {
+            alreadyCompletedEver = true;
+        }
+    });
+
+    if (!alreadyCompletedEver) {
+        if (targetMod) {
+            if (!Array.isArray(appState.completedUniqueIds[targetMod])) appState.completedUniqueIds[targetMod] = [];
+            appState.completedUniqueIds[targetMod].push(qUniqueId);
+        }
+        if (!studyPlan.dailyUniqueIds[today].includes(qUniqueId)) {
+            studyPlan.dailyUniqueIds[today].push(qUniqueId);
+            studyPlan.dailyLog[today] = studyPlan.dailyUniqueIds[today].length;
+            saveStudyPlan();
+        }
+    }
+}
+
+function getUniqueDoneCountForDate(dateKey) {
+    if (studyPlan.dailyUniqueIds && Array.isArray(studyPlan.dailyUniqueIds[dateKey])) {
+        return studyPlan.dailyUniqueIds[dateKey].length;
+    }
+    return 0;
+}
+
+function getUniqueDoneCountForModule(modKey) {
+    if (modKey === 'ALL') {
+        let sum = 0;
+        MODULE_KEYS.forEach(k => { sum += getUniqueDoneCountForModule(k); });
+        return sum;
+    }
+    const list = (appState.completedUniqueIds && Array.isArray(appState.completedUniqueIds[modKey])) ? appState.completedUniqueIds[modKey] : [];
+    const maxTotal = (window.allModulesData && window.allModulesData[modKey]) ? window.allModulesData[modKey].length : 0;
+    return Math.min(maxTotal, list.length);
 }
 
 function getRemainingDays() {
@@ -2814,56 +3606,91 @@ function getRemainingDays() {
     return studyPlan.totalDays || 30;
 }
 
+function updateLiveProgressHud() {
+    const hud = document.getElementById('live-progress-hud');
+    if (!hud || !window.allModulesData || !window.allModulesData['ALL']) return;
+    hud.classList.remove('hidden');
+
+    const todayKey = getTodayKey();
+    const calendarData = generateStudyCalendarData();
+    const todayCalObj = calendarData.find(x => x.date === todayKey);
+    const totalAllQ = window.allModulesData['ALL'].length;
+    const daysLeft = getRemainingDays();
+    const dailyTarget = todayCalObj ? todayCalObj.target : (daysLeft > 0 ? Math.ceil(totalAllQ / daysLeft) : totalAllQ);
+
+    const dayDone = getUniqueDoneCountForDate(todayKey);
+    const dayLeft = Math.max(0, dailyTarget - dayDone);
+    const dayPct = dailyTarget > 0 ? Math.min(100, Math.round((dayDone / dailyTarget) * 100)) : 0;
+    document.getElementById('hud-day-text').innerText = `ធ្វើ ${dayDone} | សល់ ${dayLeft}`;
+    document.getElementById('hud-day-bar').style.width = `${dayPct}%`;
+
+    const partTotal = (window.allModulesData[currentModuleName] || []).length;
+    const partDone = getUniqueDoneCountForModule(currentModuleName);
+    const partLeft = Math.max(0, partTotal - partDone);
+    const partPct = partTotal > 0 ? Math.min(100, Math.round((partDone / partTotal) * 100)) : 0;
+    document.getElementById('hud-part-label').innerText = currentModuleName === 'ALL' ? 'ផ្នែក ALL:' : `ផ្នែក ${currentModuleName}:`;
+    document.getElementById('hud-part-text').innerText = `ធ្វើ ${partDone} | សល់ ${partLeft}`;
+    document.getElementById('hud-part-bar').style.width = `${partPct}%`;
+
+    const allDone = getUniqueDoneCountForModule('ALL');
+    const allLeft = Math.max(0, totalAllQ - allDone);
+    const allPct = totalAllQ > 0 ? Math.min(100, Math.round((allDone / totalAllQ) * 100)) : 0;
+    document.getElementById('hud-all-text').innerText = `ធ្វើ ${allDone} | សល់ ${allLeft}`;
+    document.getElementById('hud-all-bar').style.width = `${allPct}%`;
+}
+
 function updateChargingBatteriesUI(todayDone, dailyTarget) {
     const totalPool = (window.allModulesData && window.allModulesData['ALL']) ? window.allModulesData['ALL'].length : 0;
-    const daysLeft = getRemainingDays();
-    const firstPassDaily = daysLeft > 0 ? Math.max(1, Math.ceil(totalPool / daysLeft)) : Math.max(1, totalPool);
+    const allUniqueDone = getUniqueDoneCountForModule('ALL');
 
     const rawPct = dailyTarget > 0 ? Math.round((todayDone / dailyTarget) * 100) : 0;
     const displayPct = Math.min(100, Math.max(0, rawPct));
     const visualHeight = Math.max(8, displayPct);
+    const leftCount = Math.max(0, dailyTarget - todayDone);
 
-    let maxRoundsDone = 0;
-    MODULE_KEYS.forEach(k => {
-        const r = (appState.moduleData[k] && appState.moduleData[k].roundsCompleted) ? appState.moduleData[k].roundsCompleted : 0;
-        if (r > maxRoundsDone) maxRoundsDone = r;
-    });
-    const currentRoundNum = (maxRoundsDone >= 1 || todayDone > firstPassDaily) ? Math.max(2, maxRoundsDone + 1) : 1;
+    const isFinishedAllUnique = totalPool > 0 && allUniqueDone >= totalPool;
+    const currentRoundNum = isFinishedAllUnique ? 2 : 1;
 
     let liquidGradient = "";
     let glowShadow = "";
     let boltColorClass = "";
     let roundLabel = "";
     let roundBadgeStyle = "";
+    let bottomBarBg = "";
 
     if (displayPct < 30) {
         liquidGradient = "linear-gradient(180deg, #fca5a5 0%, #ef4444 45%, #991b1b 100%)";
         glowShadow = "0 0 25px rgba(239, 68, 68, 0.75), inset 0 0 15px rgba(254, 202, 202, 0.5)";
         boltColorClass = "battery-bolt-svg text-rose-400";
         roundLabel = `ក្រោម 30% (ពណ៌ក្រហម - ជុំទី ${currentRoundNum})`;
-        roundBadgeStyle = "mt-3 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40";
+        roundBadgeStyle = "mt-2.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40";
+        bottomBarBg = "linear-gradient(90deg, #ef4444, #f87171)";
     } else if (currentRoundNum === 1) {
         liquidGradient = "linear-gradient(180deg, #ffffff 0%, #bbf7d0 30%, #4ade80 70%, #22c55e 100%)";
         glowShadow = "0 0 25px rgba(74, 222, 128, 0.75), inset 0 0 15px rgba(255, 255, 255, 0.8)";
         boltColorClass = "battery-bolt-svg text-lime-300";
         roundLabel = "ជុំទី 1 (ពណ៌ស ➔ បៃតង)";
-        roundBadgeStyle = "mt-3 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40";
+        roundBadgeStyle = "mt-2.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40";
+        bottomBarBg = "linear-gradient(90deg, #86efac, #22c55e)";
     } else {
         liquidGradient = "linear-gradient(180deg, #34d399 0%, #059669 40%, #065f46 80%, #064e3b 100%)";
         glowShadow = "0 0 30px rgba(5, 150, 105, 0.95), inset 0 0 18px rgba(16, 185, 129, 0.75)";
         boltColorClass = "battery-bolt-svg text-emerald-300";
         roundLabel = `ជុំទី ${currentRoundNum} (បៃតងដិតខ្លាំងតាម %)`;
-        roundBadgeStyle = "mt-3 px-3 py-1 rounded-full text-xs font-bold bg-teal-500/30 text-teal-200 border border-teal-400/50";
+        roundBadgeStyle = "mt-2.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-500/30 text-teal-200 border border-teal-400/50";
+        bottomBarBg = "linear-gradient(90deg, #10b981, #047857)";
     }
 
-    const targets = ['plan', 'popup'];
-    targets.forEach(prefix => {
+    ['plan', 'popup'].forEach(prefix => {
         const shell = document.getElementById(`${prefix}-battery-shell`);
         const liquid = document.getElementById(`${prefix}-battery-liquid`);
         const bolt = document.getElementById(`${prefix}-battery-bolt`);
         const pctEl = document.getElementById(`${prefix}-battery-pct`);
         const badgeEl = document.getElementById(`${prefix}-battery-round-badge`);
-        const subEl = document.getElementById(`${prefix}-battery-subtext`);
+        const barPctEl = document.getElementById(`${prefix}-battery-bar-pct`);
+        const bottomBar = document.getElementById(`${prefix}-battery-bottom-bar`);
+        const doneEl = document.getElementById(`${prefix}-battery-done-count`);
+        const leftEl = document.getElementById(`${prefix}-battery-left-count`);
 
         if (liquid) {
             liquid.style.height = `${visualHeight}%`;
@@ -2877,15 +3704,19 @@ function updateChargingBatteriesUI(todayDone, dailyTarget) {
             badgeEl.className = roundBadgeStyle;
             badgeEl.innerText = roundLabel;
         }
-        if (subEl) subEl.innerText = `សម្រេចបាន៖ ${todayDone} / ${dailyTarget} សំណួរ`;
+        if (barPctEl) barPctEl.innerText = `${displayPct}%`;
+        if (bottomBar) {
+            bottomBar.style.width = `${displayPct}%`;
+            bottomBar.style.background = bottomBarBg;
+        }
+        if (doneEl) doneEl.innerText = `✓ បានធ្វើ: ${todayDone}`;
+        if (leftEl) leftEl.innerText = `⏳ នៅសល់: ${leftCount}`;
     });
 }
 
 function generateStudyCalendarData() {
     const totalPool = (window.allModulesData && window.allModulesData['ALL']) ? window.allModulesData['ALL'].length : 0;
-    const targetRepeats = studyPlan.targetRepeats || 4;
-    const totalQuestionsGoal = totalPool * targetRepeats;
-    if (totalQuestionsGoal === 0) return [];
+    if (totalPool === 0) return [];
 
     let startDate = new Date(studyPlan.createdAt || Date.now());
     startDate.setHours(0,0,0,0);
@@ -2898,13 +3729,24 @@ function generateStudyCalendarData() {
         endDate.setDate(startDate.getDate() + (studyPlan.totalDays || 30) - 1);
     }
     endDate.setHours(0,0,0,0);
-
     if (endDate < startDate) endDate = new Date(startDate);
 
     const totalDays = Math.max(1, Math.round((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1);
     const todayKey = getTodayKey();
+    const startKey = formatDateYMD(startDate);
 
-    let remainingQuestionsToAllocate = totalQuestionsGoal;
+    const totalDoneAll = getUniqueDoneCountForModule('ALL');
+    let doneInCalendarRange = 0;
+    if (studyPlan.dailyUniqueIds) {
+        Object.keys(studyPlan.dailyUniqueIds).forEach(dKey => {
+            if (dKey >= startKey && dKey <= todayKey && Array.isArray(studyPlan.dailyUniqueIds[dKey])) {
+                doneInCalendarRange += studyPlan.dailyUniqueIds[dKey].length;
+            }
+        });
+    }
+    const doneBeforeStart = Math.max(0, totalDoneAll - doneInCalendarRange);
+    let remainingQuestionsToAllocate = Math.max(0, totalPool - doneBeforeStart);
+
     let calendarDays = [];
     let currDate = new Date(startDate);
 
@@ -2916,7 +3758,7 @@ function generateStudyCalendarData() {
             ? Math.ceil(remainingQuestionsToAllocate / daysRemainingFromHere) 
             : remainingQuestionsToAllocate;
 
-        const doneCount = (studyPlan.dailyLog && studyPlan.dailyLog[dateStr]) ? studyPlan.dailyLog[dateStr] : 0;
+        const doneCount = getUniqueDoneCountForDate(dateStr);
         const notDoneCount = Math.max(0, dailyTargetForThisDay - doneCount);
 
         let status = 'future';
@@ -2992,7 +3834,7 @@ function renderStudyCalendarUI() {
                         <strong class="font-bold">${item.target} សំណួរ</strong>
                     </div>
                     <div class="flex justify-between">
-                        <span>ធ្វើរួច៖</span>
+                        <span>ធ្វើរួច (Unique)៖</span>
                         <strong class="font-bold text-emerald-700">${item.done} សំណួរ</strong>
                     </div>
                     <div class="flex justify-between">
@@ -3072,21 +3914,22 @@ function getModuleStats(modKey) {
     const totalQ = (window.allModulesData && window.allModulesData[modKey]) ? window.allModulesData[modKey].length : 0;
     const mState = appState.moduleData[modKey] || createEmptyModuleObj();
     
+    const answered = getUniqueDoneCountForModule(modKey);
     const gameKeys = Object.keys(mState.gameProgress || {});
     const chkKeys = Object.keys(mState.checklistProgress || {});
     
-    let answered = 0;
-    let correct = 0;
+    let sessionAns = 0;
+    let sessionCor = 0;
 
     if (gameKeys.length >= chkKeys.length) {
-        answered = gameKeys.length;
-        gameKeys.forEach(k => { if (mState.gameProgress[k].isCorrect) correct++; });
+        sessionAns = gameKeys.length;
+        gameKeys.forEach(k => { if (mState.gameProgress[k].isCorrect) sessionCor++; });
     } else {
-        answered = chkKeys.length;
-        chkKeys.forEach(k => { if (mState.checklistProgress[k].isCorrect) correct++; });
+        sessionAns = chkKeys.length;
+        chkKeys.forEach(k => { if (mState.checklistProgress[k].isCorrect) sessionCor++; });
     }
 
-    const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+    const accuracy = sessionAns > 0 ? Math.round((sessionCor / sessionAns) * 100) : 0;
     const rounds = mState.roundsCompleted || 0;
 
     let neededRepeats = 0;
@@ -3097,7 +3940,7 @@ function getModuleStats(modKey) {
     else if (accuracy < 100) neededRepeats = 1;
     else neededRepeats = 0;
 
-    return { totalQ, answered, correct, accuracy, rounds, neededRepeats };
+    return { totalQ, answered, correct: sessionCor, sessionAns, accuracy, rounds, neededRepeats };
 }
 
 function calculateAndSaveStudyPlan() {
@@ -3105,9 +3948,8 @@ function calculateAndSaveStudyPlan() {
     const targetRepeats = parseInt(document.getElementById('plan-target-repeats').value) || 4;
     studyPlan.inputMode = mode;
     studyPlan.targetRepeats = targetRepeats;
-    if (!studyPlan.createdAt) {
-        studyPlan.createdAt = Date.now();
-    }
+    studyPlan.createdAt = Date.now();
+    studyPlan.dailyLog = {};
 
     if (mode === 'date') {
         const dateVal = document.getElementById('plan-exam-date').value;
@@ -3118,7 +3960,6 @@ function calculateAndSaveStudyPlan() {
         const daysVal = parseInt(document.getElementById('plan-total-days').value);
         if (isNaN(daysVal) || daysVal < 1) { alert("សូមបញ្ចូលចំនួនថ្ងៃឲ្យបានត្រឹមត្រូវ!"); return; }
         studyPlan.totalDays = daysVal;
-        studyPlan.createdAt = Date.now();
         const targetDate = new Date();
         targetDate.setDate(targetDate.getDate() + daysVal - 1);
         studyPlan.examDate = formatDateYMD(targetDate);
@@ -3128,6 +3969,7 @@ function calculateAndSaveStudyPlan() {
     saveStudyPlan();
     renderStudyPlanDashboard();
     updateTopStudyBanner();
+    updateLiveProgressHud();
 }
 
 function renderStudyPlanDashboard() {
@@ -3139,23 +3981,20 @@ function renderStudyPlanDashboard() {
     const todayKey = getTodayKey();
     const todayCalObj = calendarData.find(x => x.date === todayKey);
 
-    const totalQuestionsWithRepeats = totalPool * targetRepeats;
-    const dailyTarget = todayCalObj ? todayCalObj.target : (daysLeft > 0 ? Math.ceil(totalQuestionsWithRepeats / daysLeft) : totalQuestionsWithRepeats);
-    const dailyFirstPass = daysLeft > 0 ? Math.ceil(totalPool / daysLeft) : totalPool;
-
-    const todayDone = (studyPlan.dailyLog && studyPlan.dailyLog[todayKey]) ? studyPlan.dailyLog[todayKey] : 0;
+    const dailyTarget = todayCalObj ? todayCalObj.target : (daysLeft > 0 ? Math.ceil(totalPool / daysLeft) : totalPool);
+    const todayDone = getUniqueDoneCountForDate(todayKey);
     const todayPct = dailyTarget > 0 ? Math.min(100, Math.round((todayDone / dailyTarget) * 100)) : 0;
 
     updateChargingBatteriesUI(todayDone, dailyTarget);
 
-    let totalAnsAll = 0;
+    let totalSessionAnsAll = 0;
     let totalCorAll = 0;
     const tbody = document.getElementById('plan-module-table-body');
     tbody.innerHTML = '';
 
     MODULE_KEYS.forEach(modKey => {
         const st = getModuleStats(modKey);
-        totalAnsAll += st.answered;
+        totalSessionAnsAll += st.sessionAns;
         totalCorAll += st.correct;
 
         let badgeClass = "bg-slate-100 text-slate-700";
@@ -3183,31 +4022,31 @@ function renderStudyPlanDashboard() {
         tbody.appendChild(tr);
     });
 
-    const overallAcc = totalAnsAll > 0 ? Math.round((totalCorAll / totalAnsAll) * 100) : 0;
+    const overallAcc = totalSessionAnsAll > 0 ? Math.round((totalCorAll / totalSessionAnsAll) * 100) : 0;
 
     document.getElementById('stat-days-left').innerText = `${daysLeft} ថ្ងៃ`;
     document.getElementById('stat-exam-date-label').innerText = `ថ្ងៃប្រឡង៖ ${studyPlan.examDate || '-'}`;
     document.getElementById('stat-daily-q').innerText = `${dailyTarget} សំណួរ/ថ្ងៃ`;
-    document.getElementById('stat-total-q-pool').innerText = `(${dailyFirstPass} សំណួរថ្មី × ${targetRepeats} ជុំ Repeat)`;
+    document.getElementById('stat-total-q-pool').innerText = `សំណួរ Unique សរុប៖ ${totalPool}`;
     document.getElementById('stat-today-done').innerText = `${todayDone} / ${dailyTarget}`;
     document.getElementById('stat-today-percent').innerText = `${todayPct}% នៃផែនការថ្ងៃនេះ`;
     document.getElementById('stat-overall-acc').innerText = `${overallAcc}%`;
 
     let globalRepeatNeed = targetRepeats;
-    if (totalAnsAll > 0) {
+    if (totalSessionAnsAll > 0) {
         if (overallAcc >= 95) globalRepeatNeed = 1;
         else if (overallAcc >= 80) globalRepeatNeed = 2;
         else if (overallAcc >= 60) globalRepeatNeed = 3;
         else globalRepeatNeed = 4;
     }
-    document.getElementById('stat-repeat-advice-short').innerText = overallAcc === 100 && totalAnsAll >= totalPool 
+    document.getElementById('stat-repeat-advice-short').innerText = overallAcc === 100 && getUniqueDoneCountForModule('ALL') >= totalPool 
         ? "សម្រេចបាន 100%!" 
         : `គួរ Repeat ${globalRepeatNeed} ដងទៀត`;
 
     const adviceBox = document.getElementById('plan-smart-advice');
     adviceBox.innerHTML = `
-        • ដើម្បីបញ្ចប់សំណួរសរុបចំនួន <strong>${totalPool} សំណួរ</strong> ក្នុងរយៈពេល <strong>${daysLeft} ថ្ងៃ</strong> ដោយធ្វើការរំលឹក (Repeat) ចំនួន <strong>${targetRepeats} ដង</strong> អ្នកត្រូវធ្វើឲ្យបាន <strong>${dailyTarget} សំណួរក្នុងថ្ងៃនេះ</strong> (រួមបញ្ចូលទាំងការបែងចែកសំណួរដែលនៅសល់ពីថ្ងៃមុនៗ)។<br>
-        • ផ្អែកលើអត្រាធ្វើត្រូវបច្ចុប្បន្នរបស់អ្នក (<strong>${overallAcc}%</strong>) អ្នកគួរធ្វើការ <strong>Repeat ឡើងវិញយ៉ាងតិច ${globalRepeatNeed} ដងបន្ថែមទៀត</strong> ហើយប្រើប៊ូតុង <strong>«លទ្ធផល &rarr; [ធ្វើសំនួរខុសឡើងវិញ]»</strong> ដើម្បីឲ្យខួរក្បាលចងចាំចម្លើយបានច្បាស់ឈានទៅរកអត្រាធ្វើត្រូវ <strong>100%</strong> នៅថ្ងៃប្រឡងថ្នាក់ជាតិ។
+        • ដើម្បីបញ្ចប់សំណួរ Unique សរុបចំនួន <strong>${totalPool} សំណួរ</strong> ក្នុងរយៈពេល <strong>${daysLeft} ថ្ងៃ</strong> អ្នកត្រូវធ្វើសំណួរថ្មីឲ្យបាន <strong>${dailyTarget} សំណួរក្នុងថ្ងៃនេះ</strong> (ការធ្វើសំណួរដដែលៗឡើងវិញមិនត្រូវបានរាប់បន្ថែមក្នុងចំនួនសំណួរថ្មីប្រចាំថ្ងៃឡើយ)។<br>
+        • ផ្អែកលើអត្រាធ្វើត្រូវបច្ចុប្បន្នរបស់អ្នក (<strong>${overallAcc}%</strong>) អ្នកគួរធ្វើការ <strong>Repeat ឡើងវិញយ៉ាងតិច ${globalRepeatNeed} ដងបន្ថែមទៀត</strong> ហើយប្រើប៊ូតុង <strong>«លទ្ធផល &rarr; [ធ្វើសំនួរខុសឡើងវិញ]»</strong> ដើម្បីឈានទៅរកអត្រាធ្វើត្រូវ <strong>100%</strong>។
     `;
 
     renderStudyCalendarUI();
@@ -3224,21 +4063,642 @@ function updateTopStudyBanner() {
     const todayCalObj = calendarData.find(x => x.date === todayKey);
 
     const totalPool = window.allModulesData['ALL'].length;
-    const dailyTarget = todayCalObj ? todayCalObj.target : (daysLeft > 0 ? Math.ceil((totalPool * (studyPlan.targetRepeats || 4)) / daysLeft) : totalPool);
-    const todayDone = (studyPlan.dailyLog && studyPlan.dailyLog[todayKey]) ? studyPlan.dailyLog[todayKey] : 0;
+    const dailyTarget = todayCalObj ? todayCalObj.target : (daysLeft > 0 ? Math.ceil(totalPool / daysLeft) : totalPool);
+    const todayDone = getUniqueDoneCountForDate(todayKey);
 
     updateChargingBatteriesUI(todayDone, dailyTarget);
 
-    let totalAnsAll = 0, totalCorAll = 0;
+    let totalSessionAnsAll = 0, totalCorAll = 0;
     MODULE_KEYS.forEach(k => {
         const st = getModuleStats(k);
-        totalAnsAll += st.answered;
+        totalSessionAnsAll += st.sessionAns;
         totalCorAll += st.correct;
     });
-    const overallAcc = totalAnsAll > 0 ? Math.round((totalCorAll / totalAnsAll) * 100) : 0;
+    const overallAcc = totalSessionAnsAll > 0 ? Math.round((totalCorAll / totalSessionAnsAll) * 100) : 0;
 
     document.getElementById('banner-plan-text').innerText = `ផែនការថ្ងៃនេះ (${daysLeft} ថ្ងៃមុនប្រឡង)៖ សម្រេចបាន ${todayDone} / ${dailyTarget} សំណួរ`;
     document.getElementById('banner-accuracy-text').innerText = `អត្រាធ្វើត្រូវរួម៖ ${overallAcc}%`;
+}
+
+/* ========================================================= */
+/* ផ្នែកទី ២.២៖ MY NOTE (TEMPLATES 1-2-3) & PUBLIC SHARE NOTE */
+/* ========================================================= */
+let myNotesState = {
+    activeTemplateId: 'tpl_1',
+    templates: {
+        'tpl_1': { id: 'tpl_1', name: 'គម្រូទី ១', isImported: false, sourceNoteId: null, owner: null, items: {} },
+        'tpl_2': { id: 'tpl_2', name: 'គម្រូទី ២', isImported: false, sourceNoteId: null, owner: null, items: {} },
+        'tpl_3': { id: 'tpl_3', name: 'គម្រូទី ៣', isImported: false, sourceNoteId: null, owner: null, items: {} }
+    }
+};
+
+let editingNoteQId = null;
+let editingNoteHighlights = [];
+let requestingNoteObj = null;
+let bellListenerRef = null;
+
+function getNotesStorageKey() {
+    const cleanUser = sanitizeFirebaseKey(currentUsername || localStorage.getItem("last_logged_user") || "default");
+    return `gmExam_myNotes_${cleanUser}`;
+}
+
+function loadMyNotesState() {
+    const saved = localStorage.getItem(getNotesStorageKey());
+    if (saved) {
+        try {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.templates) myNotesState = parsed;
+        } catch (e) {}
+    }
+    ['tpl_1', 'tpl_2', 'tpl_3'].forEach((id, idx) => {
+        if (!myNotesState.templates[id]) {
+            myNotesState.templates[id] = { id, name: `គម្រូទី ${idx + 1}`, isImported: false, sourceNoteId: null, owner: null, items: {} };
+        }
+    });
+    if (!myNotesState.templates[myNotesState.activeTemplateId]) {
+        myNotesState.activeTemplateId = 'tpl_1';
+    }
+    refreshNoteTemplateSelectors();
+    verifyImportedNotesAccess();
+}
+
+function saveMyNotesState() {
+    localStorage.setItem(getNotesStorageKey(), JSON.stringify(myNotesState));
+    refreshNoteTemplateSelectors();
+}
+
+function getActiveNoteTemplate() {
+    return myNotesState.templates[myNotesState.activeTemplateId] || myNotesState.templates['tpl_1'];
+}
+
+function refreshNoteTemplateSelectors() {
+    const sideSel = document.getElementById('sidebar-note-template-select');
+    const shareSel = document.getElementById('share-template-select');
+    const tplList = Object.values(myNotesState.templates);
+
+    if (sideSel) {
+        sideSel.innerHTML = '';
+        tplList.forEach(tpl => {
+            const count = Object.keys(tpl.items || {}).length;
+            const prefix = tpl.isImported ? '🌐 ' : '📝 ';
+            const opt = document.createElement('option');
+            opt.value = tpl.id;
+            opt.textContent = `${prefix}${tpl.name} (${count} Note)`;
+            if (tpl.id === myNotesState.activeTemplateId) opt.selected = true;
+            sideSel.appendChild(opt);
+        });
+    }
+
+    if (shareSel) {
+        shareSel.innerHTML = '';
+        tplList.filter(t => !t.isImported).forEach(tpl => {
+            const count = Object.keys(tpl.items || {}).length;
+            const opt = document.createElement('option');
+            opt.value = tpl.id;
+            opt.textContent = `${tpl.name} (${count} Note)`;
+            shareSel.appendChild(opt);
+        });
+    }
+}
+
+function switchNoteTemplate(tplId) {
+    if (!myNotesState.templates[tplId]) return;
+    myNotesState.activeTemplateId = tplId;
+    saveMyNotesState();
+    verifyImportedNotesAccess();
+    if (appState.activeTab === 'lesson') renderLessonMode();
+    else if (appState.activeTab === 'checklist') renderChecklist();
+    else if (appState.activeTab === 'quiz') renderQuiz();
+}
+
+function renameActiveNoteTemplate() {
+    const tpl = getActiveNoteTemplate();
+    const newName = prompt("បញ្ចូលឈ្មោះថ្មីសម្រាប់គម្រូ Note នេះ៖", tpl.name);
+    if (newName && newName.trim() !== "") {
+        tpl.name = newName.trim();
+        saveMyNotesState();
+    }
+}
+
+function renderMyNoteCardBlock(qUniqueId, rawQuestionText) {
+    const tpl = getActiveNoteTemplate();
+    const item = tpl && tpl.items ? tpl.items[qUniqueId] : null;
+    const hasNote = item && item.note && item.note.trim() !== "";
+    const encodedQ = encodeURIComponent(rawQuestionText || "");
+
+    let noteDisplayHtml = '';
+    if (hasNote) {
+        noteDisplayHtml = `
+            <div class="mt-2 p-3 bg-emerald-50/90 border-l-4 border-emerald-600 rounded-r-lg text-sm text-emerald-950 leading-relaxed">
+                <div class="text-[11px] font-bold text-emerald-700 mb-0.5"><i class="fa-solid fa-note-sticky mr-1"></i> ${escapeHtml(tpl.name)}៖</div>
+                <div class="whitespace-pre-wrap">${escapeHtml(item.note)}</div>
+            </div>
+        `;
+    }
+
+    const editBtn = tpl.isImported
+        ? `<span class="text-[11px] text-indigo-600 font-bold"><i class="fa-solid fa-globe mr-1"></i> Note ចែករំលែកពី ${escapeHtml(tpl.owner || '')}</span>`
+        : `<button onclick="openMyNoteEditor('${qUniqueId}', '${encodedQ}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold rounded-md border border-emerald-300 shadow-sm">
+               <i class="fa-solid fa-pen-to-square"></i> My Note (${escapeHtml(tpl.name)})
+           </button>`;
+
+    return `
+        <div class="mt-3 pt-2.5 border-t border-slate-200/80">
+            <div class="flex items-center justify-between">${editBtn}</div>
+            ${noteDisplayHtml}
+        </div>
+    `;
+}
+
+function openMyNoteEditor(qUniqueId, encodedQuestionText) {
+    const tpl = getActiveNoteTemplate();
+    if (tpl.isImported) {
+        alert("នេះជា Note ដែលទាញយកពីអ្នកដទៃ (Read-Only)។ សូមប្តូរទៅ គម្រូទី ១, ២, ឬ ៣ របស់អ្នកដើម្បីកែសម្រួល!");
+        return;
+    }
+    editingNoteQId = qUniqueId;
+    const existing = (tpl.items && tpl.items[qUniqueId]) ? tpl.items[qUniqueId] : { note: "", highlights: [] };
+    editingNoteHighlights = Array.isArray(existing.highlights) ? [...existing.highlights] : [];
+
+    document.getElementById('editor-tpl-name').innerText = tpl.name;
+    document.getElementById('editor-question-preview').innerText = decodeURIComponent(encodedQuestionText || "");
+    document.getElementById('editor-note-textarea').value = existing.note || "";
+    renderEditorHighlightTags();
+    document.getElementById('modal-my-note-editor').classList.remove('hidden');
+}
+
+function closeMyNoteEditor() {
+    document.getElementById('modal-my-note-editor').classList.add('hidden');
+    editingNoteQId = null;
+}
+
+function highlightSelectedTextInEditor() {
+    const sel = window.getSelection ? window.getSelection().toString().trim() : "";
+    if (!sel) {
+        alert("សូមអូសជ្រើសរើសពាក្យនៅក្នុងប្រអប់សំណួរខាងលើជាមុនសិន!");
+        return;
+    }
+    if (!editingNoteHighlights.includes(sel)) {
+        editingNoteHighlights.push(sel);
+        renderEditorHighlightTags();
+    }
+}
+
+function removeEditorHighlightTag(idx) {
+    editingNoteHighlights.splice(idx, 1);
+    renderEditorHighlightTags();
+}
+
+function renderEditorHighlightTags() {
+    const box = document.getElementById('editor-highlights-tags');
+    if (!box) return;
+    if (editingNoteHighlights.length === 0) {
+        box.innerHTML = '<span class="text-xs text-slate-400">មិនទាន់មានពាក្យ Highlight ទេ</span>';
+        return;
+    }
+    box.innerHTML = editingNoteHighlights.map((txt, i) => `
+        <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-900 text-xs font-bold px-2.5 py-1 rounded-full border border-emerald-300">
+            ${escapeHtml(txt)}
+            <button onclick="removeEditorHighlightTag(${i})" class="text-rose-600 hover:text-rose-800 font-bold">&times;</button>
+        </span>
+    `).join('');
+}
+
+function saveMyNoteEditor() {
+    if (!editingNoteQId) return;
+    const tpl = getActiveNoteTemplate();
+    const noteText = document.getElementById('editor-note-textarea').value.trim();
+
+    if (!tpl.items) tpl.items = {};
+    if (!noteText && editingNoteHighlights.length === 0) {
+        delete tpl.items[editingNoteQId];
+    } else {
+        tpl.items[editingNoteQId] = { note: noteText, highlights: [...editingNoteHighlights] };
+    }
+    saveMyNotesState();
+    closeMyNoteEditor();
+    if (appState.activeTab === 'lesson') renderLessonMode();
+    else if (appState.activeTab === 'checklist') renderChecklist();
+}
+
+function deleteCurrentQuestionNote() {
+    if (!editingNoteQId) return;
+    const tpl = getActiveNoteTemplate();
+    if (tpl.items && tpl.items[editingNoteQId]) {
+        delete tpl.items[editingNoteQId];
+        saveMyNotesState();
+    }
+    closeMyNoteEditor();
+    if (appState.activeTab === 'lesson') renderLessonMode();
+    else if (appState.activeTab === 'checklist') renderChecklist();
+}
+
+function openPublicNotesModal(tab = 'browse') {
+    refreshNoteTemplateSelectors();
+    document.getElementById('modal-public-notes').classList.remove('hidden');
+    switchPublicNotesTab(tab);
+}
+
+function closePublicNotesModal() {
+    document.getElementById('modal-public-notes').classList.add('hidden');
+}
+
+function switchPublicNotesTab(tab) {
+    ['browse', 'share', 'requests'].forEach(t => {
+        const btn = document.getElementById(`pub-tab-${t}`);
+        const panel = document.getElementById(`pub-panel-${t}`);
+        if (btn) {
+            btn.className = (t === tab)
+                ? "flex-1 py-3 px-2 border-b-2 border-indigo-600 text-indigo-700 bg-white relative"
+                : "flex-1 py-3 px-2 border-b-2 border-transparent text-slate-500 hover:bg-slate-100 relative";
+        }
+        if (panel) {
+            if (t === tab) panel.classList.remove('hidden');
+            else panel.classList.add('hidden');
+        }
+    });
+
+    if (tab === 'browse') loadPublicNotesList();
+    else if (tab === 'share') loadMySharedNotesManager();
+    else if (tab === 'requests') loadIncomingRequestsUI();
+}
+
+async function publishMyNoteToPublic() {
+    if (!firebaseDb || !currentUsername) { alert("សូម Login ជាមុនសិន!"); return; }
+    const tplId = document.getElementById('share-template-select').value;
+    const shareType = document.getElementById('share-type-select').value;
+    const tpl = myNotesState.templates[tplId];
+
+    if (!tpl || !tpl.items || Object.keys(tpl.items).length === 0) {
+        alert("គម្រូ Note នេះមិនទាន់មានទិន្នន័យ Note ឬ Highlight នៅឡើយទេ! សូមសរសេរ Note យ៉ាងតិច ១ សំណួរសិន។");
+        return;
+    }
+
+    const ownerKey = sanitizeFirebaseKey(currentUsername);
+    const noteId = `${ownerKey}_${tpl.id}`;
+    const ref = firebaseDb.ref(`public_notes/${noteId}`);
+
+    try {
+        const snap = await ref.get();
+        const existingApproved = (snap.exists() && snap.val().approvedUsers) ? snap.val().approvedUsers : {};
+
+        await ref.set({
+            noteId: noteId,
+            owner: currentUsername,
+            ownerKey: ownerKey,
+            title: tpl.name,
+            shareType: shareType,
+            itemCount: Object.keys(tpl.items).length,
+            items: tpl.items,
+            approvedUsers: existingApproved,
+            updatedAt: Date.now()
+        });
+        alert(`✓ បានចែករំលែក "${tpl.name}" ទៅកាន់ Public ដោយជោគជ័យ!`);
+        loadMySharedNotesManager();
+    } catch (e) {
+        alert("មានបញ្ហាក្នុងការចែករំលែក៖ " + e.message);
+    }
+}
+
+async function loadPublicNotesList() {
+    const container = document.getElementById('public-notes-list-container');
+    if (!container || !firebaseDb) return;
+    container.innerHTML = '<div class="text-center py-6 text-slate-400 text-sm">កំពុងទាញយកបញ្ជី Public Notes...</div>';
+
+    try {
+        const snap = await firebaseDb.ref('public_notes').get();
+        if (!snap.exists()) {
+            container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">មិនទាន់មាន Note ចែករំលែកជាសាធារណៈនៅឡើយទេ។</div>';
+            return;
+        }
+        const myKey = sanitizeFirebaseKey(currentUsername);
+        const notes = Object.values(snap.val()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        container.innerHTML = '';
+
+        notes.forEach(n => {
+            const isMine = n.ownerKey === myKey;
+            const isFull = n.shareType === 'full';
+            const myAccessObj = n.approvedUsers ? n.approvedUsers[myKey] : null;
+            const isApprovedAndEnabled = myAccessObj && myAccessObj.enabled === true;
+
+            let actionBtnHtml = '';
+            if (isMine) {
+                actionBtnHtml = `<span class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg">Note របស់អ្នក</span>`;
+            } else if (isFull || isApprovedAndEnabled) {
+                actionBtnHtml = `<button onclick="pullSharedNoteToMyList('${n.noteId}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> ទាញយកចូលបញ្ជី Note
+                </button>`;
+            } else {
+                const safeTitle = encodeURIComponent(n.title || '');
+                actionBtnHtml = `<button onclick="openRequestNoteModal('${n.noteId}', '${n.ownerKey}', '${escapeHtml(n.owner)}', '${safeTitle}')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-4 py-2 rounded-lg shadow-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-lock"></i> ស្នើសុំសិទ្ធិ (Request)
+                </button>`;
+            }
+
+            const badge = isFull
+                ? `<span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Full Share</span>`
+                : `<span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Approval Share</span>`;
+
+            const card = document.createElement('div');
+            card.className = "bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-wrap justify-between items-center gap-3";
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-sm text-slate-800">${escapeHtml(n.title)}</span>
+                        ${badge}
+                    </div>
+                    <div class="text-xs text-slate-500 mt-1">
+                        ម្ចាស់ Note៖ <strong class="text-indigo-700">${escapeHtml(n.owner)}</strong> • មានចំណាំចំនួន <strong>${n.itemCount || 0} សំណួរ</strong>
+                    </div>
+                </div>
+                <div>${actionBtnHtml}</div>
+            `;
+            container.appendChild(card);
+        });
+    } catch (e) {
+        container.innerHTML = '<div class="text-rose-500 text-sm text-center py-4">មិនអាចទាញយកទិន្នន័យបានទេ!</div>';
+    }
+}
+
+async function pullSharedNoteToMyList(noteId) {
+    if (!firebaseDb) return;
+    try {
+        const snap = await firebaseDb.ref(`public_notes/${noteId}`).get();
+        if (!snap.exists()) { alert("Note នេះត្រូវបានលុបហើយ!"); return; }
+        const data = snap.val();
+        const myKey = sanitizeFirebaseKey(currentUsername);
+
+        if (data.shareType === 'approval') {
+            const access = data.approvedUsers ? data.approvedUsers[myKey] : null;
+            if (!access || access.enabled !== true) {
+                alert("អ្នកមិនមានសិទ្ធិប្រើប្រាស់ Note នេះទេ ឬម្ចាស់ Note បានបិទសិទ្ធិហើយ!");
+                return;
+            }
+        }
+
+        const localId = `imp_${noteId}`;
+        myNotesState.templates[localId] = {
+            id: localId,
+            name: `${data.title} (${data.owner})`,
+            isImported: true,
+            sourceNoteId: noteId,
+            owner: data.owner,
+            items: data.items || {}
+        };
+        myNotesState.activeTemplateId = localId;
+        saveMyNotesState();
+        closePublicNotesModal();
+        if (appState.activeTab === 'lesson') renderLessonMode();
+        else if (appState.activeTab === 'checklist') renderChecklist();
+        alert(`✓ បានទាញយក "${data.title}" ចូលក្នុងបញ្ជី My Note របស់អ្នកដោយជោគជ័យ!`);
+    } catch (e) {
+        alert("បរាជ័យក្នុងការទាញយក Note!");
+    }
+}
+
+function openRequestNoteModal(noteId, ownerKey, ownerName, encodedTitle) {
+    requestingNoteObj = { noteId, ownerKey, ownerName, title: decodeURIComponent(encodedTitle) };
+    document.getElementById('req-target-note-info').innerText = `ស្នើសុំ Note៖ "${requestingNoteObj.title}" ពីម្ចាស់គណនី៖ ${ownerName}`;
+    document.getElementById('req-message-input').value = "";
+    document.getElementById('modal-request-note').classList.remove('hidden');
+}
+
+function closeRequestNoteModal() {
+    document.getElementById('modal-request-note').classList.add('hidden');
+    requestingNoteObj = null;
+}
+
+async function submitNoteAccessRequest() {
+    if (!requestingNoteObj || !firebaseDb || !currentUsername) return;
+    const msg = document.getElementById('req-message-input').value.trim() || "សូមអនុញ្ញាតប្រើប្រាស់ Note នេះផង!";
+    const myKey = sanitizeFirebaseKey(currentUsername);
+    const reqId = `${requestingNoteObj.noteId}_${myKey}`;
+
+    try {
+        await firebaseDb.ref(`note_requests/${requestingNoteObj.ownerKey}/${reqId}`).set({
+            reqId: reqId,
+            noteId: requestingNoteObj.noteId,
+            noteTitle: requestingNoteObj.title,
+            fromUser: currentUsername,
+            fromUserKey: myKey,
+            message: msg,
+            status: 'pending',
+            timestamp: Date.now()
+        });
+        closeRequestNoteModal();
+        alert("✓ បានផ្ញើសំណើសុំទៅម្ចាស់ Note ដោយជោគជ័យ! សូមរង់ចាំម្ចាស់ Note យល់ព្រម (Approve)។");
+    } catch (e) {
+        alert("មិនអាចផ្ញើសំណើបានទេ!");
+    }
+}
+
+function startNotificationBellListener() {
+    stopNotificationBellListener();
+    if (!firebaseDb || !currentUsername) return;
+    const myKey = sanitizeFirebaseKey(currentUsername);
+    bellListenerRef = firebaseDb.ref(`note_requests/${myKey}`);
+    bellListenerRef.on('value', (snap) => {
+        let pendingCount = 0;
+        if (snap.exists()) {
+            Object.values(snap.val()).forEach(r => {
+                if (r.status === 'pending') pendingCount++;
+            });
+        }
+        ['sidebar-bell-badge', 'lesson-bell-badge', 'pub-tab-bell-badge'].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (pendingCount > 0) {
+                el.innerText = pendingCount;
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        });
+    });
+}
+
+function stopNotificationBellListener() {
+    if (bellListenerRef) {
+        bellListenerRef.off();
+        bellListenerRef = null;
+    }
+}
+
+async function loadIncomingRequestsUI() {
+    const container = document.getElementById('incoming-requests-container');
+    if (!container || !firebaseDb || !currentUsername) return;
+    const myKey = sanitizeFirebaseKey(currentUsername);
+    container.innerHTML = '<div class="text-center py-6 text-slate-400 text-sm">កំពុងពិនិត្យសំណើ...</div>';
+
+    const snap = await firebaseDb.ref(`note_requests/${myKey}`).get();
+    if (!snap.exists()) {
+        container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">មិនមានសំណើសុំ Note ថ្មីទេ។</div>';
+        return;
+    }
+    const pendingReqs = Object.values(snap.val()).filter(r => r.status === 'pending').sort((a,b) => b.timestamp - a.timestamp);
+    if (pendingReqs.length === 0) {
+        container.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">មិនមានសំណើសុំ Note ដែលកំពុងរង់ចាំទេ។</div>';
+        return;
+    }
+
+    container.innerHTML = '';
+    pendingReqs.forEach(r => {
+        const card = document.createElement('div');
+        card.className = "bg-white p-4 rounded-xl border border-amber-200 shadow-sm space-y-2.5";
+        card.innerHTML = `
+            <div class="flex justify-between items-start gap-2">
+                <div>
+                    <div class="text-sm font-bold text-slate-800"><i class="fa-solid fa-user text-indigo-600 mr-1"></i> ${escapeHtml(r.fromUser)}</div>
+                    <div class="text-xs text-slate-500">ស្នើសុំប្រើ Note៖ <strong class="text-emerald-700">${escapeHtml(r.noteTitle)}</strong></div>
+                </div>
+                <span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold">កំពុងរង់ចាំ</span>
+            </div>
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-xs text-slate-700 italic">
+                "${escapeHtml(r.message)}"
+            </div>
+            <div class="flex justify-end gap-2 pt-1">
+                <button onclick="respondToNoteRequest('${r.reqId}', '${r.noteId}', '${r.fromUserKey}', '${escapeHtml(r.fromUser)}', false)" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs px-4 py-1.5 rounded-lg">បដិសេធ</button>
+                <button onclick="respondToNoteRequest('${r.reqId}', '${r.noteId}', '${r.fromUserKey}', '${escapeHtml(r.fromUser)}', true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-1.5 rounded-lg shadow-sm">✓ យល់ព្រម (Approve)</button>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+async function respondToNoteRequest(reqId, noteId, fromUserKey, fromUserName, isApproved) {
+    if (!firebaseDb || !currentUsername) return;
+    const myKey = sanitizeFirebaseKey(currentUsername);
+
+    try {
+        if (isApproved) {
+            await firebaseDb.ref(`public_notes/${noteId}/approvedUsers/${fromUserKey}`).set({
+                username: fromUserName,
+                userKey: fromUserKey,
+                enabled: true,
+                approvedAt: Date.now()
+            });
+        }
+        await firebaseDb.ref(`note_requests/${myKey}/${reqId}`).update({
+            status: isApproved ? 'approved' : 'rejected'
+        });
+        loadIncomingRequestsUI();
+    } catch (e) {
+        alert("មានបញ្ហាក្នុងការឆ្លើយតបសំណើ!");
+    }
+}
+
+async function loadMySharedNotesManager() {
+    const container = document.getElementById('my-shared-notes-container');
+    if (!container || !firebaseDb || !currentUsername) return;
+    const myKey = sanitizeFirebaseKey(currentUsername);
+    container.innerHTML = '<div class="text-center py-4 text-slate-400 text-xs">កំពុងផ្ទុក...</div>';
+
+    const snap = await firebaseDb.ref('public_notes').get();
+    if (!snap.exists()) {
+        container.innerHTML = '<div class="text-slate-400 text-xs text-center py-4">អ្នកមិនទាន់បាន Share Note ណាមួយទេ។</div>';
+        return;
+    }
+
+    const myNotes = Object.values(snap.val()).filter(n => n.ownerKey === myKey);
+    if (myNotes.length === 0) {
+        container.innerHTML = '<div class="text-slate-400 text-xs text-center py-4">អ្នកមិនទាន់បាន Share Note ណាមួយទេ។</div>';
+        return;
+    }
+
+    container.innerHTML = '';
+    myNotes.forEach(n => {
+        const usersList = n.approvedUsers ? Object.values(n.approvedUsers) : [];
+        let usersHtml = '';
+        if (usersList.length === 0) {
+            usersHtml = `<div class="text-xs text-slate-400 italic py-2">មិនទាន់មានអ្នកស្នើសុំ/ប្រើប្រាស់ Note នេះទេ។</div>`;
+        } else {
+            usersHtml = usersList.map(u => `
+                <div class="flex justify-between items-center py-2 px-3 bg-slate-50 rounded-lg border border-slate-200">
+                    <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-user-check text-emerald-600 mr-1.5"></i> ${escapeHtml(u.username)}</span>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <span class="text-[11px] font-bold ${u.enabled ? 'text-emerald-600' : 'text-rose-500'}">${u.enabled ? 'បើក (ON)' : 'បិទ (OFF)'}</span>
+                        <input type="checkbox" class="sr-only access-toggle-checkbox" ${u.enabled ? 'checked' : ''} onchange="toggleUserNoteAccess('${n.noteId}', '${u.userKey}', this.checked)">
+                        <div class="access-toggle-bg relative w-10 h-5 bg-slate-300 rounded-full transition-colors">
+                            <div class="access-toggle-dot absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform"></div>
+                        </div>
+                    </label>
+                </div>
+            `).join('');
+        }
+
+        const card = document.createElement('div');
+        card.className = "bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3";
+        card.innerHTML = `
+            <div class="flex justify-between items-center border-b pb-2">
+                <div>
+                    <span class="font-bold text-sm text-slate-800">${escapeHtml(n.title)}</span>
+                    <span class="ml-2 text-[10px] font-bold px-2 py-0.5 rounded-full ${n.shareType === 'full' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                        ${n.shareType === 'full' ? 'Full Share' : 'Approval Share'}
+                    </span>
+                </div>
+                <button onclick="deleteMySharedNote('${n.noteId}')" class="text-rose-500 hover:text-rose-700 text-xs font-bold"><i class="fa-solid fa-trash"></i> ដកចេញពី Public</button>
+            </div>
+            <div class="space-y-2">
+                <div class="text-xs font-bold text-slate-500">បញ្ជីអ្នកប្រើប្រាស់ដែលមានសិទ្ធិ (បិទ/បើក Toggle)៖</div>
+                ${usersHtml}
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+async function toggleUserNoteAccess(noteId, targetUserKey, isEnabled) {
+    if (!firebaseDb) return;
+    try {
+        await firebaseDb.ref(`public_notes/${noteId}/approvedUsers/${targetUserKey}/enabled`).set(isEnabled);
+        loadMySharedNotesManager();
+    } catch (e) {
+        alert("មិនអាចកែប្រែសិទ្ធិបានទេ!");
+    }
+}
+
+async function deleteMySharedNote(noteId) {
+    if (!confirm("តើអ្នកពិតជាចង់ដក Note នេះចេញពី Public មែនទេ?")) return;
+    if (!firebaseDb) return;
+    await firebaseDb.ref(`public_notes/${noteId}`).remove();
+    loadMySharedNotesManager();
+}
+
+async function verifyImportedNotesAccess() {
+    if (!firebaseDb || !currentUsername) return;
+    const myKey = sanitizeFirebaseKey(currentUsername);
+    let changed = false;
+
+    for (const key of Object.keys(myNotesState.templates)) {
+        const tpl = myNotesState.templates[key];
+        if (tpl.isImported && tpl.sourceNoteId) {
+            try {
+                const snap = await firebaseDb.ref(`public_notes/${tpl.sourceNoteId}`).get();
+                if (!snap.exists()) {
+                    delete myNotesState.templates[key];
+                    changed = true;
+                } else {
+                    const data = snap.val();
+                    if (data.shareType === 'approval') {
+                        const access = data.approvedUsers ? data.approvedUsers[myKey] : null;
+                        if (!access || access.enabled !== true) {
+                            delete myNotesState.templates[key];
+                            changed = true;
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+    }
+
+    if (changed) {
+        if (!myNotesState.templates[myNotesState.activeTemplateId]) {
+            myNotesState.activeTemplateId = 'tpl_1';
+        }
+        saveMyNotesState();
+        if (appState.activeTab === 'lesson') renderLessonMode();
+        else if (appState.activeTab === 'checklist') renderChecklist();
+    }
 }
 
 /* ========================================================= */
