@@ -449,12 +449,27 @@
       <label for="password" class="block mb-1.5 text-slate-700 font-bold text-xs">Password</label>
       <input id="password" type="password" class="login-input" placeholder="Your password">
 
-      <div class="flex items-center gap-2.5 mb-3.5">
-        <input id="stay" type="checkbox">
-        <label for="stay" class="text-xs text-black font-normal m-0">Stay Login (បន្តនៅក្នុងប្រព័ន្ធ)</label>
+      <div class="flex items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2">
+          <input id="stay" type="checkbox">
+          <label for="stay" class="text-xs text-black font-normal m-0">Stay Login (បន្តនៅក្នុងប្រព័ន្ធ)</label>
+        </div>
+        <button type="button" onclick="openForgotPasswordModal()" class="text-xs font-bold text-sky-600 hover:underline">
+          ភ្លេចលេខសម្ងាត់?
+        </button>
       </div>
 
       <button id="loginBtn" class="login-btn">Login (ចូល)</button>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+        <button type="button" onclick="openTrialModal()" class="w-full py-2.5 px-3 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs md:text-sm shadow-sm flex items-center justify-center gap-1.5 transition-colors">
+          🎁 សាកល្បងឥតគិតថ្លៃ ២៤ ម៉ោង
+        </button>
+        <button type="button" onclick="openBuyOnlineModal('new')" class="w-full py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs md:text-sm shadow-sm flex items-center justify-center gap-1.5 transition-colors">
+          💳 ទិញគណនី Online ($5/ឆ្នាំ)
+        </button>
+      </div>
+
       <div id="msg"></div>
 
       <div class="mt-3 text-center text-slate-500 text-xs leading-snug">
@@ -492,10 +507,29 @@
   <div id="waitingBox">Waiting for account owner to approve...</div>
   <div id="approvalOverlay" style="display:none"></div>
 
-  <!-- ========================================================= -->
+
+
+
+
+
+
+    <!-- ========================================================= -->
   <!-- VIEWER: កម្មវិធី QUIZ វេជ្ជសាស្ត្រទូទៅ (GENERAL MEDICINE)    -->
   <!-- ========================================================= -->
   <div id="viewer" class="pt-9">
+
+    <!-- របារជូនដំណឹងសម្រាប់គណនីសាកល្បង (២៤ ម៉ោង | ៥០ សំណួរ | AI ៥ ដង) -->
+    <div id="trial-status-bar" class="hidden fixed bottom-0 left-0 right-0 z-[2500] bg-gradient-to-r from-amber-600 to-rose-600 text-white px-4 py-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2 text-xs md:text-sm">
+        <div class="flex flex-wrap items-center gap-2 font-bold">
+            <span>🎁 គណនីសាកល្បង (៥០ សំណួរដំបូង)</span>
+            <span class="bg-black/25 px-2 py-0.5 rounded-full">⏳ សល់ <span id="trial-countdown-text">--:--:--</span></span>
+            <span class="bg-black/25 px-2 py-0.5 rounded-full">✨ AI: <span id="trial-ai-count-text">0/5</span></span>
+        </div>
+        <button onclick="openBuyOnlineModal('new')" class="bg-white text-rose-700 hover:bg-amber-50 font-bold px-4 py-1.5 rounded-lg shadow text-xs">
+            💳 ដោះសោគណនីពេញ ($5/ឆ្នាំ)
+        </button>
+    </div>
+
     <!-- របារ Loading ៣ កម្រិតនៅផ្នែកខាងលើខាងស្តាំ (Auto-Minimize ជាចំណុចមូលតូចមានរលក) -->
     <div id="live-progress-hud" onclick="handleHudContainerClick(event)" class="hidden hud-minimized p-2.5 text-xs" title="ចុចដើម្បីមើលវឌ្ឍនភាពសិក្សា">
         <div id="hud-dot-view" class="w-full h-full flex items-center justify-center text-white text-[10px]">
@@ -543,7 +577,7 @@
     </div>
 
     <div class="text-slate-800 bg-slate-100 h-full overflow-hidden flex">
-        <!-- Sidebar Tracker & Public Share Note / My Note -->
+        <!-- Sidebar Tracker, Public Share Note, My Note & Profile -->
         <aside id="sidebar-tracker" class="fixed inset-y-0 left-0 z-40 w-72 bg-white border-r border-slate-200 shadow-2xl md:shadow-none transform -translate-x-full md:relative md:translate-x-0 transition-transform duration-300 flex flex-col pt-9 md:pt-0">
             <div class="p-4 border-b flex justify-between items-center bg-slate-50">
                 <h2 class="font-bold text-lg text-emerald-800 flex items-center gap-2">
@@ -581,6 +615,22 @@
                 <div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full border border-red-600 bg-red-500 shadow-sm"></div> ខុស (Incorrect)</div>
             </div>
             <div id="question-circles-container" class="flex-1 overflow-y-auto custom-scrollbar p-4 flex flex-wrap gap-2.5 content-start bg-slate-50"></div>
+
+            <!-- ប៊ូតុង Profile នៅបាតខាងក្រោម Sidebar (បិទ/បើកតាមត្រេ ៣ ☰) -->
+            <div class="p-3 border-t border-slate-200 bg-white shrink-0">
+                <button onclick="openProfileModal()" class="w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 transition-all text-left shadow-sm">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div id="sidebar-profile-avatar" class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div id="sidebar-profile-name" class="font-bold text-xs text-slate-800 truncate">My Profile</div>
+                            <div id="sidebar-profile-username" class="text-[11px] text-slate-500 truncate">@username</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-gear text-slate-400 text-sm shrink-0"></i>
+                </button>
+            </div>
         </aside>
 
         <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/40 z-30 hidden md:hidden backdrop-blur-sm transition-opacity" onclick="toggleSidebar()"></div>
@@ -594,9 +644,9 @@
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                         </button>
                         <h1 class="text-lg font-bold text-emerald-700">ត្រៀមប្រឡង វេជ្ជសាស្ត្រទូទៅ</h1>
-                        <div class="w-10"></div> 
+                        <div class="w-10"></div>
                     </div>
-                    
+
                     <h1 class="hidden md:block text-2xl md:text-3xl font-bold text-emerald-700 mb-1">កម្មវិធីត្រៀមប្រឡងថ្នាក់ជាតិ - វេជ្ជសាស្ត្រទូទៅ (General Medicine)</h1>
                     <p class="text-slate-500 text-sm md:text-base mb-4">ជ្រើសរើសមុខវិជ្ជាខាងក្រោម (Basic, Medicine, Surgery, Gyneco, Pediatric)</p>
 
@@ -689,7 +739,7 @@
                         </div>
                         <div id="quiz-options-container" class="space-y-3 mb-6"></div>
                         <div id="quiz-feedback" class="hidden p-4 rounded-lg mb-4 font-bold text-base"></div>
-                        
+
                         <div id="quiz-note-wrapper" class="hidden mb-4">
                             <button onclick="toggleQuizNote()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-800 text-sm font-bold rounded-md border border-amber-300 shadow-sm">
                                 [បញ្ជាក់]
@@ -941,7 +991,14 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
+
+
+
+
+
+
+
+    <!-- ========================================================= -->
   <!-- ALL MODALS                                                -->
   <!-- ========================================================= -->
   <div id="modal-settings" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex justify-center items-center z-[3000] p-4">
@@ -1010,12 +1067,6 @@
                           <input type="number" id="setting-timer-custom" min="1" max="300" value="25" class="w-full border border-slate-300 rounded-md px-3 py-1.5 text-sm font-bold text-rose-600 bg-white" placeholder="ឧ. 25">
                       </div>
                   </div>
-
-
-
-
-
-
 
                   <div id="timer-question-wrapper" class="hidden space-y-2 bg-amber-50/70 p-3 rounded-lg border border-amber-200">
                       <label class="block text-xs font-bold text-slate-600">ជ្រើសរើសវិនាទីក្នុង ១ សំណួរ (អស់ម៉ោងលោតទៅសំណួរបន្ទាប់ស្វ័យប្រវត្តិ)៖</label>
@@ -1342,6 +1393,206 @@
       </div>
   </div>
 
+  <!-- MODAL: FREE TRIAL 24H -->
+  <div id="modal-free-trial" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[4500] flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+          <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-5 py-4 flex justify-between items-center">
+              <h3 class="font-bold text-base flex items-center gap-2">🎁 សាកល្បងឥតគិតថ្លៃ ២៤ ម៉ោង</h3>
+              <button onclick="closeTrialModal()" class="text-white/80 hover:text-white bg-black/20 rounded-lg px-2 py-0.5">&times;</button>
+          </div>
+          <div class="p-5 space-y-3.5">
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 space-y-1">
+                  <div>✓ សាកល្បង <strong>៥០ សំណួរដំបូង</strong> ក្នុងមុខវិជ្ជានីមួយៗ (មេរៀន, Game, Checklist)</div>
+                  <div>✓ សាកប្រើ <strong>AI ពន្យល់ & ពាក្យគន្លឹះ ចំនួន ៥ ដង</strong></div>
+                  <div>✓ ប្រើប្រាស់បាន <strong>២៤ ម៉ោង</strong> (១ ឧបករណ៍ / ១ ដង)</div>
+              </div>
+              <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">ឈ្មោះរបស់អ្នក៖</label>
+                  <input id="trial-name-input" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="ឧ. ដារ៉ា">
+              </div>
+              <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">លេខទូរស័ព្ទ ឬ Telegram៖</label>
+                  <input id="trial-contact-input" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="ឧ. 012 345 678">
+              </div>
+              <div id="trial-error-msg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 p-2.5 rounded-lg border border-rose-200"></div>
+          </div>
+          <div class="px-5 py-3.5 bg-slate-50 border-t flex justify-end gap-2">
+              <button onclick="closeTrialModal()" class="bg-white border border-slate-300 text-slate-700 font-bold py-2 px-4 rounded-lg text-sm">បិទ</button>
+              <button id="btn-start-trial" onclick="startFreeTrial()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-6 rounded-lg text-sm shadow">ចាប់ផ្តើមសាកល្បង</button>
+          </div>
+      </div>
+  </div>
+
+  <!-- MODAL: BUY ONLINE (KHQR + TELEGRAM 1-CLICK APPROVE) -->
+  <div id="modal-buy-online" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[4600] flex items-center justify-center p-3 md:p-4">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[92vh]">
+          <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-5 py-4 flex justify-between items-center shrink-0">
+              <h3 class="font-bold text-base md:text-lg flex items-center gap-2">💳 ទិញគណនីពេញ Online (KHQR)</h3>
+              <button onclick="closeBuyOnlineModal()" class="text-white/80 hover:text-white bg-black/20 rounded-lg px-2.5 py-0.5">&times;</button>
+          </div>
+
+          <div id="buy-form-view" class="p-5 overflow-y-auto custom-scrollbar space-y-4">
+              <div class="grid grid-cols-2 gap-2.5">
+                  <label class="cursor-pointer border-2 rounded-xl p-3 text-center transition-all has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50">
+                      <input type="radio" name="buy_plan" value="new" checked onchange="updateBuyPlanUI()" class="sr-only">
+                      <div class="font-bold text-sm text-slate-800">គណនីថ្មី</div>
+                      <div class="text-lg font-bold text-emerald-700">$5 / ១ឆ្នាំ</div>
+                  </label>
+                  <label class="cursor-pointer border-2 rounded-xl p-3 text-center transition-all has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50">
+                      <input type="radio" name="buy_plan" value="renew" onchange="updateBuyPlanUI()" class="sr-only">
+                      <div class="font-bold text-sm text-slate-800">បន្តសុពលភាព</div>
+                      <div class="text-lg font-bold text-sky-700">$2 / ១ឆ្នាំ</div>
+                  </label>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center space-y-2">
+                  <div class="text-xs font-bold text-slate-700">១. ស្កេន KHQR ខាងក្រោមដើម្បីបង់ប្រាក់ចំនួន <span id="buy-price-label" class="text-rose-600 text-sm">$5.00</span></div>
+                  <img id="khqr-img-preview" src="" alt="KHQR Payment" class="w-48 h-auto mx-auto rounded-xl border-2 border-white shadow-md">
+                  <div class="text-[11px] text-slate-500">គាំទ្រ ABA, ACLEDA, Wing និងគ្រប់ធនាគារ KHQR</div>
+              </div>
+
+              <div class="space-y-2.5">
+                  <div class="text-xs font-bold text-slate-700">២. បំពេញព័ត៌មានគណនីដែលអ្នកចង់ប្រើប្រាស់៖</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <input id="buy-username" type="text" class="border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="Username (ឧ. Dara2026)">
+                      <input id="buy-password" type="text" class="border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="Password (លេខសម្ងាត់)">
+                  </div>
+                  <input id="buy-contact" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="លេខទូរស័ព្ទ ឬ Telegram របស់អ្នក">
+              </div>
+
+              <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-slate-700">៣. បង្ហោះរូបភាពវិក្កយបត្របង់ប្រាក់ (Slip)៖</label>
+                  <input id="buy-slip-file" type="file" accept="image/*" onchange="handleSlipSelected(this)" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white">
+                  <img id="buy-slip-preview" src="" class="hidden max-h-40 mx-auto rounded-lg border border-slate-200 mt-2">
+              </div>
+
+              <div id="buy-error-msg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 p-2.5 rounded-lg border border-rose-200"></div>
+
+              <button id="btn-submit-payment" onclick="submitOnlinePayment()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md text-sm">
+                  📤 បញ្ជូនវិក្កយបត្រ & បើកគណនី
+              </button>
+          </div>
+
+          <div id="buy-waiting-view" class="hidden p-8 text-center space-y-4">
+              <div class="w-14 h-14 mx-auto border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin"></div>
+              <h4 class="font-bold text-lg text-slate-800">កំពុងរង់ចាំ Admin អនុម័ត...</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                  លេខកូដបញ្ជាទិញ៖ <strong id="waiting-order-id" class="text-emerald-700"></strong><br>
+                  វិក្កយបត្ររបស់អ្នកត្រូវបានផ្ញើទៅកាន់ Admin ហើយ។ ពេល Admin ចុច Approve គណនីរបស់អ្នកនឹងបើកចូលរៀនដោយស្វ័យប្រវត្តិភ្លាម!
+              </p>
+              <a href="https://t.me/chet_chamroeun" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 underline">
+                  <i class="fa-brands fa-telegram"></i> ទាក់ទង Admin ផ្ទាល់តាម Telegram ដើម្បីអនុម័តលឿន
+              </a>
+          </div>
+      </div>
+  </div>
+
+  <!-- MODAL: UPGRADE PROMPT (ពេលប្រើ AI លើស ៥ ដង ឬផុត ២៤ ម៉ោង) -->
+  <div id="modal-upgrade-prompt" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[4550] flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 text-center space-y-4">
+          <div class="w-14 h-14 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-crown"></i>
+          </div>
+          <h3 id="upgrade-prompt-title" class="font-bold text-lg text-slate-800">ដំឡើងទៅគណនីពេញ</h3>
+          <p id="upgrade-prompt-msg" class="text-sm text-slate-600 leading-relaxed"></p>
+          <div class="flex flex-col gap-2.5 pt-2">
+              <button onclick="closeUpgradePrompt(); openBuyOnlineModal('new');" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow text-sm">
+                  💳 ទិញគណនីពេញឥឡូវនេះ ($5 / ១ឆ្នាំ)
+              </button>
+              <button onclick="closeUpgradePrompt()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs">
+                  បិទសិន
+              </button>
+          </div>
+      </div>
+  </div>
+
+  <!-- MODAL: MY PROFILE -->
+  <div id="modal-user-profile" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[4650] flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[92vh]">
+          <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-5 py-4 flex justify-between items-center shrink-0">
+              <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-user-pen"></i> ព័ត៌មានគណនី (My Profile)</h3>
+              <button onclick="closeProfileModal()" class="text-white/80 hover:text-white bg-black/20 rounded-lg px-2.5 py-0.5">&times;</button>
+          </div>
+          <div class="p-5 overflow-y-auto custom-scrollbar space-y-3.5">
+              <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">ឈ្មោះពេញ (Name)៖</label>
+                  <input id="prof-fullname" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="បញ្ចូលឈ្មោះរបស់អ្នក">
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                  <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Username (សម្រាប់ Login)៖</label>
+                      <input id="prof-username" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                  </div>
+                  <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">ភេទ (Sex)៖</label>
+                      <select id="prof-sex" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                          <option value="Male">ប្រុស (Male)</option>
+                          <option value="Female">ស្រី (Female)</option>
+                      </select>
+                  </div>
+              </div>
+
+              <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-1.5">
+                  <label class="block text-xs font-bold text-sky-900">🔑 លេខកូដសង្គ្រោះ ៦ ខ្ទង់ (Recovery PIN)៖</label>
+                  <input id="prof-pin" type="password" inputmode="numeric" maxlength="6" class="w-full border border-sky-300 rounded-lg px-3 py-2 text-sm bg-white" placeholder="ឧ. 123456 (ទុកសម្រាប់ Reset ពេលភ្លេច Password)">
+                  <div id="prof-pin-status" class="text-[11px] text-sky-700"></div>
+              </div>
+
+              <div class="border-t pt-3 space-y-2.5">
+                  <div class="text-xs font-bold text-slate-700">ប្តូរលេខសម្ងាត់ (ទុកទទេ បើមិនចង់ប្តូរ)៖</div>
+                  <input id="prof-curr-pass" type="password" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="លេខសម្ងាត់បច្ចុប្បន្ន">
+                  <input id="prof-new-pass" type="password" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="លេខសម្ងាត់ថ្មី (យ៉ាងតិច ៤ ខ្ទង់)">
+              </div>
+
+              <div id="prof-msg" class="hidden text-xs font-bold p-2.5 rounded-lg"></div>
+          </div>
+          <div class="px-5 py-3.5 bg-slate-50 border-t flex justify-end gap-2 shrink-0">
+              <button onclick="closeProfileModal()" class="bg-white border border-slate-300 text-slate-700 font-bold py-2 px-4 rounded-lg text-sm">បិទ</button>
+              <button id="btn-save-profile" onclick="saveUserProfile()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-lg text-sm shadow">រក្សាទុក (Save)</button>
+          </div>
+      </div>
+  </div>
+
+  <!-- MODAL: FORGOT PASSWORD (HYBRID: PIN + TELEGRAM) -->
+  <div id="modal-forgot-password" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[4700] flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+          <div class="bg-sky-600 text-white px-5 py-4 flex justify-between items-center">
+              <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-key"></i> ស្តារលេខសម្ងាត់ឡើងវិញ</h3>
+              <button onclick="closeForgotPasswordModal()" class="text-white/80 hover:text-white bg-black/20 rounded-lg px-2.5 py-0.5">&times;</button>
+          </div>
+
+          <div class="flex border-b bg-slate-50 text-xs font-bold">
+              <button id="fp-tab-pin" onclick="switchForgotTab('pin')" class="flex-1 py-3 border-b-2 border-sky-600 text-sky-700 bg-white">🔑 ប្រើលេខ PIN (ភ្លាមៗ)</button>
+              <button id="fp-tab-tg" onclick="switchForgotTab('tg')" class="flex-1 py-3 border-b-2 border-transparent text-slate-500">✈️ ស្នើសុំតាម Admin</button>
+          </div>
+
+          <div id="fp-panel-pin" class="p-5 space-y-3">
+              <p class="text-xs text-slate-600">សម្រាប់គណនីដែលធ្លាប់បានកំណត់លេខកូដ PIN ៦ ខ្ទង់ក្នុង Profile រួចហើយ៖</p>
+              <input id="fp-pin-user" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="Username របស់អ្នក">
+              <input id="fp-pin-code" type="password" inputmode="numeric" maxlength="6" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="លេខកូដ PIN ៦ ខ្ទង់">
+              <input id="fp-pin-newpass" type="password" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="លេខសម្ងាត់ថ្មី">
+              <div id="fp-pin-msg" class="hidden text-xs font-bold p-2.5 rounded-lg"></div>
+              <button onclick="submitForgotByPin()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl text-sm shadow">ប្តូរលេខសម្ងាត់ភ្លាមៗ</button>
+          </div>
+
+          <div id="fp-panel-tg" class="hidden p-5 space-y-3">
+              <div id="fp-tg-form" class="space-y-3">
+                  <p class="text-xs text-slate-600">បើមិនទាន់មានលេខ PIN ទេ សូមបំពេញព័ត៌មានខាងក្រោមដើម្បីស្នើសុំ Admin ប្តូរជូន៖</p>
+                  <input id="fp-tg-user" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="Username របស់អ្នក">
+                  <input id="fp-tg-contact" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="លេខទូរស័ព្ទ ឬ Telegram">
+                  <input id="fp-tg-newpass" type="password" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="លេខសម្ងាត់ថ្មីដែលអ្នកចង់ប្រើ">
+                  <div id="fp-tg-msg" class="hidden text-xs font-bold p-2.5 rounded-lg"></div>
+                  <button id="btn-fp-tg" onclick="submitForgotByTelegram()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm shadow">📤 ផ្ញើសំណើទៅ Admin</button>
+              </div>
+              <div id="fp-tg-waiting" class="hidden text-center py-4 space-y-3">
+                  <div class="w-10 h-10 mx-auto border-4 border-sky-200 border-t-sky-600 rounded-full animate-spin"></div>
+                  <div class="font-bold text-sm text-slate-800">កំពុងរង់ចាំ Admin អនុម័ត...</div>
+                  <div class="text-xs text-slate-500">លេខកូដសំណើ៖ <strong id="fp-waiting-id" class="text-sky-700"></strong></div>
+              </div>
+          </div>
+      </div>
+  </div>
+
   <!-- INSTALL BANNER -->
   <div id="pwaBanner" class="pwa-install-banner">
     <div class="flex items-center gap-3 flex-1">
@@ -1356,7 +1607,6 @@
       <button id="pwaCloseBtn" class="text-slate-400 text-lg p-1"><i class="fa-solid fa-xmark"></i></button>
     </div>
   </div>
-
 
 
 
@@ -1424,7 +1674,7 @@ function getUserStorageKeys(username) {
 
 async function pushDataToFirebaseBridge() {
   const user = currentUsername || localStorage.getItem("last_logged_user");
-  if (!user || !firebaseDb) return;
+  if (!user || !firebaseDb || isTrialMode) return;
   try {
     const keys = getUserStorageKeys(user);
     const payload = {
@@ -1450,7 +1700,7 @@ function scheduleAutoBridgePush() {
 
 async function pullDataFromFirebaseBridgeAndClean() {
   const user = currentUsername || localStorage.getItem("last_logged_user");
-  if (!user || !firebaseDb) return false;
+  if (!user || !firebaseDb || isTrialMode) return false;
   try {
     const bridgeRef = firebaseDb.ref("sync_bridge/" + sanitizeFirebaseKey(user));
     const snapshot = await bridgeRef.get();
@@ -1470,10 +1720,11 @@ async function pullDataFromFirebaseBridgeAndClean() {
 }
 
 /* ========================================================= */
-/* ផ្នែកទី ១៖ SECURITY LOGIN & DYNAMIC JS LOADER               */
+/* ផ្នែកទី ១៖ SECURITY LOGIN, TRIAL CONFIG & DYNAMIC LOADER   */
 /* ========================================================= */
 const BACKEND = "https://one-device-02.onrender.com";
 const QUESTIONS_JS_FILE = "questions.js";
+const KHQR_IMAGE_URL = "https://raw.githubusercontent.com/national-quiz-kh/medicine/refs/heads/main/CHAMROEUN%20CHET%20KH%20QR.png";
 
 const profiles = {
   Senghuor: { message: "Wish you Success Dr.Senghuor!", image: "https://blogger.googleusercontent.com/img/a/AVvXsEgx0sNo6fWu6Xyo-3LzJ0SDbo4f9qptlIrqobHMlUKhTtGBjFVl5Vzy_dAskTctcZGui7vpR_cYvAG-vtJoExw3T54z0ro__J6FQVIq1CaqCtGm8eHqoEAuACMidF565u-NZQ3hWQv-4lFcMnVkbb6q5HTqS3BkeWpbKEsdrkxqNgjajNmnFej7KrQthII=s16000" }
@@ -1484,6 +1735,15 @@ let lastLoginAttempt = null;
 let pollingIntervalFirst = null;
 let retryIntervalSecond = null;
 let isQuizScriptLoaded = false;
+
+let isTrialMode = false;
+let trialState = { expireAt: 0, aiUsed: 0, aiLimit: 5, maxQuestions: 50, name: "" };
+let trialCountdownInterval = null;
+let compressedSlipBase64 = "";
+let paymentPollInterval = null;
+let pendingPaidCredentials = null;
+let userProfileData = { fullName: "", username: "", sex: "Male", hasPin: false };
+let resetPollInterval = null;
 
 window.addEventListener('load', () => {
   const splashScreen = document.getElementById('splash-screen');
@@ -1522,7 +1782,7 @@ function sendLogoutRequestToBackend() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username: user, token: token }),
-      keepalive: true 
+      keepalive: true
     }).catch(() => {});
   }
 }
@@ -1556,6 +1816,13 @@ async function forceLocalLogout(reasonMsg) {
   stopNotificationBellListener();
   minimizeLiveHud();
   setExamFocusMode(false);
+
+  isTrialMode = false;
+  if (trialCountdownInterval) { clearInterval(trialCountdownInterval); trialCountdownInterval = null; }
+  if (paymentPollInterval) { clearInterval(paymentPollInterval); paymentPollInterval = null; }
+  if (resetPollInterval) { clearInterval(resetPollInterval); resetPollInterval = null; }
+  document.getElementById("trial-status-bar")?.classList.add("hidden");
+
   await pushDataToFirebaseBridge();
   sendLogoutRequestToBackend();
   localStorage.removeItem("session_token");
@@ -1565,14 +1832,19 @@ async function forceLocalLogout(reasonMsg) {
   currentUsername = null;
   stopFirstDevicePolling();
   stopSecondDeviceRetry();
-    
-  ["modal-settings","modal-resume","modal-confirm","modal-wrong-results","modal-calendar-popup","modal-my-note-editor","modal-public-notes","modal-request-note","live-progress-hud"]
-    .forEach(id => document.getElementById(id)?.classList.add("hidden"));
+
+  [
+    "modal-settings","modal-resume","modal-confirm","modal-wrong-results",
+    "modal-calendar-popup","modal-my-note-editor","modal-public-notes",
+    "modal-request-note","modal-free-trial","modal-buy-online",
+    "modal-upgrade-prompt","modal-user-profile","modal-forgot-password",
+    "live-progress-hud"
+  ].forEach(id => document.getElementById(id)?.classList.add("hidden"));
 
   document.getElementById("viewer").style.display = "none";
   document.getElementById("login-container").style.display = "flex";
   document.getElementById("logoutBtn").style.display = "none";
-  
+
   if (reasonMsg) {
     showMsg(reasonMsg);
     alert(reasonMsg);
@@ -1600,7 +1872,7 @@ async function enterViewer() {
   document.getElementById("login-container").style.display = "none";
   document.getElementById("viewer").style.display = "block";
   document.getElementById("logoutBtn").style.display = "inline-block";
-  
+
   await pullDataFromFirebaseBridgeAndClean();
 
   loadQuestionsFromJSAndInitQuiz();
@@ -1616,11 +1888,11 @@ async function enterViewer() {
   if (savedUser && savedToken) {
     if (lastActive && (Date.now() - parseInt(lastActive)) > ONE_MONTH_MS) {
       forceLocalLogout("គណនីរបស់អ្នកត្រូវបាន Logout ដោយស្វ័យប្រវត្តិ ដោយសារមិនមានសកម្មភាពរយៈពេល ១ខែ។");
-      return; 
+      return;
     }
-    updateActivityTime(); 
+    updateActivityTime();
     currentUsername = savedUser;
-    enterViewer(); 
+    enterViewer();
     startFirstDevicePolling();
   }
 })();
@@ -1651,11 +1923,13 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
   const result = await attemptLogin(username, password);
 
   if (result.success) {
+    isTrialMode = false;
+    document.getElementById("trial-status-bar")?.classList.add("hidden");
     if (result.token) localStorage.setItem("session_token", result.token);
     localStorage.setItem("last_logged_user", username);
     if (stay) localStorage.setItem("stay_user", username);
     else localStorage.removeItem("stay_user");
-    
+
     updateActivityTime();
     currentUsername = username;
     await enterViewer();
@@ -1682,7 +1956,7 @@ function startSecondDeviceRetry() {
   let attempts = 0;
   retryIntervalSecond = setInterval(async () => {
     attempts++;
-    if (!lastLoginAttempt || attempts > 40) { 
+    if (!lastLoginAttempt || attempts > 40) {
       stopSecondDeviceRetry();
       document.getElementById("waitingBox").style.display = "none";
       showMsg("No response. Please try again later.");
@@ -1717,13 +1991,13 @@ function stopSecondDeviceRetry() {
 function startFirstDevicePolling() {
   stopFirstDevicePolling();
   pollingIntervalFirst = setInterval(async () => {
-    if (!currentUsername) return;
+    if (!currentUsername || isTrialMode) return;
     const token = localStorage.getItem("session_token");
     try {
       const res = await fetch(BACKEND + "/check-requests", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: currentUsername, token: token }) 
+        body: JSON.stringify({ username: currentUsername, token: token })
       });
       const d = await res.json();
       if (d.success === false && (d.forceLogout === true || (d.message && d.message.includes("token")))) {
@@ -1747,7 +2021,7 @@ function showApprovalPopup(username, requestId, deviceInfo) {
 
   const prof = profiles[username] || { message: `User ${username}`, image: "https://raw.githubusercontent.com/chamroeunchet-blip/icon/refs/heads/main/android-chrome-192x192.png" };
   const overlay = document.getElementById("approvalOverlay");
-  
+
   let infoHtml = "";
   if (deviceInfo) {
     infoHtml = `
@@ -1830,21 +2104,21 @@ let appSettings = {
     qTimerMode: "30",
     qTimerCustomSeconds: 40,
     qTimerSeconds: 30,
-    perModuleRange: {} 
+    perModuleRange: {}
 };
 
 let quizTimerInterval = null;
 let currentQuestionRemainingSec = 0;
 
 function createEmptyModuleObj() {
-    return { 
-        mode: 'quiz', 
-        questions: [], 
-        currentIndex: 0, 
-        score: 0, 
-        hasAnsweredCurrent: false, 
-        checklistProgress: {}, 
-        gameProgress: {}, 
+    return {
+        mode: 'quiz',
+        questions: [],
+        currentIndex: 0,
+        score: 0,
+        hasAnsweredCurrent: false,
+        checklistProgress: {},
+        gameProgress: {},
         roundsCompleted: 0,
         needsResumePrompt: false,
         remainingSeconds: 0
@@ -1961,6 +2235,14 @@ async function askAIForQuestion(qUniqueId, encodedQ, encodedCorrect, encodedInco
     const box = document.getElementById(boxElementId);
     if (!box) return;
 
+    if (isTrialMode && trialState.aiUsed >= trialState.aiLimit) {
+        showUpgradePrompt(
+            "អ្នកបានប្រើ AI សាកល្បងគ្រប់ ៥ ដងហើយ!",
+            "សូមទិញគណនីពេញ ($5/ឆ្នាំ) ដើម្បីប្រើប្រាស់ AI ពន្យល់ និងដោះសោសំណួរទាំង ១,៥៤២ ដោយគ្មានដែនកំណត់!"
+        );
+        return;
+    }
+
     const questionText = decodeURIComponent(encodedQ || "");
     const correctText = decodeURIComponent(encodedCorrect || "");
     let incorrectArr = [];
@@ -1979,26 +2261,48 @@ async function askAIForQuestion(qUniqueId, encodedQ, encodedCorrect, encodedInco
             delete aiExplanationCache[safeKey];
         }
 
-        if (!isValidCache(aiExplanationCache[safeKey]) && !forceRefresh && firebaseDb) {
+        if (!isTrialMode && !isValidCache(aiExplanationCache[safeKey]) && !forceRefresh && firebaseDb) {
             const snap = await firebaseDb.ref(`ai_explanations/${safeKey}`).get();
             if (snap.exists() && isValidCache(snap.val())) {
                 aiExplanationCache[safeKey] = snap.val();
             }
         }
 
-        if (!isValidCache(aiExplanationCache[safeKey])) {
+        if (isTrialMode || !isValidCache(aiExplanationCache[safeKey])) {
             const res = await fetch(BACKEND + "/ai-explain", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     question: questionText,
                     correct: correctText,
-                    incorrect: incorrectArr
+                    incorrect: incorrectArr,
+                    isTrial: isTrialMode,
+                    deviceId: getDeviceId(),
+                    qId: qUniqueId
                 })
             });
             const result = await res.json();
+
+            if (result.requireUpgrade) {
+                box.classList.add('hidden');
+                if (typeof result.aiUsed === "number") {
+                    trialState.aiUsed = result.aiUsed;
+                    updateTrialStatusUI();
+                }
+                showUpgradePrompt(
+                    result.aiLimitReached ? "អ្នកបានប្រើ AI សាកល្បងគ្រប់ ៥ ដងហើយ!" : "អស់ម៉ោងសាកល្បង ២៤ ម៉ោងហើយ!",
+                    result.message
+                );
+                return;
+            }
+
             if (!result.success || !result.explanation || result.explanation === "មិនអាចបង្កើតការពន្យល់បានទេ។") {
                 throw new Error(result.message || "Backend មិនបានបញ្ជូនចម្លើយពី AI មកទេ");
+            }
+
+            if (isTrialMode && typeof result.aiUsed === "number") {
+                trialState.aiUsed = result.aiUsed;
+                updateTrialStatusUI();
             }
 
             const savedPayload = {
@@ -2008,7 +2312,7 @@ async function askAIForQuestion(qUniqueId, encodedQ, encodedCorrect, encodedInco
             };
             aiExplanationCache[safeKey] = savedPayload;
 
-            if (firebaseDb) {
+            if (!isTrialMode && firebaseDb) {
                 firebaseDb.ref(`ai_explanations/${safeKey}`).set(savedPayload).catch(() => {});
             }
         }
@@ -2141,20 +2445,27 @@ function normalizeQuestionItem(q) {
 
 function prepareAllModulesData() {
     if (!window.allModulesData) return;
+    if (!window._rawModulesBackup) {
+        window._rawModulesBackup = {};
+        MODULE_KEYS.forEach(k => {
+            window._rawModulesBackup[k] = Array.isArray(window.allModulesData[k])
+                ? window.allModulesData[k].map(item => {
+                    const norm = normalizeQuestionItem(item);
+                    norm.module = k;
+                    return norm;
+                })
+                : [];
+        });
+    }
+
     let combinedAll = [];
+    const trialLimit = trialState.maxQuestions || 50;
     MODULE_KEYS.forEach(modKey => {
-        if (Array.isArray(window.allModulesData[modKey])) {
-            window.allModulesData[modKey] = window.allModulesData[modKey].map(item => {
-                const norm = normalizeQuestionItem(item);
-                norm.module = modKey;
-                return norm;
-            });
-            combinedAll = combinedAll.concat(window.allModulesData[modKey]);
-        } else {
-            window.allModulesData[modKey] = [];
-        }
+        const fullArr = window._rawModulesBackup[modKey] || [];
+        window.allModulesData[modKey] = isTrialMode ? fullArr.slice(0, trialLimit) : [...fullArr];
+        combinedAll = combinedAll.concat(window.allModulesData[modKey]);
     });
-    window.allModulesData['ALL'] = combinedAll;
+    window.allModulesData['ALL'] = isTrialMode ? combinedAll.slice(0, trialLimit) : combinedAll;
 }
 
 function initQuizApplication() {
@@ -2163,22 +2474,25 @@ function initQuizApplication() {
     loadAppState();
     loadStudyPlan();
     loadMyNotesState();
+    loadUserProfile();
     startNotificationBellListener();
     preloadAIExplanationsFromFirebase();
     updateKeywordsButtonsUI();
-    
+
     for (const mod in appState.moduleData) {
         if (hasUnfinishedSession(appState.moduleData[mod])) {
             appState.moduleData[mod].needsResumePrompt = true;
         }
     }
-    
-    switchTab(appState.activeTab);
-    showLiveHudTemporarily(5000);
 
-    setTimeout(() => {
-        checkAndShowCalendarPopupOnLogin();
-    }, 600);
+    switchTab(appState.activeTab);
+    showLiveHudTemporarily(20000);
+
+    if (!isTrialMode) {
+        setTimeout(() => {
+            checkAndShowCalendarPopupOnLogin();
+        }, 600);
+    }
 }
 
 function hasUnfinishedSession(mState) {
@@ -2200,7 +2514,7 @@ function toggleSidebar() {
 /* ========================================================= */
 /* AUTO-MINIMIZE LIVE PROGRESS HUD (20s TIMER + RIPPLE DOT)  */
 /* ========================================================= */
-function showLiveHudTemporarily(durationMs = 5000) {
+function showLiveHudTemporarily(durationMs = 20000) {
     const hud = document.getElementById('live-progress-hud');
     if (!hud) return;
     updateLiveProgressHud();
@@ -2226,7 +2540,7 @@ function handleHudContainerClick(event) {
     const hud = document.getElementById('live-progress-hud');
     if (!hud) return;
     if (hud.classList.contains('hud-minimized')) {
-        showLiveHudTemporarily(5000);
+        showLiveHudTemporarily(20000);
     }
 }
 
@@ -2284,7 +2598,7 @@ function switchModule(moduleName) {
 
     applyModuleSavedRange(moduleName);
     updateSettingsUI();
-    
+
     saveAppState();
     switchTab(appState.activeTab);
     updateLiveProgressHud();
@@ -2292,7 +2606,7 @@ function switchModule(moduleName) {
 
 function switchTab(tab) {
     if (!window.allModulesData) return;
-    
+
     if ((tab === 'lesson' || tab === 'plan') && hasUnfinishedSession(quizState)) {
         quizState.needsResumePrompt = true;
         stopQuizTimer();
@@ -2355,7 +2669,7 @@ function switchTab(tab) {
     updateLiveProgressHud();
 
     if (tab === 'quiz' || tab === 'checklist') {
-        showLiveHudTemporarily(5000);
+        showLiveHudTemporarily(20000);
     }
 }
 
@@ -2430,7 +2744,7 @@ function updateSettingsUI() {
     document.getElementById('setting-timer-custom').value = appSettings.timerCustomMinutes || 25;
     document.getElementById('setting-q-timer-mode').value = appSettings.qTimerMode || "30";
     document.getElementById('setting-q-timer-custom').value = appSettings.qTimerCustomSeconds || 40;
-    
+
     toggleTimerTypeUI();
     toggleCustomTimerInput();
     toggleCustomQTimerInput();
@@ -2482,7 +2796,7 @@ function saveSettings() {
     appSettings.shuffleQuestions = document.getElementById('setting-shuffle-q').checked;
     appSettings.shuffleAnswers = document.getElementById('setting-shuffle-a').checked;
     appSettings.autoNext = document.getElementById('setting-auto-next').checked;
-    
+
     const keys = getUserStorageKeys();
     localStorage.setItem(keys.settings, JSON.stringify(appSettings));
     scheduleAutoBridgePush();
@@ -2556,7 +2870,7 @@ function startOrResumeQuizTimer() {
                 quizState.needsResumePrompt = false;
                 saveAppState();
                 renderQuiz(true);
-                showLiveHudTemporarily(5000);
+                showLiveHudTemporarily(20000);
                 return;
             }
             timerText.innerText = formatSecondsMMSS(quizState.remainingSeconds);
@@ -2683,14 +2997,14 @@ function loadAppState() {
     currentModuleName = appState.activeModule;
     currentModuleData = window.allModulesData[currentModuleName] || [];
     quizState = appState.moduleData[currentModuleName];
-    
+
     document.querySelectorAll('.module-btn').forEach(btn => btn.classList.remove('active'));
     const activeBtn = document.getElementById(`mod-${currentModuleName}`);
     if(activeBtn) activeBtn.classList.add('active');
-    
+
     let displayTitle = currentModuleName === 'ALL' ? 'មេរៀនរួមទាំងអស់ (All General Medicine)' : `មេរៀនផ្នែក ${currentModuleName}`;
     document.getElementById('lesson-title').innerText = displayTitle;
-    
+
     applyModuleSavedRange(currentModuleName);
     updateSettingsUI();
 }
@@ -2749,7 +3063,7 @@ function forceRestart(isNextRound = false) {
     if(currentMode === 'quiz') renderQuiz();
     else renderChecklist();
     updateTopStudyBanner();
-    showLiveHudTemporarily(5000);
+    showLiveHudTemporarily(20000);
 }
 
 function resumeSession() {
@@ -2758,7 +3072,7 @@ function resumeSession() {
     document.getElementById('modal-resume').classList.add('hidden');
     if(quizState.mode === 'quiz') renderQuiz();
     else renderChecklist();
-    showLiveHudTemporarily(5000);
+    showLiveHudTemporarily(20000);
 }
 
 function renderLessonMode() {
@@ -2818,12 +3132,16 @@ function renderLessonMode() {
         `;
         container.appendChild(item);
     });
+
+    if (isTrialMode) {
+        container.insertAdjacentHTML('beforeend', buildTrialLockedCardHtml());
+    }
 }
 
 function renderTracker() {
     const container = document.getElementById('question-circles-container');
     container.innerHTML = '';
-    
+
     const isLessonOrPlan = !document.getElementById('section-lesson').classList.contains('hidden') || !document.getElementById('section-plan').classList.contains('hidden');
     if (isLessonOrPlan || !quizState.questions || quizState.questions.length === 0) {
         container.innerHTML = '<p class="text-sm text-slate-500 w-full text-center mt-4">សូមជ្រើសរើស Game Mode ឬ Checklist Mode ដើម្បីតាមដានលំដាប់សំណួរ</p>';
@@ -2834,7 +3152,7 @@ function renderTracker() {
         const circle = document.createElement('button');
         circle.innerText = index + 1;
         circle.className = 'w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all shadow-sm shrink-0';
-        
+
         let state = 'unanswered';
         if (quizState.mode === 'quiz') {
             const ansData = quizState.gameProgress[index];
@@ -2886,8 +3204,8 @@ function renderQuiz(isTimeUp = false) {
         document.getElementById('final-score-text').innerText = `${quizState.score} / ${total} (${pct}%)`;
         const roundMsg = document.getElementById('round-completion-msg');
         if (roundMsg) {
-            roundMsg.innerText = pct === 100 
-                ? "អបអរសាទរ! អ្នកធ្វើត្រូវ 100% ពេញលេញហើយ!" 
+            roundMsg.innerText = pct === 100
+                ? "អបអរសាទរ! អ្នកធ្វើត្រូវ 100% ពេញលេញហើយ!"
                 : `អ្នកសម្រេចបាន ${pct}%។ សូមចុចប៊ូតុង «លទ្ធផល» ដើម្បីពិនិត្យសំណួរខុស ឬចុចបន្តទៅសំណួរបន្ទាប់!`;
         }
         updateNextBatchButtonsUI();
@@ -2903,7 +3221,7 @@ function renderQuiz(isTimeUp = false) {
     quizState.hasAnsweredCurrent = !!answeredData;
 
     startOrResumeQuizTimer();
-    
+
     trackerQ.innerText = `សំណួរទី ${quizState.currentIndex + 1} / ${quizState.questions.length}`;
     trackerS.innerText = `ពិន្ទុ: ${quizState.score}`;
 
@@ -2927,10 +3245,10 @@ function renderQuiz(isTimeUp = false) {
     q.options.forEach((opt) => {
         const label = document.createElement('label');
         let isChecked = answeredData && answeredData.selectedText === opt.text;
-        
+
         label.className = "relative flex cursor-pointer rounded-lg border bg-white p-4 shadow-sm transition-colors game-option-label";
         if(!quizState.hasAnsweredCurrent) label.classList.add('hover:bg-slate-50');
-        
+
         label.innerHTML = `
             <input type="radio" name="answer_radio" value="${opt.isCorrect}" data-text="${opt.text.replace(/"/g, '&quot;')}" class="option-radio sr-only" ${quizState.hasAnsweredCurrent ? 'disabled' : ''} ${isChecked ? 'checked' : ''}>
             <div class="absolute inset-0 rounded-lg border-2 border-transparent pointer-events-none transition-colors border-overlay"></div>
@@ -2939,7 +3257,7 @@ function renderQuiz(isTimeUp = false) {
             </div>
             <span class="text-base font-normal text-slate-800 relative z-10">${escapeHtml(opt.text)}</span>
         `;
-        
+
         const radio = label.querySelector('input');
         radio.addEventListener('change', function() {
             document.querySelectorAll('.game-option-label').forEach(el => {
@@ -2952,7 +3270,7 @@ function renderQuiz(isTimeUp = false) {
                 el.classList.add('border-slate-300');
             });
             document.querySelectorAll('.game-option-label .check-indicator > div').forEach(el => el.classList.add('hidden'));
-            
+
             if(this.checked) {
                 const parent = this.parentNode;
                 parent.classList.add('bg-emerald-50');
@@ -2962,7 +3280,7 @@ function renderQuiz(isTimeUp = false) {
                 indicator.classList.remove('border-slate-300');
                 indicator.classList.add('border-emerald-600');
                 indicator.querySelector('div').classList.remove('hidden');
-                
+
                 if(appSettings.autoNext && !quizState.hasAnsweredCurrent) submitAnswer();
             }
         });
@@ -2976,7 +3294,7 @@ function renderQuiz(isTimeUp = false) {
     const noteContent = document.getElementById('quiz-note-content');
     const aiWrapper = document.getElementById('quiz-ai-wrapper');
     const aiBox = document.getElementById('quiz-ai-box');
-    
+
     noteContent.classList.add('hidden');
     noteContent.innerHTML = q.note || '';
 
@@ -3000,7 +3318,7 @@ function renderQuiz(isTimeUp = false) {
         if (q.note) noteWrapper.classList.remove('hidden');
         else noteWrapper.classList.add('hidden');
         if (aiWrapper) aiWrapper.classList.remove('hidden');
-        
+
         document.querySelectorAll('input[name="answer_radio"]').forEach(input => {
             const parent = input.parentNode;
             if (input.value === 'true') {
@@ -3043,7 +3361,7 @@ function submitAnswer() {
     const isCorrect = selected.value === 'true';
     const selectedText = selected.getAttribute('data-text');
     const currentQ = quizState.questions[quizState.currentIndex];
-    
+
     quizState.gameProgress[quizState.currentIndex] = { isCorrect, selectedText };
     recordDailyQuestionActivity(currentQ.id, currentQ.module || currentModuleName);
     recordQuestionHistoryStat(currentQ.id, isCorrect);
@@ -3079,14 +3397,14 @@ function submitAnswer() {
 
     document.getElementById('score-tracker').innerText = `ពិន្ទុ: ${quizState.score}`;
     document.getElementById('btn-submit').classList.add('hidden');
-    
+
     saveAppState();
     renderTracker();
     updateTopStudyBanner();
     updateLiveProgressHud();
-    
+
     if(appSettings.autoNext && !currentQ.note) {
-        autoNextTimeout = setTimeout(() => nextQuestion(), 1500); 
+        autoNextTimeout = setTimeout(() => nextQuestion(), 1500);
     } else {
         document.getElementById('btn-next').classList.remove('hidden');
     }
@@ -3104,7 +3422,7 @@ function nextQuestion() {
     saveAppState();
     renderQuiz();
     if (justFinishedQuiz) {
-        showLiveHudTemporarily(5000);
+        showLiveHudTemporarily(20000);
     }
 }
 
@@ -3124,7 +3442,7 @@ function renderChecklist() {
         itemDiv.id = `checklist-item-${q.id}`;
         itemDiv.className = 'checklist-item border rounded-lg p-5 bg-slate-50 relative shadow-sm cursor-pointer';
         itemDiv.onclick = handleQuestionAreaClick;
-        
+
         const answeredData = quizState.checklistProgress[q.id];
         const isAnswered = !!answeredData;
 
@@ -3132,13 +3450,13 @@ function renderChecklist() {
         if (q.image && String(q.image).trim() !== '') {
             imageHtml = `<div class="my-3"><img src="${q.image}" alt="Question Image" class="max-w-full md:max-w-xl h-auto rounded-lg border border-slate-200 shadow-sm"></div>`;
         }
-        
+
         let optionsHtml = `<div class="space-y-2 mt-4" id="options-for-${q.id}">`;
         q.options.forEach(opt => {
             let isChecked = isAnswered && answeredData.selectedText === opt.text;
             let extraClass = "hover:bg-slate-100";
             let overlayClass = "border-transparent";
-            
+
             if(isAnswered) {
                 extraClass = "";
                 if(opt.isCorrect) { extraClass = "bg-emerald-50"; overlayClass = "border-emerald-500"; }
@@ -3204,7 +3522,7 @@ function renderChecklist() {
             ${renderMyNoteCardBlock(q.id, q.question)}
         `;
         container.appendChild(itemDiv);
-        
+
         if(!isAnswered) {
             const labels = itemDiv.querySelectorAll(`input[name="chk_ans_${q.id}"]`);
             labels.forEach(radio => {
@@ -3233,6 +3551,10 @@ function renderChecklist() {
             });
         }
     });
+
+    if (isTrialMode) {
+        container.insertAdjacentHTML('beforeend', buildTrialLockedCardHtml());
+    }
     updateChecklistTracker();
     renderTracker();
 }
@@ -3250,7 +3572,7 @@ function checkChecklistAnswer(questionId) {
     const isCorrect = selected.value === 'true';
     const selectedText = selected.getAttribute('data-text');
     const qObj = quizState.questions.find(item => item.id === questionId);
-    
+
     quizState.checklistProgress[questionId] = { answered: true, isCorrect, selectedText };
     if (qObj) {
         recordDailyQuestionActivity(qObj.id, qObj.module || currentModuleName);
@@ -3283,7 +3605,7 @@ function checkChecklistAnswer(questionId) {
 
     actionContainer.className = "mt-4 pt-4 border-t flex justify-between items-center";
     actionContainer.innerHTML = `<div>${noteBtnHtml}</div><span class="font-bold ${fColor}">${fMsg}</span>`;
-    
+
     updateChecklistTracker();
     renderTracker();
     updateTopStudyBanner();
@@ -3303,7 +3625,7 @@ function updateChecklistTracker() {
         updateNextBatchButtonsUI();
         if (msgEl) msgEl.classList.remove('hidden');
         if (justFinished) {
-            showLiveHudTemporarily(5000);
+            showLiveHudTemporarily(20000);
         }
     } else {
         if (msgEl) msgEl.classList.add('hidden');
@@ -3364,9 +3686,9 @@ function openWrongAnswersPage(mode = 'quiz') {
             const correctOpt = q.options.find(o => o.isCorrect);
             const correctText = correctOpt ? correctOpt.text : '';
             const incorrectArr = q.options.filter(o => !o.isCorrect).map(o => o.text);
-            
-            const stat = (appState.questionStats && appState.questionStats[q.id]) 
-                ? appState.questionStats[q.id] 
+
+            const stat = (appState.questionStats && appState.questionStats[q.id])
+                ? appState.questionStats[q.id]
                 : { correctCount: 0, wrongCount: 1 };
 
             let imageHtml = '';
@@ -3469,10 +3791,19 @@ function retryWrongQuestionsOnly() {
     if (currentReviewMode === 'quiz') renderQuiz();
     else renderChecklist();
     updateTopStudyBanner();
-    showLiveHudTemporarily(5000);
+    showLiveHudTemporarily(20000);
 }
 
-/* ========================================================= */
+
+
+
+
+
+
+
+
+
+        /* ========================================================= */
 /* ផ្នែកទី ២.១៖ UNIQUE COUNTING, STUDY PLANNER, HUD & BATTERY  */
 /* ========================================================= */
 function getTodayKey() {
@@ -3510,7 +3841,7 @@ function loadStudyPlan() {
     document.getElementById('plan-exam-date').value = studyPlan.examDate;
     document.getElementById('plan-total-days').value = studyPlan.totalDays || 30;
     document.getElementById('plan-target-repeats').value = studyPlan.targetRepeats || 4;
-    
+
     const isPopupOn = studyPlan.showPopupOnLogin !== false;
     const mainToggle = document.getElementById('plan-popup-toggle-main');
     const popupToggle = document.getElementById('popup-toggle-setting');
@@ -3753,9 +4084,9 @@ function generateStudyCalendarData() {
     for (let i = 0; i < totalDays; i++) {
         const dateStr = formatDateYMD(currDate);
         const daysRemainingFromHere = totalDays - i;
-        
-        const dailyTargetForThisDay = daysRemainingFromHere > 0 
-            ? Math.ceil(remainingQuestionsToAllocate / daysRemainingFromHere) 
+
+        const dailyTargetForThisDay = daysRemainingFromHere > 0
+            ? Math.ceil(remainingQuestionsToAllocate / daysRemainingFromHere)
             : remainingQuestionsToAllocate;
 
         const doneCount = getUniqueDoneCountForDate(dateStr);
@@ -3884,7 +4215,7 @@ function openCalendarPopupManual() {
     }
 
     renderStudyCalendarUI();
-    
+
     const isPopupOn = studyPlan.showPopupOnLogin !== false;
     const mainToggle = document.getElementById('plan-popup-toggle-main');
     const popupToggle = document.getElementById('popup-toggle-setting');
@@ -3901,7 +4232,7 @@ function closeCalendarPopup() {
 function togglePopupSetting(checkboxEl) {
     const isChecked = checkboxEl.checked;
     studyPlan.showPopupOnLogin = isChecked;
-    
+
     const mainToggle = document.getElementById('plan-popup-toggle-main');
     const popupToggle = document.getElementById('popup-toggle-setting');
     if (mainToggle) mainToggle.checked = isChecked;
@@ -3913,11 +4244,11 @@ function togglePopupSetting(checkboxEl) {
 function getModuleStats(modKey) {
     const totalQ = (window.allModulesData && window.allModulesData[modKey]) ? window.allModulesData[modKey].length : 0;
     const mState = appState.moduleData[modKey] || createEmptyModuleObj();
-    
+
     const answered = getUniqueDoneCountForModule(modKey);
     const gameKeys = Object.keys(mState.gameProgress || {});
     const chkKeys = Object.keys(mState.checklistProgress || {});
-    
+
     let sessionAns = 0;
     let sessionCor = 0;
 
@@ -4039,8 +4370,8 @@ function renderStudyPlanDashboard() {
         else if (overallAcc >= 60) globalRepeatNeed = 3;
         else globalRepeatNeed = 4;
     }
-    document.getElementById('stat-repeat-advice-short').innerText = overallAcc === 100 && getUniqueDoneCountForModule('ALL') >= totalPool 
-        ? "សម្រេចបាន 100%!" 
+    document.getElementById('stat-repeat-advice-short').innerText = overallAcc === 100 && getUniqueDoneCountForModule('ALL') >= totalPool
+        ? "សម្រេចបាន 100%!"
         : `គួរ Repeat ${globalRepeatNeed} ដងទៀត`;
 
     const adviceBox = document.getElementById('plan-smart-advice');
@@ -4324,7 +4655,10 @@ function switchPublicNotesTab(tab) {
 }
 
 async function publishMyNoteToPublic() {
-    if (!firebaseDb || !currentUsername) { alert("សូម Login ជាមុនសិន!"); return; }
+    if (!firebaseDb || !currentUsername || isTrialMode) {
+        alert(isTrialMode ? "គណនីសាកល្បងមិនអាច Share Note ជាសាធារណៈបានទេ! សូមដំឡើងទៅគណនីពេញ។" : "សូម Login ជាមុនសិន!");
+        return;
+    }
     const tplId = document.getElementById('share-template-select').value;
     const shareType = document.getElementById('share-type-select').value;
     const tpl = myNotesState.templates[tplId];
@@ -4494,7 +4828,7 @@ async function submitNoteAccessRequest() {
 
 function startNotificationBellListener() {
     stopNotificationBellListener();
-    if (!firebaseDb || !currentUsername) return;
+    if (!firebaseDb || !currentUsername || isTrialMode) return;
     const myKey = sanitizeFirebaseKey(currentUsername);
     bellListenerRef = firebaseDb.ref(`note_requests/${myKey}`);
     bellListenerRef.on('value', (snap) => {
@@ -4751,6 +5085,510 @@ document.addEventListener('fullscreenchange', () => {
   if (document.fullscreenElement) fullscreenBtn.innerHTML = '<i class="fa-solid fa-compress"></i> Exit Full Screen';
   else fullscreenBtn.innerHTML = '<i class="fa-solid fa-expand"></i> Full Screen';
 });
+
+/* ========================================================= */
+/* ផ្នែកទី ៤៖ FREE TRIAL (24H / 50Q / AI 5x) & PAID ONLINE   */
+/* ========================================================= */
+function openTrialModal() {
+    const errEl = document.getElementById('trial-error-msg');
+    if (errEl) errEl.classList.add('hidden');
+    document.getElementById('modal-free-trial')?.classList.remove('hidden');
+}
+
+function closeTrialModal() {
+    document.getElementById('modal-free-trial')?.classList.add('hidden');
+}
+
+function showUpgradePrompt(title, message) {
+    const tEl = document.getElementById('upgrade-prompt-title');
+    const mEl = document.getElementById('upgrade-prompt-msg');
+    if (tEl) tEl.innerText = title || "ដំឡើងទៅគណនីពេញ";
+    if (mEl) mEl.innerText = message || "សូមទិញគណនីពេញ ($5/ឆ្នាំ) ដើម្បីដោះសោសំណួរទាំង ១,៥៤២ និងប្រើ AI ដោយគ្មានដែនកំណត់!";
+    document.getElementById('modal-upgrade-prompt')?.classList.remove('hidden');
+}
+
+function closeUpgradePrompt() {
+    document.getElementById('modal-upgrade-prompt')?.classList.add('hidden');
+}
+
+async function startFreeTrial() {
+    const name = document.getElementById('trial-name-input').value.trim();
+    const contact = document.getElementById('trial-contact-input').value.trim();
+    const errEl = document.getElementById('trial-error-msg');
+    const btn = document.getElementById('btn-start-trial');
+
+    errEl.classList.add('hidden');
+    btn.disabled = true;
+    btn.innerText = "កំពុងភ្ជាប់...";
+
+    try {
+        const res = await fetch(BACKEND + "/trial-login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, contact, deviceId: getDeviceId() })
+        });
+        const data = await res.json();
+
+        if (!data.success) {
+            errEl.innerText = data.message || "មិនអាចចាប់ផ្តើមសាកល្បងបានទេ!";
+            errEl.classList.remove('hidden');
+            if (data.trialExpired) {
+                setTimeout(() => {
+                    closeTrialModal();
+                    showUpgradePrompt("អស់ម៉ោងសាកល្បង ២៤ ម៉ោងហើយ!", data.message);
+                }, 1200);
+            }
+            return;
+        }
+
+        isTrialMode = true;
+        trialState = {
+            expireAt: data.expireAt,
+            aiUsed: data.aiUsed || 0,
+            aiLimit: data.aiLimit || 5,
+            maxQuestions: data.maxQuestions || 50,
+            name: data.name || name
+        };
+        currentUsername = "Trial_" + getDeviceId().slice(0, 6);
+        closeTrialModal();
+
+        document.getElementById("login-container").style.display = "none";
+        document.getElementById("viewer").style.display = "block";
+        document.getElementById("logoutBtn").style.display = "inline-block";
+        document.getElementById("trial-status-bar")?.classList.remove("hidden");
+        updateTrialStatusUI();
+        startTrialCountdown();
+
+        loadQuestionsFromJSAndInitQuiz();
+    } catch (e) {
+        errEl.innerText = "បញ្ហាបណ្តាញ! សូមព្យាយាមម្តងទៀត។";
+        errEl.classList.remove('hidden');
+    } finally {
+        btn.disabled = false;
+        btn.innerText = "ចាប់ផ្តើមសាកល្បង";
+    }
+}
+
+function updateTrialStatusUI() {
+    const aiEl = document.getElementById("trial-ai-count-text");
+    if (aiEl) aiEl.innerText = `${trialState.aiUsed}/${trialState.aiLimit}`;
+}
+
+function startTrialCountdown() {
+    if (trialCountdownInterval) clearInterval(trialCountdownInterval);
+    const updateTick = () => {
+        if (!isTrialMode) { clearInterval(trialCountdownInterval); return; }
+        const remainMs = trialState.expireAt - Date.now();
+        if (remainMs <= 0) {
+            clearInterval(trialCountdownInterval);
+            forceLocalLogout("អស់ម៉ោងសាកល្បង ២៤ ម៉ោងហើយ! សូមទិញគណនីពេញ ($5/ឆ្នាំ) ដើម្បីប្រើប្រាស់បន្ត។");
+            openBuyOnlineModal('new');
+            return;
+        }
+        const h = Math.floor(remainMs / 3600000);
+        const m = Math.floor((remainMs % 3600000) / 60000);
+        const s = Math.floor((remainMs % 60000) / 1000);
+        const el = document.getElementById("trial-countdown-text");
+        if (el) el.innerText = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    };
+    updateTick();
+    trialCountdownInterval = setInterval(updateTick, 1000);
+}
+
+function buildTrialLockedCardHtml() {
+    if (!isTrialMode) return "";
+    return `
+        <div class="mt-6 p-6 rounded-2xl bg-gradient-to-r from-amber-50 to-rose-50 border-2 border-dashed border-amber-400 text-center space-y-3 shadow-sm">
+            <div class="text-2xl">🔒</div>
+            <h4 class="font-bold text-base md:text-lg text-slate-800">គណនីសាកល្បងបង្ហាញបានត្រឹម ៥០ សំណួរដំបូងប៉ុណ្ណោះ</h4>
+            <p class="text-xs md:text-sm text-slate-600">ដំឡើងទៅគណនីពេញ ដើម្បីដោះសោសំណួរទាំងអស់ជាង ១,៥៤២ សំណួរ និងប្រើប្រាស់ AI ពន្យល់ដោយគ្មានដែនកំណត់!</p>
+            <button onclick="openBuyOnlineModal('new')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-6 rounded-xl shadow text-sm">
+                💳 ទិញគណនីពេញឥឡូវនេះ ($5 / ១ឆ្នាំ)
+            </button>
+        </div>
+    `;
+}
+
+// === PAID ONLINE (KHQR + TELEGRAM 1-CLICK APPROVE) ===
+function openBuyOnlineModal(defaultPlan = 'new') {
+    const radio = document.querySelector(`input[name="buy_plan"][value="${defaultPlan}"]`);
+    if (radio) radio.checked = true;
+    const qrImg = document.getElementById('khqr-img-preview');
+    if (qrImg) qrImg.src = KHQR_IMAGE_URL;
+    document.getElementById('buy-form-view')?.classList.remove('hidden');
+    document.getElementById('buy-waiting-view')?.classList.add('hidden');
+    document.getElementById('buy-error-msg')?.classList.add('hidden');
+    updateBuyPlanUI();
+    document.getElementById('modal-buy-online')?.classList.remove('hidden');
+}
+
+function closeBuyOnlineModal() {
+    document.getElementById('modal-buy-online')?.classList.add('hidden');
+    if (paymentPollInterval) { clearInterval(paymentPollInterval); paymentPollInterval = null; }
+}
+
+function updateBuyPlanUI() {
+    const plan = document.querySelector('input[name="buy_plan"]:checked')?.value || 'new';
+    const priceEl = document.getElementById('buy-price-label');
+    if (priceEl) priceEl.innerText = plan === 'renew' ? '$2.00' : '$5.00';
+}
+
+function handleSlipSelected(input) {
+    const file = input.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+            const maxW = 900;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            compressedSlipBase64 = canvas.toDataURL('image/jpeg', 0.78);
+            const prev = document.getElementById('buy-slip-preview');
+            if (prev) {
+                prev.src = compressedSlipBase64;
+                prev.classList.remove('hidden');
+            }
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+async function submitOnlinePayment() {
+    const planType = document.querySelector('input[name="buy_plan"]:checked')?.value || 'new';
+    const username = document.getElementById('buy-username').value.trim();
+    const password = document.getElementById('buy-password').value.trim();
+    const contact = document.getElementById('buy-contact').value.trim();
+    const errEl = document.getElementById('buy-error-msg');
+    const btn = document.getElementById('btn-submit-payment');
+
+    errEl.classList.add('hidden');
+    if (!username || !password || !contact || !compressedSlipBase64) {
+        errEl.innerText = "សូមបំពេញ Username, Password, លេខទំនាក់ទំនង និងជ្រើសរើសរូបភាពវិក្កយបត្របង់ប្រាក់!";
+        errEl.classList.remove('hidden');
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = "កំពុងបញ្ជូនវិក្កយបត្រ...";
+
+    try {
+        const res = await fetch(BACKEND + "/submit-payment", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ planType, username, password, contact, slipBase64: compressedSlipBase64 })
+        });
+        const data = await res.json();
+        if (!data.success) {
+            errEl.innerText = data.message || "មិនអាចបញ្ជូនវិក្កយបត្របានទេ!";
+            errEl.classList.remove('hidden');
+            return;
+        }
+
+        pendingPaidCredentials = { username, password };
+        document.getElementById('waiting-order-id').innerText = data.orderId;
+        document.getElementById('buy-form-view').classList.add('hidden');
+        document.getElementById('buy-waiting-view').classList.remove('hidden');
+        startPollingOrderStatus(data.orderId);
+    } catch (e) {
+        errEl.innerText = "បញ្ហាបណ្តាញ! សូមព្យាយាមម្តងទៀត។";
+        errEl.classList.remove('hidden');
+    } finally {
+        btn.disabled = false;
+        btn.innerText = "📤 បញ្ជូនវិក្កយបត្រ & បើកគណនី";
+    }
+}
+
+function startPollingOrderStatus(orderId) {
+    if (paymentPollInterval) clearInterval(paymentPollInterval);
+    paymentPollInterval = setInterval(async () => {
+        try {
+            const res = await fetch(`${BACKEND}/order-status/${orderId}`);
+            const data = await res.json();
+            if (data.status === "approved") {
+                clearInterval(paymentPollInterval);
+                paymentPollInterval = null;
+                closeBuyOnlineModal();
+
+                isTrialMode = false;
+                if (trialCountdownInterval) { clearInterval(trialCountdownInterval); trialCountdownInterval = null; }
+                document.getElementById("trial-status-bar")?.classList.add("hidden");
+
+                if (pendingPaidCredentials) {
+                    const r = await attemptLogin(pendingPaidCredentials.username, pendingPaidCredentials.password);
+                    if (r.success) {
+                        if (r.token) localStorage.setItem("session_token", r.token);
+                        localStorage.setItem("last_logged_user", pendingPaidCredentials.username);
+                        localStorage.setItem("stay_user", pendingPaidCredentials.username);
+                        currentUsername = pendingPaidCredentials.username;
+                        alert("🎉 អបអរសាទរ! គណនីពេញរបស់អ្នកត្រូវបានអនុម័ត និងដោះសោរួចរាល់ ១០០%!");
+                        await enterViewer();
+                        startFirstDevicePolling();
+                    }
+                }
+            } else if (data.status === "rejected") {
+                clearInterval(paymentPollInterval);
+                paymentPollInterval = null;
+                document.getElementById('buy-waiting-view').classList.add('hidden');
+                document.getElementById('buy-form-view').classList.remove('hidden');
+                const errEl = document.getElementById('buy-error-msg');
+                errEl.innerText = "❌ វិក្កយបត្រត្រូវបានបដិសេធ! សូមពិនិត្យវិក្កយបត្រឡើងវិញ ឬទាក់ទង Admin ផ្ទាល់។";
+                errEl.classList.remove('hidden');
+            }
+        } catch (e) {}
+    }, 3000);
+}
+
+/* ========================================================= */
+/* ផ្នែកទី ៥៖ USER PROFILE & FORGOT PASSWORD (HYBRID)        */
+/* ========================================================= */
+async function loadUserProfile() {
+    const nameEl = document.getElementById('sidebar-profile-name');
+    const userEl = document.getElementById('sidebar-profile-username');
+    const avatarEl = document.getElementById('sidebar-profile-avatar');
+    if (!nameEl || !userEl) return;
+
+    if (isTrialMode) {
+        nameEl.innerText = trialState.name || "គណនីសាកល្បង";
+        userEl.innerText = "Free Trial 24h";
+        return;
+    }
+
+    const token = localStorage.getItem("session_token");
+    if (!currentUsername || !token) return;
+
+    nameEl.innerText = currentUsername;
+    userEl.innerText = "@" + currentUsername;
+
+    try {
+        const res = await fetch(BACKEND + "/profile/get", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: currentUsername, token })
+        });
+        const data = await res.json();
+        if (data.success && data.profile) {
+            userProfileData = data.profile;
+            nameEl.innerText = data.profile.fullName || currentUsername;
+            userEl.innerText = "@" + data.profile.username;
+            if (avatarEl) {
+                avatarEl.innerHTML = data.profile.sex === "Female"
+                    ? '<i class="fa-solid fa-user-doctor"></i>'
+                    : '<i class="fa-solid fa-user"></i>';
+                avatarEl.className = data.profile.sex === "Female"
+                    ? "w-9 h-9 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold text-sm shrink-0"
+                    : "w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0";
+            }
+        }
+    } catch (e) {}
+}
+
+function openProfileModal() {
+    if (isTrialMode) {
+        showUpgradePrompt("សម្រាប់តែគណនីពេញ!", "គណនីសាកល្បងមិនអាចកែប្រែ Profile បានទេ។ សូមទិញគណនីពេញ ($5/ឆ្នាំ)!");
+        return;
+    }
+    document.getElementById('prof-fullname').value = userProfileData.fullName || currentUsername || "";
+    document.getElementById('prof-username').value = userProfileData.username || currentUsername || "";
+    document.getElementById('prof-sex').value = userProfileData.sex || "Male";
+    document.getElementById('prof-pin').value = "";
+    document.getElementById('prof-curr-pass').value = "";
+    document.getElementById('prof-new-pass').value = "";
+    document.getElementById('prof-pin-status').innerText = userProfileData.hasPin
+        ? "✓ អ្នកបានកំណត់លេខកូដ PIN រួចហើយ (បំពេញថ្មី បើចង់ផ្លាស់ប្តូរ)"
+        : "⚠️ មិនទាន់មានលេខកូដ PIN ទេ — គួរដាក់លេខ ៦ ខ្ទង់ទុកការពារពេលភ្លេច Password";
+    document.getElementById('prof-msg').classList.add('hidden');
+    document.getElementById('modal-user-profile').classList.remove('hidden');
+}
+
+function closeProfileModal() {
+    document.getElementById('modal-user-profile').classList.add('hidden');
+}
+
+async function saveUserProfile() {
+    const token = localStorage.getItem("session_token");
+    const msgEl = document.getElementById('prof-msg');
+    const btn = document.getElementById('btn-save-profile');
+    const oldUsername = currentUsername;
+
+    const payload = {
+        username: oldUsername,
+        token,
+        fullName: document.getElementById('prof-fullname').value.trim(),
+        newUsername: document.getElementById('prof-username').value.trim(),
+        sex: document.getElementById('prof-sex').value,
+        recoveryPin: document.getElementById('prof-pin').value.trim(),
+        currentPassword: document.getElementById('prof-curr-pass').value.trim(),
+        newPassword: document.getElementById('prof-new-pass').value.trim()
+    };
+
+    msgEl.classList.add('hidden');
+    btn.disabled = true;
+    btn.innerText = "កំពុងរក្សាទុក...";
+
+    try {
+        const res = await fetch(BACKEND + "/profile/update", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.success) {
+            msgEl.className = "text-xs font-bold p-2.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200";
+            msgEl.innerText = data.message || "មិនអាចរក្សាទុកបានទេ!";
+            msgEl.classList.remove('hidden');
+            return;
+        }
+
+        if (data.username && data.username !== oldUsername) {
+            const oldKeys = getUserStorageKeys(oldUsername);
+            const newKeys = getUserStorageKeys(data.username);
+            ['settings', 'state', 'plan'].forEach(k => {
+                const val = localStorage.getItem(oldKeys[k]);
+                if (val) localStorage.setItem(newKeys[k], val);
+            });
+            const oldNoteVal = localStorage.getItem(`gmExam_myNotes_${sanitizeFirebaseKey(oldUsername)}`);
+            if (oldNoteVal) localStorage.setItem(`gmExam_myNotes_${sanitizeFirebaseKey(data.username)}`, oldNoteVal);
+
+            currentUsername = data.username;
+            localStorage.setItem("last_logged_user", data.username);
+            if (localStorage.getItem("stay_user")) localStorage.setItem("stay_user", data.username);
+        }
+
+        userProfileData = data.profile;
+        loadUserProfile();
+        msgEl.className = "text-xs font-bold p-2.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200";
+        msgEl.innerText = "✓ រក្សាទុកព័ត៌មាន Profile ដោយជោគជ័យ!";
+        msgEl.classList.remove('hidden');
+        setTimeout(() => closeProfileModal(), 1200);
+    } catch (e) {
+        msgEl.className = "text-xs font-bold p-2.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200";
+        msgEl.innerText = "បញ្ហាបណ្តាញ! សូមព្យាយាមម្តងទៀត។";
+        msgEl.classList.remove('hidden');
+    } finally {
+        btn.disabled = false;
+        btn.innerText = "រក្សាទុក (Save)";
+    }
+}
+
+function openForgotPasswordModal() {
+    switchForgotTab('pin');
+    document.getElementById('fp-pin-msg').classList.add('hidden');
+    document.getElementById('fp-tg-msg').classList.add('hidden');
+    document.getElementById('fp-tg-form').classList.remove('hidden');
+    document.getElementById('fp-tg-waiting').classList.add('hidden');
+    document.getElementById('modal-forgot-password').classList.remove('hidden');
+}
+
+function closeForgotPasswordModal() {
+    document.getElementById('modal-forgot-password').classList.add('hidden');
+    if (resetPollInterval) { clearInterval(resetPollInterval); resetPollInterval = null; }
+}
+
+function switchForgotTab(tab) {
+    const isPin = tab === 'pin';
+    document.getElementById('fp-tab-pin').className = isPin ? "flex-1 py-3 border-b-2 border-sky-600 text-sky-700 bg-white" : "flex-1 py-3 border-b-2 border-transparent text-slate-500";
+    document.getElementById('fp-tab-tg').className = !isPin ? "flex-1 py-3 border-b-2 border-emerald-600 text-emerald-700 bg-white" : "flex-1 py-3 border-b-2 border-transparent text-slate-500";
+    document.getElementById('fp-panel-pin').classList.toggle('hidden', !isPin);
+    document.getElementById('fp-panel-tg').classList.toggle('hidden', isPin);
+}
+
+async function submitForgotByPin() {
+    const username = document.getElementById('fp-pin-user').value.trim();
+    const recoveryPin = document.getElementById('fp-pin-code').value.trim();
+    const newPassword = document.getElementById('fp-pin-newpass').value.trim();
+    const msgEl = document.getElementById('fp-pin-msg');
+    msgEl.classList.add('hidden');
+
+    try {
+        const res = await fetch(BACKEND + "/forgot-password-pin", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, recoveryPin, newPassword })
+        });
+        const data = await res.json();
+        msgEl.className = data.success
+            ? "text-xs font-bold p-2.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200"
+            : "text-xs font-bold p-2.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200";
+        msgEl.innerText = data.message;
+        msgEl.classList.remove('hidden');
+        if (data.success) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = newPassword;
+            setTimeout(() => closeForgotPasswordModal(), 1500);
+        }
+    } catch (e) {
+        msgEl.className = "text-xs font-bold p-2.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200";
+        msgEl.innerText = "បញ្ហាបណ្តាញ!";
+        msgEl.classList.remove('hidden');
+    }
+}
+
+async function submitForgotByTelegram() {
+    const username = document.getElementById('fp-tg-user').value.trim();
+    const contact = document.getElementById('fp-tg-contact').value.trim();
+    const newPassword = document.getElementById('fp-tg-newpass').value.trim();
+    const msgEl = document.getElementById('fp-tg-msg');
+    const btn = document.getElementById('btn-fp-tg');
+    msgEl.classList.add('hidden');
+    btn.disabled = true;
+
+    try {
+        const res = await fetch(BACKEND + "/forgot-password-telegram", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, contact, newPassword })
+        });
+        const data = await res.json();
+        if (!data.success) {
+            msgEl.className = "text-xs font-bold p-2.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200";
+            msgEl.innerText = data.message;
+            msgEl.classList.remove('hidden');
+            return;
+        }
+        document.getElementById('fp-waiting-id').innerText = data.reqId;
+        document.getElementById('fp-tg-form').classList.add('hidden');
+        document.getElementById('fp-tg-waiting').classList.remove('hidden');
+        startPollingResetStatus(data.reqId, username, newPassword);
+    } catch (e) {
+        msgEl.className = "text-xs font-bold p-2.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200";
+        msgEl.innerText = "បញ្ហាបណ្តាញ!";
+        msgEl.classList.remove('hidden');
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+function startPollingResetStatus(reqId, username, newPassword) {
+    if (resetPollInterval) clearInterval(resetPollInterval);
+    resetPollInterval = setInterval(async () => {
+        try {
+            const res = await fetch(`${BACKEND}/reset-status/${reqId}`);
+            const data = await res.json();
+            if (data.status === "approved") {
+                clearInterval(resetPollInterval);
+                resetPollInterval = null;
+                document.getElementById('username').value = username;
+                document.getElementById('password').value = newPassword;
+                closeForgotPasswordModal();
+                alert("🎉 Admin បានអនុម័តការប្តូរលេខសម្ងាត់ហើយ! សូមចុច Login ដើម្បីចូលប្រើប្រាស់។");
+            } else if (data.status === "rejected") {
+                clearInterval(resetPollInterval);
+                resetPollInterval = null;
+                document.getElementById('fp-tg-waiting').classList.add('hidden');
+                document.getElementById('fp-tg-form').classList.remove('hidden');
+                const msgEl = document.getElementById('fp-tg-msg');
+                msgEl.className = "text-xs font-bold p-2.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200";
+                msgEl.innerText = "❌ សំណើត្រូវបានបដិសេធ! សូមទាក់ទង Admin ផ្ទាល់។";
+                msgEl.classList.remove('hidden');
+            }
+        } catch (e) {}
+    }, 3000);
+}
 </script>
 </body>
 </html>
