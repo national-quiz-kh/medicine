@@ -2486,7 +2486,7 @@ function initQuizApplication() {
     }
 
     switchTab(appState.activeTab);
-    showLiveHudTemporarily(20000);
+    showLiveHudTemporarily(5000);
 
     if (!isTrialMode) {
         setTimeout(() => {
@@ -2514,7 +2514,7 @@ function toggleSidebar() {
 /* ========================================================= */
 /* AUTO-MINIMIZE LIVE PROGRESS HUD (20s TIMER + RIPPLE DOT)  */
 /* ========================================================= */
-function showLiveHudTemporarily(durationMs = 20000) {
+function showLiveHudTemporarily(durationMs = 5000) {
     const hud = document.getElementById('live-progress-hud');
     if (!hud) return;
     updateLiveProgressHud();
@@ -2540,7 +2540,7 @@ function handleHudContainerClick(event) {
     const hud = document.getElementById('live-progress-hud');
     if (!hud) return;
     if (hud.classList.contains('hud-minimized')) {
-        showLiveHudTemporarily(20000);
+        showLiveHudTemporarily(000);
     }
 }
 
@@ -2669,7 +2669,7 @@ function switchTab(tab) {
     updateLiveProgressHud();
 
     if (tab === 'quiz' || tab === 'checklist') {
-        showLiveHudTemporarily(20000);
+        showLiveHudTemporarily(5000);
     }
 }
 
@@ -2870,7 +2870,7 @@ function startOrResumeQuizTimer() {
                 quizState.needsResumePrompt = false;
                 saveAppState();
                 renderQuiz(true);
-                showLiveHudTemporarily(20000);
+                showLiveHudTemporarily(5000);
                 return;
             }
             timerText.innerText = formatSecondsMMSS(quizState.remainingSeconds);
@@ -3063,7 +3063,7 @@ function forceRestart(isNextRound = false) {
     if(currentMode === 'quiz') renderQuiz();
     else renderChecklist();
     updateTopStudyBanner();
-    showLiveHudTemporarily(20000);
+    showLiveHudTemporarily(5000);
 }
 
 function resumeSession() {
@@ -3072,7 +3072,7 @@ function resumeSession() {
     document.getElementById('modal-resume').classList.add('hidden');
     if(quizState.mode === 'quiz') renderQuiz();
     else renderChecklist();
-    showLiveHudTemporarily(20000);
+    showLiveHudTemporarily(5000);
 }
 
 function renderLessonMode() {
@@ -3422,7 +3422,7 @@ function nextQuestion() {
     saveAppState();
     renderQuiz();
     if (justFinishedQuiz) {
-        showLiveHudTemporarily(20000);
+        showLiveHudTemporarily(5000);
     }
 }
 
@@ -3625,7 +3625,7 @@ function updateChecklistTracker() {
         updateNextBatchButtonsUI();
         if (msgEl) msgEl.classList.remove('hidden');
         if (justFinished) {
-            showLiveHudTemporarily(20000);
+            showLiveHudTemporarily(5000);
         }
     } else {
         if (msgEl) msgEl.classList.add('hidden');
@@ -3791,7 +3791,7 @@ function retryWrongQuestionsOnly() {
     if (currentReviewMode === 'quiz') renderQuiz();
     else renderChecklist();
     updateTopStudyBanner();
-    showLiveHudTemporarily(20000);
+    showLiveHudTemporarily(5000);
 }
 
 
