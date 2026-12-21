@@ -18928,8 +18928,7 @@ window.allModulesData = {
         ],
         "answer": 3
     }
-  ]
-};
+  ],
 
 
 
@@ -18937,7 +18936,2280 @@ window.allModulesData = {
               
 
 
-    
+
+
+
+
+
+
+"Basic New Add": 
+  [
+  {
+    "id": 1,
+    "question": "What is another term for lymphatic nodules?",
+    "options": [
+      "Lymph follicles",
+      "White pulp",
+      "Peyer's patches",
+      "Lymph node",
+      "Diffuse lymphatic tissue"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 2,
+    "question": "Which layer of the gastrointestinal tract contains the gut associated lymphatic tissue?",
+    "options": [
+      "Mucosa",
+      "Sub mucosa",
+      "Muscularis externa",
+      "Serosa",
+      "Adventitia"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 3,
+    "question": "What is the acronym for the diffuse lymphatic tissue found in the intestinal tract?",
+    "options": [
+      "BALT",
+      "DALT",
+      "FALT",
+      "GALT",
+      "HALT"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 4,
+    "question": "When looking at a lymph node, where are lymphatic nodules?",
+    "options": [
+      "Deep cortex",
+      "Tertiary cortex",
+      "Juxtamedullary cortex",
+      "Paracortical zone",
+      "Outer cortex"
+    ],
+    "answer": 4
+  },
+  {
+    "id": 5,
+    "question": "Where do T lymphocytes gain their immunocompetence?",
+    "options": [
+      "Thymus",
+      "Thyroid",
+      "Bursa of Fabricus",
+      "Bone marrow",
+      "Lymph node"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 6,
+    "question": "What do you call the random distribution of lymphocytes that are found in the respiratory tract, genitourinary tract, and gastrointestinal tract?",
+    "options": [
+      "Lymph follicles",
+      "White pulp",
+      "Peyer's patches",
+      "Lymph node",
+      "Diffuse lymphatic tissue"
+    ],
+    "answer": 4
+  },
+  {
+    "id": 7,
+    "question": "What is the acronym for the diffuse lymphatic tissue in the respiratory tract?",
+    "options": [
+      "BALT",
+      "DALT",
+      "FALT",
+      "GALT",
+      "HALT"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 8,
+    "question": "What are the localized concentrations of lymphocytes that are seen in the respiratory tract, genitourinary tract, and gastrointestinal tract?",
+    "options": [
+      "Lymph follicles",
+      "White pulp",
+      "Peyer's patches",
+      "Lymph node",
+      "Diffuse lymphatic tissue"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 9,
+    "question": "What is the lymphatic tissue in the spleen called?",
+    "options": [
+      "Lymph follicles",
+      "White pulp",
+      "Peyer's patches",
+      "Lymph node",
+      "Diffuse lymphatic tissue"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 10,
+    "question": "When looking at the spleen, what are the invaginations of the capsule into the splenic parenchyma called?",
+    "options": [
+      "Malpighian corpuscle",
+      "Trabeculae",
+      "White pulp",
+      "Red pulp",
+      "Cords of Billroth"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 11,
+    "question": "When looking at a lymph node, which term does not refer to the same region as all the others listed?",
+    "options": [
+      "Deep cortex",
+      "Tertiary cortex",
+      "Outer cortex",
+      "Juxtamedullary cortex",
+      "Paracortical zone"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 12,
+    "question": "What are the spherical structures seen in the medulla of the thymus called?",
+    "options": [
+      "Psammoma bodies",
+      "Corpora arenacea",
+      "Hassall's corpuscles",
+      "Prostatic concretions",
+      "Pacinian corpuscles"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 13,
+    "question": "Where are Peyer's patches located?",
+    "options": [
+      "Esophagus",
+      "Stomach",
+      "Small intestine",
+      "Large intestine",
+      "Rectum"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 14,
+    "question": "What are the large aggregates of lymphatic tissue in the ileum?",
+    "options": [
+      "Lymph follicles",
+      "White pulp",
+      "Peyer's patches",
+      "Lymph node",
+      "Diffuse lymphatic tissue"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 15,
+    "question": "Where is diffuse lymphatic tissue NOT found?",
+    "options": [
+      "Gastrointestinal tract",
+      "Central nervous system",
+      "Genito-urinary tract",
+      "Respiratory tract"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 16,
+    "question": "Where are the splenic sinuses?",
+    "options": [
+      "Malpighian corpuscle",
+      "Trabeculae",
+      "White pulp",
+      "Red pulp",
+      "Cords of Billroth"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 17,
+    "question": "What does the acronym PALS stand for?",
+    "options": [
+      "Papillary layer sinus",
+      "Peyer's lymphatic sheath",
+      "Periarterial lymphatic sheath",
+      "Peripheral lymphatic sinus",
+      "Parenchymal lymphatic sheath"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 18,
+    "question": "Which of the following is an encapsulated lymphatic organ?",
+    "options": [
+      "Lymph follicles",
+      "White pulp",
+      "Peyer's patches",
+      "Lymph node",
+      "Diffuse lymphatic tissue"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 19,
+    "question": "What is the innermost layer of the GI tract called?",
+    "options": [
+      "Mucosa",
+      "Sub mucosa",
+      "Muscularis externa",
+      "Serosa",
+      "Adventitia"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 20,
+    "question": "What is the lymphatic capillary within a villus of the small intestine called?",
+    "options": [
+      "Lacteal",
+      "Crypts of Lieberkuhn",
+      "Plicae circulares",
+      "Striated border",
+      "Villi"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 21,
+    "question": "The transverse foramina ជាលក្ខណៈពិសេសរបស់ ៖",
+    "options": [
+      "The lumbar vertebrae",
+      "The sacral vertebrae",
+      "The thoracic vertebrae",
+      "The cervical vertebrae"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 22,
+    "question": "The clavicle articulates (ភ្ជាប់សន្លាក់) ជាមួយ៖",
+    "options": [
+      "The scapula and the humerus",
+      "The humerus and the manubrium",
+      "The manubrium and the scapula",
+      "The manubrium, the scapula, and the humerus"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 23,
+    "question": "ចូរគូសឃ្លាណាមួយដែលខុសក្នុង Skeleton of the carpus or wrist ខាងក្រោម",
+    "options": [
+      "The carpus មាន 8 carpal bones ដែលរៀបចំជាពីរជួរកាត់ទទឹង ហើយ មួយជួរៗមាន ៤ carpal bones",
+      "The carpal bones ទាំងអស់ជា sesamoid bones",
+      "The scaphoid and the lunate ភ្ជាប់សន្លាក់ជាមួយ the radius",
+      "The trapezium, trapezoid, capitate, and hamate ភ្ជាប់សន្លាក់ជាមួយ the metacarpals"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 24,
+    "question": "ចូរគូសឆ្អឹងណាមួយខាងក្រោមដែលមាន the conoid tubercle :",
+    "options": [
+      "The scapula",
+      "The humerus",
+      "The radius",
+      "The clavicle",
+      "The ulna"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 25,
+    "question": "The proximal process of the ulna គឺជា ៖",
+    "options": [
+      "The lateral epicondyle",
+      "The olecranon",
+      "The coronoid process",
+      "The styloid process",
+      "The medial epicondyle"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 26,
+    "question": "The elbow joint គឺជា៖",
+    "options": [
+      "A few joint cavities",
+      "A single joint cavity",
+      "Multi joint cavities",
+      "No joint cavity"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 27,
+    "question": "នៅពីក្រោម the posterior inferior iliac spine របស់ ilium គឺជា៖",
+    "options": [
+      "The lesser sciatic notch",
+      "The superior vertebral notch",
+      "The acetabular notch",
+      "The inferior vertebral notch",
+      "The greater sciatic notch"
+    ],
+    "answer": 4
+  },
+  {
+    "id": 28,
+    "question": "The greater (false) pelvis និង a lesser (true) pelvis ត្រូវខណ្ឌចែកដោយ ៖",
+    "options": [
+      "The pelvic inlet",
+      "The pelvic outlet",
+      "The pelvic girdle",
+      "The pelvic brim"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 29,
+    "question": "នៅខាងក្រោម the spine of the ischium គឺ ៖",
+    "options": [
+      "The lesser sciatic notch",
+      "The superior vertebral notch",
+      "The acetabular notch",
+      "The inferior vertebral notch",
+      "The greater sciatic notch"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 30,
+    "question": "The talus គឺជា keystone របស់ ៖",
+    "options": [
+      "The medial part of longitudinal arch",
+      "The lateral part of longitudinal arch",
+      "Transverse arch",
+      "The medial និង lateral parts of longitudinal arch"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 31,
+    "question": "Extraarticular facets នៅលើ lateral surfaces of the vertebra ជាលក្ខណៈពិសេសរបស់ ៖",
+    "options": [
+      "The lumbar vertebrae",
+      "The sacral vertebrae",
+      "The thoracic vertebrae",
+      "The cervical vertebrae"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 32,
+    "question": "The anatomical position ដែលកំណត់ច្បាស់លាស់ជា៖",
+    "options": [
+      "A person is standing erect (ឈរត្រង់) ដោយ Feet បែរទៅមុខ (forward), Arm hanging to the side និង បាតដៃបែរទៅចុះក្រោម (downward)",
+      "A person is standing erect (ឈរត្រង់) ដោយ Feet បែរទៅមុខ (forward), Arm hanging to the side និង បាតដៃបែរទៅមុខ (forward)",
+      "A person is standing erect (ឈរត្រង់) ដោយ Feet បែរទៅមុខ (forward), Arm hanging to the side និងបាតដៃបែរទៅក្រោយ (backward)",
+      "A person is standing erect (ឈរត្រង់) ដោយ Feet បែរទៅមុខ (forward), Arm hanging to the side និង បាតដៃបែរទៅឡើងលើ (upward)"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 33,
+    "question": "Medial malleolus គឺជាផ្នែករបស់ ៖",
+    "options": [
+      "The Fibula",
+      "The ulna",
+      "The Tibia",
+      "The Femur",
+      "The radius"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 34,
+    "question": "The lateral malleolus គឺជាផ្នែករបស់ ៖",
+    "options": [
+      "The Fibula",
+      "The ulna",
+      "The Tibia",
+      "The Femur",
+      "The radius"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 35,
+    "question": "តើ Ligament ណាមួយខាងក្រោមដែលមិនមែនជា Ligament របស់ the deltoid (medial) ligament of the ankle joint (the talocrural joint)? ចូរជ្រើសរើស ៖",
+    "options": [
+      "The posterior tibiotalar part",
+      "The tibionavicular part",
+      "The anterior tibiotalar part",
+      "The anterior talofibular part",
+      "The tibiocalcaneal part"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 36,
+    "question": "តើ Ligament ណាមួយខាងក្រោមដែលមិនមែនជា Ligament របស់ the lateral ligaments of the ankle joint (the talocrural joint)? ចូរជ្រើសរើស ៖",
+    "options": [
+      "The posterior talofibular ligament",
+      "The anterior tibiotalar ligament",
+      "The anterior talofibular ligament",
+      "The calcaneofibular ligament"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 37,
+    "question": "Movement of limb ដែលចេញឆ្ងាយពី the median plan of the body ហៅថា ៖",
+    "options": [
+      "The Abduction",
+      "The Adduction",
+      "The Pronation",
+      "The supination"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 38,
+    "question": "Any movement ដែលបន្ថយមុំ (angle) របស់ the joint ហៅថា ៖",
+    "options": [
+      "The flexion",
+      "The extension",
+      "The abduction",
+      "The adduction"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 39,
+    "question": "Shoulder and Hip joints គឺជា type of",
+    "options": [
+      "The Plan joint",
+      "The Spheroid (cotyloid) or ballandsocket joint",
+      "The Pivot joint (Trochoid joint)",
+      "The Sellar joint (Saddle joint)",
+      "The Hinge joint (ginglymus joint)"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 40,
+    "question": "តើមាន bones ប៉ុន្មាននៅក្នុង an adult human body? ចូរជ្រើសរើស ៖",
+    "options": [
+      "តិចជាង 100",
+      "206",
+      "412",
+      "ច្រើនជាង 500"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 41,
+    "question": "The elbows and knees joints ស្ថិតនៅក្នុង ៖",
+    "options": [
+      "Ballandsocket joint",
+      "Hinge joint",
+      "Gliding joint",
+      "Pivot joint"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 42,
+    "question": "BallandSocket joint គឺជា type of",
+    "options": [
+      "Fibrous joint",
+      "Synovial joint",
+      "Cartilaginous joint"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 43,
+    "question": "The intervertebral discs គឺជា ៖",
+    "options": [
+      "The elastic connective tissue",
+      "The elastic cartilage",
+      "The fibro cartilage",
+      "The hyaline cartilage"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 44,
+    "question": "តើ The pair of directional terms ខាងក្រោមណាមួយដែលបញ្ជាក់ពី the frontal plane? ចូរជ្រើសរើស ៖",
+    "options": [
+      "The medial, lateral",
+      "The anterior, posterior",
+      "The proximal, rostral",
+      "The cephalic, dorsal"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 45,
+    "question": "តើឆ្អឹងមួយណាខាងក្រោមដែលមិនមែនជាផ្នែករបស់ the axial skeleton ? ចូរជ្រើសរើស ៖",
+    "options": [
+      "The auditory ossicles",
+      "The ribs",
+      "The os coxae",
+      "The both b and c"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 46,
+    "question": "តើ Bone មួយណាខាងក្រោមដែលមិនមែនជាប្រភេទរបស់ (categories) bone shape? ចូរជ្រើសរើស ៖",
+    "options": [
+      "The long bone",
+      "The flat bone",
+      "The thick bone",
+      "The short bone"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 47,
+    "question": "តើ Bone មួយណាខាងក្រោមដែលមិនមែនជា bone បង្កើត the orbit? ចូរជ្រើសរើស ៖",
+    "options": [
+      "The frontal bone",
+      "The zygomatic bone",
+      "The maxillary bone",
+      "The occipital bone"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 48,
+    "question": "The mastoid process ជាផ្នែករបស់ ៖",
+    "options": [
+      "The occipital bone",
+      "The parietal bone",
+      "The sphenoid bone",
+      "The zygomatic bone",
+      "The temporal bone"
+    ],
+    "answer": 4
+  },
+  {
+    "id": 49,
+    "question": "ពីលើមកក្រោម Sternum មានបីផ្នែកគឺ ៖",
+    "options": [
+      "The xiphoid process, sternal angle, costal notch",
+      "The manubrium, body, xiphoid process",
+      "The jugular notch, clavicular notch, costal notch",
+      "The body, manubrium, clavicular notch"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 50,
+    "question": "The hand មានឆ្អឹងចំនួន ៖",
+    "options": [
+      "26",
+      "27",
+      "28",
+      "25"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 51,
+    "question": "The muscle ដែលវែងជាងគេបំផុតនៅក្នុង the body គឺជា ៖",
+    "options": [
+      "The biceps brachii.",
+      "The rectus abdominis.",
+      "The rectus femoris.",
+      "The sartorius."
+    ],
+    "answer": 3
+  },
+  {
+    "id": 52,
+    "question": "The Rotation របស់ forearm គឺជា ៖",
+    "options": [
+      "The supination and the pronation",
+      "The extension and the flexion",
+      "The inversion and the eversion",
+      "The abduction and the adduction",
+      "The circumduction"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 53,
+    "question": "The obturator foramen ត្រូវបានផ្តុំឡើងដោយផ្នែកនៃ bones (ឆ្អឹង)",
+    "options": [
+      "The ilium និង ischium",
+      "The ischium និង pubis",
+      "The ilium និង pubis",
+      "The pubis និង sacrum",
+      "The ischium និង sacrum"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 54,
+    "question": "តើសាច់ដុំ (muscle) ណាមួយខាងក្រោមដែលមិនចូលរួមបង្កើតជា musculotendinous cuff (Rotator cuff) នៅក្នុង The shoulder joint? ចូរជ្រើសរើស",
+    "options": [
+      "The teres minor muscle",
+      "The teres major muscle",
+      "The subscapularis muscle",
+      "The supraspinatus muscle",
+      "The infraspinatus muscle"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 55,
+    "question": "The posterior aspect (ផ្ទៃខាងក្រោយ) of ilium គឺជា ៖",
+    "options": [
+      "The gluteal surface",
+      "The iliac fossa",
+      "The auricular surface",
+      "The popliteal surface",
+      "The subscapula surface"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 56,
+    "question": "The lateral meniscus ដែលនៅក្នុង knee joint ជា៖",
+    "options": [
+      "C shaped",
+      "O shaped",
+      "Incomplete O shaped",
+      "S shaped",
+      "L shaped"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 57,
+    "question": "តើ The tendon របស់សាច់ដុំណាមួយខាងក្រោមដែលមាន origin (ប្រភពដើមចេញ) ចេញពី infraglenoid tubercle of scapula? ចូរជ្រើសរើស ៖",
+    "options": [
+      "The tendon of the long head of the Biceps Brachii",
+      "The tendon of the short head of the Biceps Brachii",
+      "The tendon of the long head of the Triceps Brachii",
+      "The tendon of the lateral head of the Triceps Brachii",
+      "The tendon of the medial head of the Triceps Brachii"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 58,
+    "question": "The bone ដែលនៅផ្នែកខាងក្រៅនឹង the lateral cuneiform of the tarsal bones ឈ្មោះថា :",
+    "options": [
+      "The talus",
+      "The navicular",
+      "The calcaneus",
+      "The cuboid",
+      "The medial cuneiform"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 59,
+    "question": "ចូរជ្រើសរើសឃ្លាណាមួយដែលជាផ្នែករបស់ scapula ខាងក្រោម ៖",
+    "options": [
+      "The coracoid process",
+      "The conoid tubercle",
+      "The coronoid process",
+      "The costal tuberosity",
+      "The capitate"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 60,
+    "question": "នៅក្នុង The distal row of the carpal bones ខាងក្រោម តើ bone (ឆ្អឹង) ណាមួយដែលធំជាងគេ? ចូរជ្រើសរើស ៖",
+    "options": [
+      "The Trapezium",
+      "The Trapezoid",
+      "The capitate",
+      "The Hamate"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 61,
+    "question": "Glands are derived from",
+    "options": [
+      "nervous tissue.",
+      "connective tissue.",
+      "muscle tissue.",
+      "epithelial tissue."
+    ],
+    "answer": 3
+  },
+  {
+    "id": 62,
+    "question": "Cells joined tightly together are characteristic of",
+    "options": [
+      "nervous tissue.",
+      "connective tissue.",
+      "muscle tissue.",
+      "epithelial tissue."
+    ],
+    "answer": 3
+  },
+  {
+    "id": 63,
+    "question": "Cells are separated by large extracellular spaces in",
+    "options": [
+      "nervous tissue.",
+      "connective tissue.",
+      "muscle tissue.",
+      "epithelial tissue."
+    ],
+    "answer": 1
+  },
+  {
+    "id": 64,
+    "question": "Blood vessels and nerves are usually located within",
+    "options": [
+      "nervous tissue.",
+      "connective tissue.",
+      "muscle tissue.",
+      "epithelial tissue."
+    ],
+    "answer": 1
+  },
+  {
+    "id": 65,
+    "question": "Most organs are composed of",
+    "options": [
+      "epithelial tissue.",
+      "muscle tissue.",
+      "connective tissue.",
+      "all of these."
+    ],
+    "answer": 3
+  },
+  {
+    "id": 66,
+    "question": "Sweat is secreted by exocrine glands. This means that",
+    "options": [
+      "it is produced by endocrine cells.",
+      "it is a hormone.",
+      "it is secreted into a duct.",
+      "it is produced outside the body."
+    ],
+    "answer": 2
+  },
+  {
+    "id": 67,
+    "question": "Which of these statements about homeostasis is true?",
+    "options": [
+      "The internal environment is maintained absolutely constant.",
+      "Negative feedback mechanisms act to correct deviations from a normal range within the internal environment.",
+      "Homeostasis is maintained by turning effectors on and off.",
+      "All of these are true."
+    ],
+    "answer": 1
+  },
+  {
+    "id": 68,
+    "question": "In a negative feedback loop, the effector organ produces changes that are",
+    "options": [
+      "in the same direction as the change produced by the initial stimulus.",
+      "opposite in direction to the change produced by the initial stimulus.",
+      "unrelated to the initial stimulus."
+    ],
+    "answer": 0
+  },
+  {
+    "id": 69,
+    "question": "Which of these consists of dense parallel arrangements of collagen fibers?",
+    "options": [
+      "skeletal muscle tissue",
+      "nervous tissue",
+      "tendons",
+      "dermis of the skin"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 70,
+    "question": "Which of these statements about atoms is true?",
+    "options": [
+      "They have more protons than electrons.",
+      "They have more electrons than protons.",
+      "They are electrically neutral.",
+      "They have as many neutrons as they have electrons."
+    ],
+    "answer": 2
+  },
+  {
+    "id": 71,
+    "question": "The bond between oxygen and hydrogen in a water molecule is",
+    "options": [
+      "a hydrogen bond.",
+      "a polar covalent bond.",
+      "a nonpolar covalent bond.",
+      "an ionic bond."
+    ],
+    "answer": 1
+  },
+  {
+    "id": 72,
+    "question": "Which of these is a nonpolar covalent bond?",
+    "options": [
+      "bond between two carbons",
+      "bond between sodium and chloride",
+      "bond between two water molecules",
+      "bond between nitrogen and hydrogen"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 73,
+    "question": "Glucose is",
+    "options": [
+      "a disaccharide.",
+      "a polysaccharide.",
+      "a monosaccharide.",
+      "a phospholipid."
+    ],
+    "answer": 2
+  },
+  {
+    "id": 74,
+    "question": "Carbohydrates are stored in the liver and muscles in the form of",
+    "options": [
+      "glucose.",
+      "glycogen.",
+      "triglycerides.",
+      "cholesterol."
+    ],
+    "answer": 1
+  },
+  {
+    "id": 75,
+    "question": "Lecithin is",
+    "options": [
+      "a carbohydrate.",
+      "a protein.",
+      "a steroid.",
+      "a phospholipid."
+    ],
+    "answer": 3
+  },
+  {
+    "id": 76,
+    "question": "The type of bond formed between two molecules of water is",
+    "options": [
+      "a hydrolytic bond.",
+      "a polar covalent bond.",
+      "a nonpolar covalent bond.",
+      "a hydrogen bond."
+    ],
+    "answer": 1
+  },
+  {
+    "id": 77,
+    "question": "The carbon-to-nitrogen bond that joins amino acids together is called",
+    "options": [
+      "a glycosidic bond.",
+      "a peptide bond.",
+      "a hydrogen bond.",
+      "a double bond."
+    ],
+    "answer": 1
+  },
+  {
+    "id": 78,
+    "question": "The RNA nucleotide base that pairs with adenine in DNA is",
+    "options": [
+      "thymine.",
+      "guanine.",
+      "uracil.",
+      "cytosine."
+    ],
+    "answer": 2
+  },
+  {
+    "id": 79,
+    "question": "According to the fluid-mosaic model of the plasma membrane,",
+    "options": [
+      "protein and phospholipids form a regular, repeating structure.",
+      "the membrane is a rigid structure.",
+      "phospholipids form a double layer, with the polar parts facing each other.",
+      "proteins are free to move within a double layer of phospholipids."
+    ],
+    "answer": 3
+  },
+  {
+    "id": 80,
+    "question": "After the DNA molecule has replicated itself, the duplicate strands are called",
+    "options": [
+      "homologous chromosomes.",
+      "chromatids.",
+      "centromeres.",
+      "spindle fibers."
+    ],
+    "answer": 1
+  },
+  {
+    "id": 81,
+    "question": "The phase of mitosis in which the chromosomes line up at the equator of the cell is called",
+    "options": [
+      "interphase.",
+      "prophase.",
+      "metaphase.",
+      "anaphase.",
+      "telophase."
+    ],
+    "answer": 2
+  },
+  {
+    "id": 82,
+    "question": "The phase of mitosis in which the chromatids separate is called",
+    "options": [
+      "interphase.",
+      "prophase.",
+      "metaphase.",
+      "anaphase.",
+      "telophase."
+    ],
+    "answer": 3
+  },
+  {
+    "id": 83,
+    "question": "Which of these statements about RNA is true?",
+    "options": [
+      "It is made in the nucleus.",
+      "It is double-stranded.",
+      "It contains the sugar deoxyribose.",
+      "It is a complementary copy of the entire DNA molecule."
+    ],
+    "answer": 0
+  },
+  {
+    "id": 84,
+    "question": "Which of these statements about mRNA is false?",
+    "options": [
+      "It is produced as a larger pre-mRNA.",
+      "It forms associations with ribosomes.",
+      "Its base triplets are called anticodons.",
+      "It codes for the synthesis of specific proteins."
+    ],
+    "answer": 2
+  },
+  {
+    "id": 85,
+    "question": "The organelle that combines proteins with carbohydrates and packages them within vesicles for secretion is",
+    "options": [
+      "the Golgi complex.",
+      "the granular endoplasmic reticulum.",
+      "the agranular endoplasmic reticulum.",
+      "the ribosome."
+    ],
+    "answer": 0
+  },
+  {
+    "id": 86,
+    "question": "The organelle that contains digestive enzymes is",
+    "options": [
+      "the mitochondrion.",
+      "the lysosome.",
+      "the endoplasmic reticulum.",
+      "the Golgi complex."
+    ],
+    "answer": 1
+  },
+  {
+    "id": 87,
+    "question": "The steps in protein synthesis during which tRNA, rRNA, and mRNA are all active is known as",
+    "options": [
+      "transcription.",
+      "translation.",
+      "replication.",
+      "RNA polymerization."
+    ],
+    "answer": 1
+  },
+  {
+    "id": 88,
+    "question": "The anticodons are located in",
+    "options": [
+      "tRNA.",
+      "rRNA.",
+      "mRNA.",
+      "ribosomes.",
+      "endoplasmic reticulum"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 89,
+    "question": "Complementary base pairing in DNA includes the pairs",
+    "options": [
+      "adenine–uracil and cytosine–guanine.",
+      "adenine–thymine and cytosine–guanine.",
+      "adenine–guanine and cytosine–thymine.",
+      "guanine–uracil and cytosine–thymine."
+    ],
+    "answer": 1
+  },
+  {
+    "id": 90,
+    "question": "Chemical reactions in the human body are controlled by special catalytic molecules called",
+    "options": [
+      "enzymes.",
+      "cytozymes.",
+      "cofactors.",
+      "activators.",
+      "cytochromes."
+    ],
+    "answer": 0
+  },
+  {
+    "id": 91,
+    "question": "Which of these statements about enzymes is true?",
+    "options": [
+      "Most proteins are enzymes.",
+      "Most enzymes are proteins.",
+      "Enzymes are changed by the reactions they catalyze.",
+      "The active sites of enzymes have little specificity for substrates."
+    ],
+    "answer": 1
+  },
+  {
+    "id": 92,
+    "question": "Which of these statements about enzyme-catalyzed reactions is true?",
+    "options": [
+      "The rate of reaction is independent of temperature.",
+      "The rate of all enzyme-catalyzed reactions is decreased when the pH is lowered from 7 to 2.",
+      "The rate of reaction is independent of substrate concentration.",
+      "Under given conditions of substrate concentration, pH, and temperature, the rate of product formation varies directly with enzyme concentration up to a maximum, at which point the rate cannot be increased further."
+    ],
+    "answer": 3
+  },
+  {
+    "id": 93,
+    "question": "Enzymes increase the rate of chemical reactions by",
+    "options": [
+      "increasing the body temperature.",
+      "decreasing the blood pH.",
+      "increasing the affinity of reactant molecules for each other.",
+      "decreasing the activation energy of the reactants."
+    ],
+    "answer": 3
+  },
+  {
+    "id": 94,
+    "question": "Catabolism refersto",
+    "options": [
+      "the creation of a nutrient pool.",
+      "the sum total of all chemical reactions in the body.",
+      "the production of organic compounds.",
+      "the breakdown of organic substrates."
+    ],
+    "answer": 3
+  },
+  {
+    "id": 95,
+    "question": "The process that produces more than 90 percent of the ATP used by our cells is",
+    "options": [
+      "glycolysis.",
+      "the citric acid cycle.",
+      "substrate-level phosphorylation.",
+      "oxidative phosphorylation."
+    ],
+    "answer": 3
+  },
+  {
+    "id": 96,
+    "question": "The largest metabolic reserves for the average adult are stored as",
+    "options": [
+      "carbohydrates.",
+      "proteins.",
+      "amino acids.",
+      "triglycerides.",
+      "fatty acids."
+    ],
+    "answer": 3
+  },
+  {
+    "id": 97,
+    "question": "The vitamins generally associated with vitamin toxicity are",
+    "options": [
+      "fat-soluble vitamins.",
+      "water-soluble vitamins.",
+      "the B complex vitamins.",
+      "vitamins C and B12."
+    ],
+    "answer": 0
+  },
+  {
+    "id": 98,
+    "question": "All the chemical reactions that occur in the human body are collectively referred to as",
+    "options": [
+      "anabolism.",
+      "catabolism.",
+      "metabolism.",
+      "homeostasis."
+    ],
+    "answer": 2
+  },
+  {
+    "id": 99,
+    "question": "In anaerobic metabolism, the oxidizing agent for NADH (that is, the molecule that removes electrons from NADH) is",
+    "options": [
+      "pyruvic acid.",
+      "citric acid.",
+      "lactic acid.",
+      "oxygen."
+    ],
+    "answer": 0
+  },
+  {
+    "id": 100,
+    "question": "When skeletal muscles lack sufficient oxygen, there is an increased blood concentration of",
+    "options": [
+      "pyruvic acid.",
+      "lactic acid.",
+      "glucose.",
+      "ATP."
+    ],
+    "answer": 1
+  },
+  {
+    "id": 101,
+    "question": "Which of the following is NOT a characteristic of the endocrine system?",
+    "options": [
+      "Products secreted into blood",
+      "Glands with ducts",
+      "Secretes hormones",
+      "None localized response",
+      "All of the following are characteristics of the endocrine system"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 102,
+    "question": "What organ is nicknamed the \"master gland\"",
+    "options": [
+      "Adrenal medulla",
+      "Adrenal cortex",
+      "Brain",
+      "Pituitary",
+      "Heart"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 103,
+    "question": "What cell type secretes ACTH?",
+    "options": [
+      "Lactotropic cells",
+      "Thyrotropic cells",
+      "Somatotropic cells",
+      "Corticotropic cells",
+      "Gonadotropic cells"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 104,
+    "question": "Where is corpora arenacea found?",
+    "options": [
+      "Pituitary",
+      "Pineal gland",
+      "Adrenal gland",
+      "Pancreas",
+      "Thyroid"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 105,
+    "question": "Which gland secretes melatonin?",
+    "options": [
+      "Pancreas",
+      "Thyroid",
+      "Pineal gland",
+      "Adrenal gland (cortex)",
+      "Adrenal gland (medulla)"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 106,
+    "question": "Which cell type are involved in the secretion thyroglobulin?",
+    "options": [
+      "Principal cell",
+      "Oxyphil cell",
+      "Parafollicular cells",
+      "Follicular cells",
+      "Chromaffin cells"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 107,
+    "question": "Where is insulin secreted from?",
+    "options": [
+      "Alpha cells",
+      "Beta cells",
+      "Gamma cells",
+      "Delta cells",
+      "Acini"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 108,
+    "question": "What connects the pituitary to the hypothalamus?",
+    "options": [
+      "Pars intermedia",
+      "Pars tuberalis",
+      "Infundibulum",
+      "Adenohypophysis",
+      "Neurohypophysis"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 109,
+    "question": "What cell type secretes prolactin?",
+    "options": [
+      "Lactotropic cells",
+      "Thyrotropic cells",
+      "Somatotropic cells",
+      "Corticotropic cells",
+      "Gonadotropic cells"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 110,
+    "question": "Which gland secretes calcitonin?",
+    "options": [
+      "Pancreas",
+      "Thyroid",
+      "Pineal gland",
+      "Adrenal gland (cortex)",
+      "Adrenal gland (medulla)"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 111,
+    "question": "Which cell type are also called C cells?",
+    "options": [
+      "Principal cell",
+      "Oxyphil cell",
+      "Parafollicular cells",
+      "Follicular cells",
+      "Chromaffin cells"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 112,
+    "question": "Where is glucagon secreted from?",
+    "options": [
+      "Alpha cells",
+      "Beta cells",
+      "Gamma cells",
+      "Delta cells",
+      "Acini"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 113,
+    "question": "What are the cells of the pineal gland called?",
+    "options": [
+      "Follicular cells",
+      "Parafollicular cells",
+      "Pinealocytes",
+      "P cells",
+      "PP cells"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 114,
+    "question": "What type of hormone is prolactin?",
+    "options": [
+      "Protein",
+      "Peptide",
+      "Steroid",
+      "Catecholamine",
+      "None of the above"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 115,
+    "question": "Where are tropic hormones secreted from?",
+    "options": [
+      "Pars intermedia",
+      "Pars tuberalis",
+      "Infundibulum",
+      "Adenohypophysis",
+      "Neurohypophysis"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 116,
+    "question": "What cell type secretes MSH?",
+    "options": [
+      "Lactotropic cells",
+      "Thyrotropic cells",
+      "Somatotropic cells",
+      "Corticotropic cells",
+      "Gonadotropic cells"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 117,
+    "question": "Which gland secretes epinephrine?",
+    "options": [
+      "Pancreas",
+      "Thyroid",
+      "Pineal gland",
+      "Adrenal gland (cortex)",
+      "Adrenal gland (medulla)"
+    ],
+    "answer": 4
+  },
+  {
+    "id": 118,
+    "question": "Which gland secretes cortisol?",
+    "options": [
+      "Pancreas",
+      "Thyroid",
+      "Pineal gland",
+      "Adrenal gland (cortex)",
+      "Adrenal gland (medulla)"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 119,
+    "question": "Which cell type is found in the adrenal medulla?",
+    "options": [
+      "Principal cell",
+      "Oxyphil cell",
+      "Parafollicular cells",
+      "Follicular cells",
+      "Chromaffin cells"
+    ],
+    "answer": 4
+  },
+  {
+    "id": 120,
+    "question": "Where is pancreatic polypeptide secreted from?",
+    "options": [
+      "Alpha cells",
+      "Beta cells",
+      "Gamma cells",
+      "Delta cells",
+      "Acini"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 121,
+    "question": "How many species of Staphylococcus?",
+    "options": [
+      "Sixty-three",
+      "Thirty",
+      "Three",
+      "Thirteen"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 122,
+    "question": "Typhoid fever caused by:",
+    "options": [
+      "Salmonella enteritidis",
+      "Salmonella typhimurium",
+      "Salmoella typhi",
+      "Salmonella cholera suis"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 123,
+    "question": "Factor of virulence of Staphylococcus aureus",
+    "options": [
+      "Enzymes",
+      "Toxins",
+      "Biological characteristic",
+      "Enzymes, Toxins, and Biological characteristic"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 124,
+    "question": "How many species of Shigella?",
+    "options": [
+      "Nine",
+      "Fifteen",
+      "Eight",
+      "Four"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 125,
+    "question": "Hemophilus ducreyi is cases of:",
+    "options": [
+      "Syphilis",
+      "AIDS",
+      "Soft chancroid",
+      "Gonorrhea"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 126,
+    "question": "Yersinia pestis cause of Plague disease, it was classified in bacteria:",
+    "options": [
+      "Cocci gram positive",
+      "Cocci gram negative",
+      "Bacilli gram negative Enterobacteriaceae",
+      "Bacilli gram positive endospore"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 127,
+    "question": "How many genus of Bacilli gram positive endospore?",
+    "options": [
+      "Four",
+      "Three",
+      "Two",
+      "One"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 128,
+    "question": "MRSA is Staphylococcus aureus stains resistance to antibiotic of:",
+    "options": [
+      "Quinolone family",
+      "Betalactamine family",
+      "Cephalosporine family",
+      "Aminoglycoside family"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 129,
+    "question": "How many species of Beta Hemolytic of Streptococcus?",
+    "options": [
+      "Four",
+      "Six",
+      "Eight",
+      "Ten"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 130,
+    "question": "Bacillus cereus is bacilli gram positive causes of",
+    "options": [
+      "Anthrax",
+      "Typhoid fever",
+      "Food poisoning",
+      "Otitis"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 131,
+    "question": "Factor of virulence of Streptococcus pyogen:",
+    "options": [
+      "Enzymes",
+      "Toxins",
+      "Cells structure",
+      "Enzymes, Toxins, and Cells structure"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 132,
+    "question": "Gaz Gangrene is cause by:",
+    "options": [
+      "Clostridium tetani",
+      "Clostridium botulinum",
+      "Clostridium difficile",
+      "Clostridium perfringens"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 133,
+    "question": "Toxin of Clostridium botulinum is:",
+    "options": [
+      "Enterotoxin",
+      "Nephrotoxin",
+      "Neurotoxin",
+      "Hepatotoxin"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 134,
+    "question": "Streptococcus faecalis is majority cause of:",
+    "options": [
+      "UTI",
+      "Abdominal colic",
+      "Diarrhea",
+      "Dysentery"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 135,
+    "question": "Primary tuberculosis cause by Mycobacterium tuberculosis is:",
+    "options": [
+      "No Transmission",
+      "Need TB treatment",
+      "Isolation",
+      "Hospitalization"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 136,
+    "question": "Secondary tuberculosis cause by Mycobacterium tuberculosis is:",
+    "options": [
+      "No Transmission",
+      "Need TB treatment",
+      "Isolation",
+      "Hospitalization"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 137,
+    "question": "Gonorrhea in male have symptom of:",
+    "options": [
+      "Cervicitis",
+      "Hepatitis",
+      "Urethritis",
+      "Cellulitis"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 138,
+    "question": "Mycobacterium other than tuberculosis (MOTT) infect host:",
+    "options": [
+      "Immunocompetent",
+      "Immunodeficiency",
+      "Immuno-healthy",
+      "Immuno-latency"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 139,
+    "question": "Syphilis is an STD cause by:",
+    "options": [
+      "Hemophilus ducreyi",
+      "Chlamydia trachomatis",
+      "Treponema pallidum",
+      "Neisseria gonorrhea"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 140,
+    "question": "How many form of clinical manifestation of Syphilis:",
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 141,
+    "question": "Innate immune response:",
+    "options": [
+      "Early immune response",
+      "Lately immune response",
+      "Immune response to Bacteria infection",
+      "Immune response to Virus infection"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 142,
+    "question": "Cell mediated immunity:",
+    "options": [
+      "Neuron cells",
+      "Fibroblast",
+      "Endothelial",
+      "Leucocytes"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 143,
+    "question": "Inflammatory mediator molecules:",
+    "options": [
+      "Cells involves in immunity",
+      "Molecule involves in immunity",
+      "Molecule involves in infection and inflammation reaction",
+      "Molecule activated cells movement"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 144,
+    "question": "Adaptive immunity and Lymphocytes",
+    "options": [
+      "Phagocytes induced phagocytosis",
+      "Lymphocyte Neutral Killer Cells response",
+      "APC presenting cells induce Ag recognition",
+      "Antigen recognition and Antibody production."
+    ],
+    "answer": 3
+  },
+  {
+    "id": 145,
+    "question": "Adaptive immunity",
+    "options": [
+      "Early immune response",
+      "Secondary immune response",
+      "Immune response to Bacteria infection",
+      "Immune response to Virus infection"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 146,
+    "question": "What is cells migration?",
+    "options": [
+      "The activities of endothelial, epithelial cells",
+      "Only in normal physiology condition",
+      "Only in physiopathology condition",
+      "The activities of leucocytes movement"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 147,
+    "question": "How many steps of mechanism of cells migration?",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 148,
+    "question": "What type of cells do migration?",
+    "options": [
+      "Red blood cells",
+      "White blood cells",
+      "Platelets",
+      "Endothelial cells"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 149,
+    "question": "How many steps of pattens of cells migration?",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 150,
+    "question": "Immunoglobulin structure for antibody:",
+    "options": [
+      "One types of chain amino acid",
+      "Two types of chain amino acid",
+      "Three types of chain amino acid",
+      "Four types of chain amino acid"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 151,
+    "question": "Virus is a microorganism has a structure:",
+    "options": [
+      "Cell",
+      "Particle",
+      "Organelle",
+      "Complex molecule"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 152,
+    "question": "There are two groups of viruses:",
+    "options": [
+      "DNA virus",
+      "RNA virus",
+      "DNA and RNA virus",
+      "DNA, RNA and Protein virus"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 153,
+    "question": "Latency of virus is",
+    "options": [
+      "Virus multiplication active",
+      "Virus multiplication inactive",
+      "Virus dormant",
+      "Virus development"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 154,
+    "question": "Virus adsorption: virus is",
+    "options": [
+      "Knob into receptor of host cells",
+      "Release from receptor of host cells",
+      "Migrate to receptor of host cells",
+      "Tight to receptor of host cells"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 155,
+    "question": "Virus release: virus is",
+    "options": [
+      "Tight to receptor of host cells",
+      "Enter to receptor of host cells",
+      "Exit from host cells by cell lysis or cell budding",
+      "Knob into receptor of host cells"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 156,
+    "question": "Chronic persistent virus infection is:",
+    "options": [
+      "Virus infected host in acute phase",
+      "Virus infected host in recover phase",
+      "Virus infected host in incubation period phase",
+      "Virus infected host in carrier actives or inactive phase"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 157,
+    "question": "Variola caused by:",
+    "options": [
+      "Small poxvirus",
+      "Cow poxvirus",
+      "Monkey poxvirus",
+      "Elephant poxvirus"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 158,
+    "question": "Variola vaccine is created from:",
+    "options": [
+      "Small poxvirus",
+      "Cow poxvirus",
+      "Monkey poxvirus",
+      "Elephant poxvirus"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 159,
+    "question": "Cytopathic Effect (CPE) is a method to characterize infection of:",
+    "options": [
+      "Specific virus infection",
+      "Common virus infection",
+      "Particular group of virus infection",
+      "Special group of virus infection"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 160,
+    "question": "Herpes simplex-1 induced to have lesion at:",
+    "options": [
+      "Mucous membrane of genital",
+      "Mucous membrane of oro-buccal",
+      "Skin adjacent of abdomen",
+      "Skin of extremities"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 161,
+    "question": "Choose the proposition below that is not a cause of sodium losses",
+    "options": [
+      "Intravenous solution dextrose 5%",
+      "Intravenous solution NSS",
+      "use corticosteroid drug",
+      "solution dextrose and NSS"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 162,
+    "question": "What is a result of decreases of aldosterone secretion?",
+    "options": [
+      "increased blood sodium concentration",
+      "Increase blood potassium",
+      "decreased blood potassium",
+      "increased blood calcium and potassium"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 163,
+    "question": "Choose the proposition below that is not a cause of hypernatremia",
+    "options": [
+      "High level of aldosterone in blood",
+      "Profuse of sweating",
+      "Increase of water intake",
+      "Lost of body water"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 164,
+    "question": "Select the cause of hypokalemia",
+    "options": [
+      "Decrease blood aldosterone",
+      "Insulin therapy",
+      "Traumatism",
+      "Metabolic of acidosis"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 165,
+    "question": "Select the cause of hyperkalemia",
+    "options": [
+      "Increase blood aldosterone",
+      "Vomiting",
+      "Blood acidosis",
+      "Diarrhea profuse"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 166,
+    "question": "Select the cause of hypercalcemia",
+    "options": [
+      "Acidosis",
+      "Vomiting",
+      "Alkalosis",
+      "Diarrhea profuse"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 167,
+    "question": "Select the complication or sign of hypocalcemia",
+    "options": [
+      "Acidosis",
+      "Kidney stones",
+      "Muscle contraction /spasm (tetany)",
+      "Muscle weakness"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 168,
+    "question": "Cause of hypocalcemia",
+    "options": [
+      "Acidosis",
+      "Emotion or stress",
+      "Blood alkalosis",
+      "Polyuria"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 169,
+    "question": "Role of buffer system",
+    "options": [
+      "Help to regulate food absorption",
+      "Help to regulated drug’s activity in the blood",
+      "Accelerate chemical reaction in the body",
+      "Regulated acid base balance (maintain of pH)"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 170,
+    "question": "Metabolic Acidosis. In this condition, declining pH is the result of",
+    "options": [
+      "Fall in HCO3 –",
+      "Hyperventilation",
+      "Rise in HCO3 –",
+      "Loss of NH4 in the urine"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 171,
+    "question": "Acid metabolic products, most often of the result in situation of",
+    "options": [
+      "Certain wound",
+      "Prolonged hypoxia",
+      "Prolonged for staying in the sea",
+      "Hyperventilation"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 172,
+    "question": "Metabolic acidosis can be caused by",
+    "options": [
+      "High-carbohydrate diet",
+      "Chronic alcoholism",
+      "Low-fat diet",
+      "High-carbohydrate diet and high-fat diet"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 173,
+    "question": "Metabolic Alkalosis can be caused by",
+    "options": [
+      "Increase CO2",
+      "Nasogastric suction",
+      "Vomiting or nausea",
+      "Nausea"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 174,
+    "question": "Respiratory acidosis can be caused by",
+    "options": [
+      "Hypernatremia",
+      "Build-up of CO2 in plasma",
+      "Hypokalemia",
+      "Build-up of H+ in blood"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 175,
+    "question": "Respiratory alkalosis can be caused by",
+    "options": [
+      "Psychogenic disorder",
+      "Decrease pulmonary CO2 clearance.",
+      "Hypoventilation",
+      "Increase blood volume"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 176,
+    "question": "What is the etiology of hypoxic cell injury",
+    "options": [
+      "Inappropriate of hemoglobin function",
+      "Decreased amount of oxygen in the air",
+      "Decrease of carbon dioxide in air",
+      "Narrowing of arterial wall"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 177,
+    "question": "What is the mechanism of cell death in cell hypoxic injury (when cell lack of O2)",
+    "options": [
+      "Accumulated of calcium in mitochondria",
+      "Oxygen increases within cell",
+      "Excess of carbon dioxide accumulated within cell",
+      "Hyperglycemia"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 178,
+    "question": "Asphyxial injuries are caused by",
+    "options": [
+      "Failure of cells to receive or use O2.",
+      "Decrease of carbon dioxide in air.",
+      "Decrease of carbon dioxide in air.",
+      "Decrease of hemoglobin function"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 179,
+    "question": "The term anoxia means",
+    "options": [
+      "an inadequate of total oxygen.",
+      "an extreme form of hypoxia or low oxygen.",
+      "an excess of carbon dioxide.",
+      "Blood loss from injury"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 180,
+    "question": "A reduction in ATP levels intracellular causes the plasma membrane",
+    "options": [
+      "loss of passive transport",
+      "loss of active transport",
+      "loss of hyperpolarization",
+      "loss of secondary active transport"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 181,
+    "question": "A reduction in ATP levels intracellular causes the plasma membrane",
+    "options": [
+      "Na+/Ca2+ exchange to fail",
+      "leads to an intracellular accumulation of K+ and Mg2+,",
+      "diffusion of K+ out of the cell is fail",
+      "diffusion of Na+ out of the cell is fail"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 182,
+    "question": "With continued hypoxia, the entire cell becomes swollen, with",
+    "options": [
+      "increased concentrations of Na+, H2O, and Cl-,",
+      "increased concentrations of K+,",
+      "decreased concentration of H+",
+      "increased concentration of Ca2+ in endoplasmic reticulum"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 183,
+    "question": "Leakage of intracellular enzymes into the peripheral circulation provides a diagnostic tool for detecting tissue-specific",
+    "options": [
+      "cellular injury and death.",
+      "deprivation of O2",
+      "increased of activity intracellular",
+      "cellular hypoxia"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 184,
+    "question": "What is the sign of vitamin A deficiency?",
+    "options": [
+      "Paralysis",
+      "Night blindness",
+      "Deafness",
+      "Mouth, gingival hemorrhage"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 185,
+    "question": "A major complication of anorexia nervosa is",
+    "options": [
+      "cardiac dysrhythmia",
+      "hyperkalemia",
+      "calcium in blood is low",
+      "muscle atrophy"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 186,
+    "question": "Vitamin A deficiency, higher mortality rates from",
+    "options": [
+      "osmotic diarrhea",
+      "Infectious diarrhea",
+      "Obesity",
+      "blindness"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 187,
+    "question": "Vitamin A deficiency, higher mortality rates from",
+    "options": [
+      "immune deficiency",
+      "disorder in differentiating of specialized epithelial cells",
+      "loss of vision in reduced light",
+      "night blindness"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 188,
+    "question": "Vitamin A deficiency: its major consequences in the eye",
+    "options": [
+      "nystagmus",
+      "loss eye reflex",
+      "corneal ulcer",
+      "blindness"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 189,
+    "question": "Vitamin A deficiency: its major consequences in cell differentiation",
+    "options": [
+      "Hyperplasia",
+      "Anaplasia",
+      "Increased cancer",
+      "Skin ulcer"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 190,
+    "question": "What are the consequences of vitamin D deficiency?",
+    "options": [
+      "Laron dwarfism",
+      "Osteoporosis",
+      "Hypocalcemia",
+      "Increased osteoclast"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 191,
+    "question": "The active form of vitamin D is",
+    "options": [
+      "Stimulates intestinal absorption of Ca2+ and phosphorus",
+      "Collaborates with FSH in the mobilization of Ca2+ from bone",
+      "Stimulates the PTH-independent reabsorption of Ca2+ in the distal renal tubules",
+      "Stimulates to increase of osteoclast from bone"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 192,
+    "question": "The active form of vitamin D is",
+    "options": [
+      "Stimulates intestinal absorption of Ca2+ only",
+      "Collaborates with PTH in the mobilization of Ca2+ from bone",
+      "Stimulates the PTH-dependent reabsorption of phosphorus in the distal renal tubules",
+      "Stimulates to increase of osteoclast from bone"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 193,
+    "question": "The active form of vitamin D is",
+    "options": [
+      "Collaborates with PTH in the mobilization of Ca2+ in the distal renal tubules",
+      "Stimulated reabsorption of Ca2+ in the distal renal tubules",
+      "Collaborates with PTH in excretion of phosphate in the urine",
+      "Collaborates with PTH in excretion of Ca2+ and reabsorption phosphate"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 194,
+    "question": "The basis, a deficiency of vitamin D tends to cause",
+    "options": [
+      "Hypocalcemia",
+      "Hypercalcemia",
+      "Mobilizes Ca2+ from bone",
+      "Hyperphosphatemia"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 195,
+    "question": "The basis, a deficiency of vitamin D, when hypocalcemia occurs",
+    "options": [
+      "PTH production is increased",
+      "Calcitonin is secreted",
+      "Hyperphosphatemia persists",
+      "Hypermagnesemia"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 196,
+    "question": "When hypocalcemia occurs, PTH production is increased, which",
+    "options": [
+      "Activated liver α1-hydroxylase",
+      "Activated liver D-25 hydroxylase",
+      "Reabsorption of phosphorus in the urine",
+      "Activated liver to thrombopoietin"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 197,
+    "question": "When hypocalcemia occurs, PTH production is increased, which",
+    "options": [
+      "Activated renal reabsorption of potassium and Ca2+",
+      "Secreted calcium in tubular nephron",
+      "Hypophosphatemia",
+      "Hypermagnesemia"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 198,
+    "question": "List the signs or disease of vitamin C deficiency?",
+    "options": [
+      "Osteopenia",
+      "Mouth, gingival hemorrhage",
+      "Skin rash",
+      "Vulnerable to infection"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 199,
+    "question": "Vitamin C, a conditioned deficiency",
+    "options": [
+      "Impaired collagen formation",
+      "Cardiac arrhythmia",
+      "Cancer",
+      "Vulnerable to infection"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 200,
+    "question": "Vitamin C, a conditioned deficiency",
+    "options": [
+      "Inadequate synthesis of osteoclast",
+      "Inadequate synthesis of osteoid",
+      "Inadequate synthesis of blood vessels",
+      "Vulnerable to infection"
+    ],
+    "answer": 1
+  }
+]
+};
+
+
+  
+
+
 
 
 
