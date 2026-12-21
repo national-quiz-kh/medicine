@@ -18942,7 +18942,7 @@ window.allModulesData = {
 
 
 
-BasicNew: [
+"BasicNew": [
   
   {
     "id": 1,
@@ -21205,10 +21205,10 @@ BasicNew: [
   }
 ],
 
-MedicineNew: [],
-  SurgeryNew: [],
-  GynecoNew: [],
-  PediatricNew: []
+"MedicineNew": [],
+  "SurgeryNew": [],
+  "GynecoNew": [],
+  "PediatricNew": []
 
 
   
