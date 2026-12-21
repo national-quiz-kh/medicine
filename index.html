@@ -650,6 +650,7 @@
                     <h1 class="hidden md:block text-2xl md:text-3xl font-bold text-emerald-700 mb-1">កម្មវិធីត្រៀមប្រឡងថ្នាក់ជាតិ - វេជ្ជសាស្ត្រទូទៅ (General Medicine)</h1>
                     <p class="text-slate-500 text-sm md:text-base mb-4">ជ្រើសរើសមុខវិជ្ជាខាងក្រោម (Basic, Medicine, Surgery, Gyneco, Pediatric)</p>
 
+                                        <!-- ជួរទី ១៖ មុខវិជ្ជាដើមទាំង ៥ + Quiz រួម -->
                     <div class="flex flex-wrap justify-center gap-2 mb-2 w-full">
                         <button onclick="switchModule('Basic')" id="mod-Basic" class="module-btn flex-1 min-w-[100px] py-2 px-3 bg-white border border-slate-300 rounded-md text-sm font-bold text-slate-600 hover:bg-slate-50 transition-colors shadow-sm active">Basic</button>
                         <button onclick="switchModule('Medicine')" id="mod-Medicine" class="module-btn flex-1 min-w-[100px] py-2 px-3 bg-white border border-slate-300 rounded-md text-sm font-bold text-slate-600 hover:bg-slate-50 transition-colors shadow-sm">Medicine</button>
@@ -658,6 +659,16 @@
                         <button onclick="switchModule('Pediatric')" id="mod-Pediatric" class="module-btn flex-1 min-w-[100px] py-2 px-3 bg-white border border-slate-300 rounded-md text-sm font-bold text-slate-600 hover:bg-slate-50 transition-colors shadow-sm">Pediatric</button>
                         <button onclick="switchModule('ALL')" id="mod-ALL" class="module-btn flex-1 min-w-[120px] py-2 px-3 bg-gradient-to-r from-emerald-500 to-teal-500 border border-transparent rounded-md text-sm font-bold text-white hover:from-emerald-600 hover:to-teal-600 transition-colors shadow-md">Quiz រួម (All)</button>
                     </div>
+
+                    <!-- ជួរទី ២៖ មុខវិជ្ជា New Add ទាំង ៥ -->
+                    <div class="flex flex-wrap justify-center gap-2 mb-2 w-full">
+                        <button onclick="switchModule('BasicNew')" id="mod-BasicNew" class="module-btn flex-1 min-w-[115px] py-1.5 px-3 bg-sky-50 border border-sky-300 rounded-md text-xs md:text-sm font-bold text-sky-800 hover:bg-sky-100 transition-colors shadow-sm">✨ Basic New</button>
+                        <button onclick="switchModule('MedicineNew')" id="mod-MedicineNew" class="module-btn flex-1 min-w-[115px] py-1.5 px-3 bg-sky-50 border border-sky-300 rounded-md text-xs md:text-sm font-bold text-sky-800 hover:bg-sky-100 transition-colors shadow-sm">✨ Medicine New</button>
+                        <button onclick="switchModule('SurgeryNew')" id="mod-SurgeryNew" class="module-btn flex-1 min-w-[115px] py-1.5 px-3 bg-sky-50 border border-sky-300 rounded-md text-xs md:text-sm font-bold text-sky-800 hover:bg-sky-100 transition-colors shadow-sm">✨ Surgery New</button>
+                        <button onclick="switchModule('GynecoNew')" id="mod-GynecoNew" class="module-btn flex-1 min-w-[115px] py-1.5 px-3 bg-sky-50 border border-sky-300 rounded-md text-xs md:text-sm font-bold text-sky-800 hover:bg-sky-100 transition-colors shadow-sm">✨ Gyneco New</button>
+                        <button onclick="switchModule('PediatricNew')" id="mod-PediatricNew" class="module-btn flex-1 min-w-[115px] py-1.5 px-3 bg-sky-50 border border-sky-300 rounded-md text-xs md:text-sm font-bold text-sky-800 hover:bg-sky-100 transition-colors shadow-sm">✨ Pediatric New</button>
+                    </div>
+
 
                     <div id="daily-goal-banner" class="w-full mt-2 bg-gradient-to-r from-sky-50 to-emerald-50 border border-emerald-200 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 text-xs md:text-sm shadow-sm hidden">
                         <div class="flex items-center gap-2 font-bold text-emerald-800">
@@ -2084,7 +2095,11 @@ function showWelcomeProfile(username) {
 /* ========================================================= */
 /* ផ្នែកទី ២៖ CORE STATE, AI EXPLANATION & QUIZ LOGIC         */
 /* ========================================================= */
-const MODULE_KEYS = ['Basic', 'Medicine', 'Surgery', 'Gyneco', 'Pediatric'];
+const MODULE_KEYS = [
+    'Basic', 'Medicine', 'Surgery', 'Gyneco', 'Pediatric',
+    'BasicNew', 'MedicineNew', 'SurgeryNew', 'GynecoNew', 'PediatricNew'
+];
+
 let currentModuleData = [];
 let currentModuleName = 'Basic';
 
@@ -2130,17 +2145,24 @@ let appState = {
     activeTab: 'lesson',
     questionStats: {},
     completedUniqueIds: {
-        'Basic': [], 'Medicine': [], 'Surgery': [], 'Gyneco': [], 'Pediatric': []
+        'Basic': [], 'Medicine': [], 'Surgery': [], 'Gyneco': [], 'Pediatric': [],
+        'BasicNew': [], 'MedicineNew': [], 'SurgeryNew': [], 'GynecoNew': [], 'PediatricNew': []
     },
     moduleData: {
-        'Basic':     createEmptyModuleObj(),
-        'Medicine':  createEmptyModuleObj(),
-        'Surgery':   createEmptyModuleObj(),
-        'Gyneco':    createEmptyModuleObj(),
-        'Pediatric': createEmptyModuleObj(),
-        'ALL':       createEmptyModuleObj()
+        'Basic':        createEmptyModuleObj(),
+        'Medicine':     createEmptyModuleObj(),
+        'Surgery':      createEmptyModuleObj(),
+        'Gyneco':       createEmptyModuleObj(),
+        'Pediatric':    createEmptyModuleObj(),
+        'BasicNew':     createEmptyModuleObj(),
+        'MedicineNew':  createEmptyModuleObj(),
+        'SurgeryNew':   createEmptyModuleObj(),
+        'GynecoNew':    createEmptyModuleObj(),
+        'PediatricNew': createEmptyModuleObj(),
+        'ALL':          createEmptyModuleObj()
     }
 };
+
 
 let studyPlan = {
     inputMode: 'date',
