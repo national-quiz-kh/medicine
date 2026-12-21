@@ -18139,7 +18139,2344 @@ MedicineNew: [
   ],
 
 
- SurgeryNew: [],
+ SurgeryNew: [
+    {
+        "id": 1,
+        "question": "Acute inflammation of the visceral/parietal peritoneum and endothelial lining of the abdominal cavity or peritoneum.",
+        "options": [
+            "Post OP Care",
+            "Peritonitis, Etiology",
+            "Peritonitis",
+            "Peritonitis Pathophysiology"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 2,
+        "question": "What is peritonitis defined as?",
+        "options": [
+            "Inflammation of the stomach",
+            "Inflammation of the peritoneum",
+            "Inflammation of the liver",
+            "Inflammation of the intestines"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 3,
+        "question": "Classification of peritonitis according to origin includes:",
+        "options": [
+            "Perforated",
+            "Serose",
+            "Primary",
+            "Reactive phase"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 4,
+        "question": "Classification of peritonitis according to cause includes:",
+        "options": [
+            "Perforated",
+            "Serose",
+            "Primary",
+            "Reactive phase"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 5,
+        "question": "Classification of peritonitis according to character of exudate includes:",
+        "options": [
+            "Perforated",
+            "Serose",
+            "Primary",
+            "Reactive phase"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 6,
+        "question": "Classification of phases of peritonitis includes:",
+        "options": [
+            "Perforated",
+            "Serose",
+            "Primary",
+            "Reactive phase"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 7,
+        "question": "Classification of phases of peritonitis doesn’t include:",
+        "options": [
+            "Initial",
+            "Reactive",
+            "Toxic",
+            "Terminal"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 8,
+        "question": "Infection of the peritoneal fluid without intraabdominal disease, Hematogenous, Lymphatic, Direct: Asso with peritoneal dialysis, Ascending infection form female genital tract.",
+        "options": [
+            "Describe blumberg sign",
+            "Describe primary generalised peritonitis",
+            "Describe chemical",
+            "Describe physical causes of peritonitis"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 9,
+        "question": "Inflammation of peritonoeus arising from intraabdominal disease, Infectious, Non infectious : ischemic, blood, bile, chemical, foreign body, Perforation.",
+        "options": [
+            "Describe chemical",
+            "Describe resuscitation",
+            "Describe secondary generalised peritonitis",
+            "Describe physical causes of peritonitis"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 10,
+        "question": "Infection of the peritoneal fluid without intraabdominal disease, Hematogenous, Lymphatic, Direct: asso with peritoneal dialysis, Ascending infection form female genital tract.",
+        "options": [
+            "Describe chemical",
+            "Describe blumberg sign",
+            "Describe primary generalised peritonitis",
+            "Describe the atb therapy"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 11,
+        "question": "Acid: perforated duodenal ulcer, Bile: perforated gall bladder, Enzymers: pancreatitis, Blood: ectopic, Contrast media : barium sulphate.",
+        "options": [
+            "Describe the atb therapy",
+            "Describe primary generalised peritonitis",
+            "Describe physical causes of peritonitis",
+            "Describe chemical peritonitis"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 12,
+        "question": "Which type of peritonitis is caused by a rupture inside an organ?",
+        "options": [
+            "Chronic peritonitis",
+            "Secondary peritonitis",
+            "Primary peritonitis",
+            "Spontaneous bacterial peritonitis"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 13,
+        "question": "Which is the most common type of peritonitis encountered in clinical practice?",
+        "options": [
+            "Primary peritonitis",
+            "Secondary peritonitis",
+            "Tertiary peritonitis",
+            "Catamenial peritonitis"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 14,
+        "question": "What is the initial appearance of the exudate in peritonitis?",
+        "options": [
+            "Purulent",
+            "Serous",
+            "Hemorrhagic",
+            "Mucoid",
+            "Watery"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 15,
+        "question": "What is a common risk factor for peritonitis?",
+        "options": [
+            "Diabetes mellitus",
+            "Hypertension",
+            "Liver disease",
+            "Hypothyroidism",
+            "Hyperlipidemia"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 16,
+        "question": "What is a common cause of spontaneous bacterial peritonitis?",
+        "options": [
+            "Trauma",
+            "Liver disease with ascites",
+            "Diverticulitis",
+            "Biliary tract infections"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 17,
+        "question": "A patient with spontaneous bacterial peritonitis (SBP) is most likely to have which underlying condition?",
+        "options": [
+            "Diabetes mellitus",
+            "Chronic liver disease (e.g., cirrhosis)",
+            "Appendicitis",
+            "Gastric ulcer"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 18,
+        "question": "Organism implicated in acute suppurative bacterial peritonitis. Apart from Escherichia coli, the other most common organism implicated in acute suppurative bacterial peritonitis is:",
+        "options": [
+            "Bacteroides",
+            "Klebsiella",
+            "Peptostreptococcus",
+            "Pseudomonas"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 19,
+        "question": "Infants born weighing less than 1500 g are at higher risk for:",
+        "options": [
+            "Hepatitis A.",
+            "Necrotizing enterocolitis.",
+            "Urinary urgency.",
+            "Pancreatitis."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 20,
+        "question": "Which of the following conditions is most likely to directly cause peritonitis?",
+        "options": [
+            "Cholelithiasis",
+            "Gastritis",
+            "Perforated ulcer",
+            "Incarcerated hernia"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 21,
+        "question": "What is the most common type of cancer?",
+        "options": [
+            "Gastrointestinal carcinoid tumors",
+            "Adenocarcinoma",
+            "Primary colorectal",
+            "Leiomyosarcoma"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 22,
+        "question": "Where is colorectal cancer the second-most common form of cancer?",
+        "options": [
+            "Asia.",
+            "Western countries.",
+            "South America.",
+            "Australia."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 23,
+        "question": "All are precancerous for carcinoma colon except",
+        "options": [
+            "Crohn's disease.",
+            "Bile acids.",
+            "Fats.",
+            "Carotene."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 24,
+        "question": "Risk factors associated with colorectal cancer include which one of the following?",
+        "options": [
+            "Irritable bowel syndrome.",
+            "Low intake of dietary fibre.",
+            "Low intake of red meat.",
+            "Chronic aspirin therapy."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 25,
+        "question": "Colorectal cancer:",
+        "options": [
+            "Is more common in males.",
+            "Is the most common cancer in the UK.",
+            "Most commonly occurs in the caecum.",
+            "Commonly arises from pre-existing adenomas."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 26,
+        "question": "The most common oncogene abnormality observed in association with colorectal cancer is which of the following?",
+        "options": [
+            "Overexpression of the N-myc oncogene",
+            "Amplification of the K-ras oncogene",
+            "Suppression of the erbB oncogene",
+            "Amplification of the L-myc oncogene"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 27,
+        "question": "The most common oncogene abnormality observed in association with colorectal cancer is which of the following?",
+        "options": [
+            "Overexpression of the N-myc oncogene",
+            "Amplification of the K-ras oncogene",
+            "Suppression of the erbB oncogene",
+            "Amplification of the L-myc oncogene"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 28,
+        "question": "Which of the following types of colonic polyps is associated with the highest incidence of malignant degeneration?",
+        "options": [
+            "Tubular adenoma",
+            "Tubulovillous adenoma",
+            "Villous adenoma",
+            "Hamartomatous polyp"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 29,
+        "question": "Among the following signs indicate that or those little be assigned to an adenomatous polyp of the left colon:",
+        "options": [
+            "Syndrome proctitis.",
+            "Sigmoid perforation.",
+            "Rectal bleeding abundant.",
+            "Acute Occlusion.",
+            "Irritable Bowel Syndrome."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 30,
+        "question": "Carcinomas observed in the evolution of familial adenomatous polyposis carcinomas differ by a regular (several) of the following characters, which one?",
+        "options": [
+            "Appearance at an advanced age",
+            "Seat",
+            "Histological type",
+            "Macroscopic",
+            "Evolving local conditions"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 31,
+        "question": "Among the following lesions, indicate which is encumbered the highest risk of malignancy:",
+        "options": [
+            "Hyperplastic polyps of the colon",
+            "Juvenile polyp recto-colic",
+            "Pseudo-polyp UC",
+            "Adenomatous polyps of the colon",
+            "Hamartomatous polyposis of Peutz-Jeghers-Touraine"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 32,
+        "question": "Among the recto-colonic lesions following, which is the one that has the potential of neoplastic degeneration highest?",
+        "options": [
+            "Ulcerative colitis",
+            "Crohn's disease",
+            "Peutz-Jeghers",
+            "The adenomatous polyposis family",
+            "Polyadénome the villous"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 33,
+        "question": "Among the conditions following colic, which is the one that is complicated colorectal carcinoma with the greatest frequency?",
+        "options": [
+            "Granulomatous colitis",
+            "Ulcerative colitis",
+            "Sigmoid diverticulosis",
+            "Amoebiasis",
+            "Melanosis colic"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 34,
+        "question": "Among the following risk factors of colorectal cancer, which has virtually no risk of degeneration?",
+        "options": [
+            "Adenomatous polyp.",
+            "Ulcerative Colitis.",
+            "Juvenile polyposis.",
+            "Adenomatous polyposis family.",
+            "Villous tumor."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 35,
+        "question": "Among the following conditions colic, what is that which is complicated colorectal carcinoma with the greatest frequency?",
+        "options": [
+            "Granulomatous colitis",
+            "Ulcerative colitis",
+            "Sigmoid diverticulosis",
+            "Amoebiasis",
+            "Melanosis colic"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 36,
+        "question": "The most common oncogene abnormality observed in association with colorectal cancer is which of the following?",
+        "options": [
+            "Overexpression of the N-myc oncogene",
+            "Amplification of the K-ras oncogene",
+            "Suppression of the erbB oncogene",
+            "Amplification of the L-myc oncogene"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 37,
+        "question": "Which of the following types of colonic polyps is associated with the highest incidence of malignant degeneration?",
+        "options": [
+            "Tubular adenoma",
+            "Tubulovillous adenoma",
+            "Villous adenoma",
+            "Hamartomatous polyp"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 38,
+        "question": "Which polyp type has the highest risk of malignancy?",
+        "options": [
+            "Tubular adenoma",
+            "Tubulovillous adenoma",
+            "Villous adenoma"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 39,
+        "question": "Which of the following increases the risk of colorectal cancer development?",
+        "options": [
+            "Increased fiber",
+            "Decreased caloric intake",
+            "Increased saturated fat intake",
+            "Decreased animal fat"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 40,
+        "question": "Which of the following is NOT a risk factor for CRC cancer?",
+        "options": [
+            "Calcium deficiency",
+            "Increased fiber diet",
+            "Smoking and etoh use",
+            "Obesity",
+            "Chronic immunosuppression"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 41,
+        "question": "Which of the following is not a clinical symptom associated with Reynold’s pentad",
+        "options": [
+            "Fever",
+            "Hypotension",
+            "Jaundice",
+            "Hepatomegaly",
+            "Biliary colic"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 42,
+        "question": "Complications of gallstones may include except one is not correct?",
+        "options": [
+            "Blockage of the common bile duct",
+            "chronic active hepatitis",
+            "Blockage of the pancreatic duct.",
+            "Gallstone ileus",
+            "Gallbladder cancer."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 43,
+        "question": "All the following symptoms are associated with choledocholithiasis except",
+        "options": [
+            "biliary colic",
+            "dyspepsia",
+            "Malnutrition",
+            "Darkening of their urine",
+            "Light stools"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 44,
+        "question": "What is the main cause in acute cholecystitis",
+        "options": [
+            "Gallstones",
+            "Infection",
+            "Alcohol",
+            "Tumor",
+            "Parasitosis"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 45,
+        "question": "Characteristics of pain in Acute Cholecystitis is:",
+        "options": [
+            "Post Prandial RUQ, Radiate to back or right scapula",
+            "Post Prandial LUQ, Radiate to back",
+            "Murphy’s Negative",
+            "Epigastric pain"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 46,
+        "question": "First best and cheaper in approaching diagnosis in Acute Cholecystitis",
+        "options": [
+            "CT-scan",
+            "MRI",
+            "Chest X-ray",
+            "Cholecystography",
+            "Abdominal Ultrasound"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 47,
+        "question": "Emergency Surgery in Acute Cholecystitis is:",
+        "options": [
+            "Gallstone",
+            "Peptic ulcer",
+            "Perforation or Gangrene Cystic dust, Peritonitis",
+            "Diarrhea",
+            "Hypotension and shock"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 48,
+        "question": "All are the complication in Cholecystectomy except:",
+        "options": [
+            "Bile leak",
+            "Bleeding.",
+            "Cirrhosis",
+            "Injury to nearby structures, such as the bile duct",
+            "Obstruction of the neck of the gallstone"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 49,
+        "question": "The fast and Cheapest way to Confirm imaging in Biliary colic is",
+        "options": [
+            "Ultrasound Abdominopelvienne",
+            "Chest X-ray",
+            "CT scan",
+            "MRI",
+            "Cholecystography"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 50,
+        "question": "The best management in symptomatic gallstone :",
+        "options": [
+            "Laparotomy",
+            "Caesarian C section",
+            "Gastric bypass",
+            "Laparoscopy cholecystectomy"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 51,
+        "question": "Indications for surgical thyroidectomy for Graves’ disease include which of the following except?",
+        "options": [
+            "Ocular involvement",
+            "Symptomatic large goiter",
+            "Women of childbearing age",
+            "Concomitant thyroid nodule",
+            "Symptomatic large goiter, women of childbearing age and concomitant thyroid nodule"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 52,
+        "question": "Which of the following features are NOT consistent with anaplastic carcinoma?",
+        "options": [
+            "Large, pleomorphic giant cells",
+            "Occasional osteoclast-like multinucleated giant cells",
+            "Spindle cells",
+            "Poor prognosis",
+            "Positive thyroglobulin markers"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 53,
+        "question": "A 30-year-old female presents for evaluation of a palpable thyroid nodule. Technetium- 99m (99mTc) scan demonstrates a single cold nodule. The differential diagnosis includes which of the following except?",
+        "options": [
+            "Carcinoma",
+            "A nonfunctioning adenoma",
+            "A thyroid cyst",
+            "A colloid nodule",
+            "An autonomous nodule"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 54,
+        "question": "Which of the following pharmacologic agents CAN’T be used in the treatment of thyrotoxicosis to block the production of thyroid hormone?",
+        "options": [
+            "Propylthiouracil",
+            "Propranolol",
+            "Methimazole",
+            "Carbimazole",
+            "Iodine"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 55,
+        "question": "The four small glands in the thyroid gland are called _________",
+        "options": [
+            "Parathyroid gland",
+            "Adrenal gland",
+            "Pineal gland",
+            "Endocrine and exocrine gland.",
+            "TSH"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 56,
+        "question": "What is near total thyroidectomy?",
+        "options": [
+            "right lobectomy + isthmusectomy",
+            "left lobectomy + isthmusectomy",
+            "bilateral lobectomy with isthmusectomy",
+            "right lobectomy + isthmusectomy + left half lobectomy",
+            "right and left lobectomy"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 57,
+        "question": "All of the following are treatments for myxedema coma EXCEPT:",
+        "options": [
+            "Corticosteroids",
+            "IV glucose",
+            "Hypotonic IV solutions",
+            "IV Synthroid",
+            "NSAIDs"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 58,
+        "question": "Myxedema usually presents itself with some of the following symptoms EXCEPT:",
+        "options": [
+            "Coarse skin dry",
+            "Puffiness around the eyes",
+            "Weight gain",
+            "Swollen lips",
+            "Blindness"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 59,
+        "question": "What is Myxedema?",
+        "options": [
+            "Myxedema is a skin and tissue disorder usually due to severe prolonged hypothyroidism.",
+            "Myxedema is a heart disease due to severe prolonged hypothyroidism.",
+            "Myxedema is a lung disease due to severe prolonged hypothyroidism.",
+            "Myxedema is a kidney disease due to severe prolonged hypothyroidism.",
+            "Myxedema is a bowel disease caused by bacterial infection."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 60,
+        "question": "Complication of Myxedema include the following EXCEPT:",
+        "options": [
+            "Respiratory failure",
+            "Myocardial ischemia",
+            "Renal failure",
+            "Sepsis",
+            "Stomach cancer"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 61,
+        "question": "The risk factors of peptic ulcer disease mainly is : (one is strongly correct)",
+        "options": [
+            "NSAIDs uses",
+            "H. Pylorie infection",
+            "Steroid uses",
+            "Curling ulcer",
+            "Cushing ulcer"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 62,
+        "question": "Peptic Ulcer disease, mostly located at: ( which one is incorrect ?)",
+        "options": [
+            "Lesser curvature of the stomach",
+            "Antrum of the stomach",
+            "Duodenal bulb",
+            "Meckel’s Diverticulum ( ectopic gastric mucosa )",
+            "Gastrinoma ( Zollinger - Ellison Syndrome )"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 63,
+        "question": "Explanation of pathophysioloy of peptic ulcer disease is based on :(one is strongly correct)",
+        "options": [
+            "Overactivity of Protonic Pump",
+            "Imbalance between cytotoxic and cytoprotective factors in the stomach and dudodenum",
+            "Alcohol abuses",
+            "Cigarettes",
+            "Stresses"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 64,
+        "question": "In parietal cell of the stomach, there are 4 receptors interfering in acid secretion ( H+ , H+/K+ - ATPase ), which one is incorrect ?",
+        "options": [
+            "H+ receptor",
+            "Prostaglandin E2 receptor",
+            "Gastrin receptor",
+            "H2 Histamine receptor",
+            "Muscarinic receptor"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 65,
+        "question": "The most frequent symptom of peptic ulcer disease is : (one is strongly correct)",
+        "options": [
+            "Epigastric burning pain with back radiation, frequently post prandial",
+            "Heartburn",
+            "Indigestion, feeling fullness",
+            "Bloating or belching",
+            "Nausea"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 66,
+        "question": "The most accurate diagnostic test in Peptic ulcer disease is: (one correct)",
+        "options": [
+            "A series of Barium meals X-Ray",
+            "Upper endoscopy of Esophago-Gastro-Duodenal Tract",
+            "A Capsule Video Endoscopy",
+            "Abdominal pain X-Ray",
+            "Lower endoscopy"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 67,
+        "question": "The recurrent factors of peptic ulcer disease , frequently due to: ( which one is strongly correct )",
+        "options": [
+            "Ectopic gastric mucosa of peptic ulcer disease",
+            "H. Pylorie infection is not completely eradicated",
+            "NSAIDs use",
+            "Stressful",
+            "Not changing the Diet"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 68,
+        "question": "The most common complications of Peptic ulcer disease are: (which one is incompletely correct?)",
+        "options": [
+            "Hematemesis",
+            "Perforation in free peritoneal cavity",
+            "Gastric outlets obstruction",
+            "Penetration",
+            "Degeneration ( Cancer )"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 69,
+        "question": "H.pylorie detection is mostly investigated for the patient with peptic ulcer disease. The tests as below, Which one is very important and useful test?",
+        "options": [
+            "Serology of H. Pylorie",
+            "Urea Breathing test",
+            "Antigen of H. Pylorie in Stool Examination",
+            "Clo-test",
+            "Gram Stain"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 70,
+        "question": "The following antibiotics are usually indicated for H. Pylorie eradication . Which one is incorrect ?",
+        "options": [
+            "Amoxicillin",
+            "Clarythromycine",
+            "Azythromycine",
+            "Metronidazole",
+            "Tetracycline",
+            "Levofloxacin"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 71,
+        "question": "Treatment tension pneumothorax",
+        "options": [
+            "Ventilation/perfusion defect",
+            "Hypoxia",
+            "Hyperresonance",
+            "Decreased/absent breath sounds",
+            "Immediate needle decompression"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 72,
+        "question": "All are the Signs of Pulmonary contusion except",
+        "options": [
+            "Hypoxia",
+            "Flat neck veins",
+            "Chest pain",
+            "Decreased breath sounds",
+            "Dullness to percussion"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 73,
+        "question": "All are the signs of the massive hemothorax except",
+        "options": [
+            "Paradoxical pulse",
+            "Flat neck veins",
+            "Shock",
+            "Absent breath sounds",
+            "Dullness to percussion"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 74,
+        "question": "Treatment of cardiac temponade",
+        "options": [
+            "Ventilate",
+            "Chest tube decompression",
+            "Autotransfusion",
+            "Operative repair as indicated",
+            "Pericardiocentesis"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 75,
+        "question": "All are the sign of Cardiac tamponade except",
+        "options": [
+            "Hypotension",
+            "Distended neck veins",
+            "Distant heart tones",
+            "Paradoxical pulse",
+            "Subcutaneous air"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 76,
+        "question": "Signs of Tracheobronchial injury",
+        "options": [
+            "Distant heart tones, Hypoxia",
+            "Shock, Paradoxical pulse, Tachypnea",
+            "Abnormal EKG- Tachypnea Hypotension",
+            "Pneumomediastinum , Subcutaneous air, Persistent pneumothorax",
+            "Cardiac dysfunction, Shock ,Cardiac failure"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 77,
+        "question": "All are the signs of Cardiac contusion except",
+        "options": [
+            "Abnormal EKG-",
+            "Decreased breath sounds",
+            "Cardiac dysfunction",
+            "Shock",
+            "Cardiac failure"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 78,
+        "question": "All Criteria suggest serious brain injury except",
+        "options": [
+            "Pupillary inequality greater than 1 mm.",
+            "lateralized extremity weakness regardless of the GCS score;",
+            "markedly depressed skull fractures;",
+            "Cardiac dysfunction",
+            "Open cranial wounds with brain exposed."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 79,
+        "question": "Causes of Portal Hypertension prehepatic",
+        "options": [
+            "Inferior vena cava thrombosis",
+            "Cardiac failure",
+            "Portal vein thrombosis",
+            "Primary biliary cirrhosis",
+            "Shock"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 80,
+        "question": "Treatment of tension pneumothorax",
+        "options": [
+            "Oxygenate",
+            "Judicious administration of crystalloid",
+            "Tracheal suction",
+            "Antibiotics- broad spectrum",
+            "Immediate needle decompression"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 81,
+        "question": "Cause of Paradoxical pulse :",
+        "options": [
+            "Pneumomediastinum",
+            "Pneumothorax",
+            "Hemothorax",
+            "Cardiac tamponade",
+            "Flat neck veins"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 82,
+        "question": "All are the clinic signs of tracheobronchial injury Except",
+        "options": [
+            "Persistent pneumothorax",
+            "Pneumomediastinum",
+            "Abnormal EKG-",
+            "Subcutaneous air"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 83,
+        "question": "All are Clinic signs of tension pneumothorax except",
+        "options": [
+            "Pneumomediastinum",
+            "Respiratory Distress",
+            "Distended neck veins",
+            "Hyperresonance",
+            "Cyanosis"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 84,
+        "question": "Three mechanisms of Penetrating thoracic injuries Except",
+        "options": [
+            "direct blow to the chest (e.g., rib fracture),",
+            "Respiratory Distress",
+            "deceleration injury (e.g., pulmonary or cardiac contusion and aortic tear),",
+            "Compression injury (e.g., cardiac and diaphragm rupture)."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 85,
+        "question": "All are the signs of Cardiac Tamponade Except",
+        "options": [
+            "Hypotension",
+            "Distended neck veins",
+            "Pneumomediastinum , Subcutaneous air",
+            "Distant heart tones",
+            "Paradoxical pulse"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 86,
+        "question": "Signs of laryngeal or tracheal injury Which is INCORRECT?",
+        "options": [
+            "Hemoptysis",
+            "Stridor",
+            "Subcutaneous emphysema and/or crepitus",
+            "Pulse deficit",
+            "Hoarseness."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 87,
+        "question": "Local Sings findings in Peritonitis all are correct except One",
+        "options": [
+            "BP high and bradycardia",
+            "Abdominal tenderness,",
+            "Abdominal distention",
+            "abdominal pain,",
+            "Abdomial guarding"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 88,
+        "question": "IV fluid in burn patients is given:",
+        "options": [
+            "1/2 of total fluid is given in the first 8 hours post burn",
+            "¼ of total fluid is given in the first 8 hours post burn",
+            "the whole total fluid is given in the first 8 hours",
+            "1/2 of total fluid is given in the first 6 hours post burn",
+            "¼ of total fluid is given in the first 6 hours post burn"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 89,
+        "question": "Rough estimate of fluid requirement is 4 mL/% TBSA/kg with 50% given over first 8 hours and remainder over next 16 hours.A third degree cirumferential burn in the arm and forearm region, which of the following is most important for monitoring.",
+        "options": [
+            "Blood gases",
+            "Carboxy-oxygen level",
+            "Macroglobiunria cryoglobinuria",
+            "Peripheral pulse and circulation"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 90,
+        "question": "In a patient with the burn wound extending into the superficial epidermis without involving the dermis would present with all of the following EXCEPT –",
+        "options": [
+            "Healing of the wound spontaneously without scar formation",
+            "Anaesthesia at the site of burns",
+            "Blister formation",
+            "Painful"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 91,
+        "question": "Which type of fluid should the nurse expect to prepare and administer as fluid resuscitation during the emergent phase of burn recovery?",
+        "options": [
+            "Crystalloids",
+            "Colloids",
+            "Fresh-frozen plasma",
+            "Blood transfusion"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 92,
+        "question": "What is the most important aspect of management of burn injury in the first 24 hours ?",
+        "options": [
+            "Fluid resuscitation",
+            "Dressing",
+            "Escharotomy",
+            "Antibiotics"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 93,
+        "question": "Stress ulcers seen in burns are",
+        "options": [
+            "Curling’s ulcer",
+            "Cushing’s ulcer",
+            "Meleney’s ulcer",
+            "Rodent ulcer"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 94,
+        "question": "Which of the following statement(s) is/are true concerning inhalation injury?",
+        "options": [
+            "The physiology of these injuries include upper airway obstruction secondary to progressive edema, reactive bronchospasm from aerosolized irritants, and microatelectasis from loss of surfactant and alveolar edema",
+            "Endotracheal intubation is indicated immediately in all patients with suspected inhalation injury",
+            "Distal airway injuries are usually caused by heat injury",
+            "Peak inspiratory pressures of > 40 cm of water are indicated to maintain functional residual capacity"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 95,
+        "question": "In burn patient Myoglobinuria can result from",
+        "options": [
+            "Ischemic constrictions of muscle, crush injuries, or deep thermal or electrical burns of muscle.",
+            "poor tissue perfusion due to hypovolemia or to heart failure.",
+            "Peripheral vasoconstriction",
+            "Peripheral vasoconstriction",
+            "Acidosis"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 96,
+        "question": "Guideline for the adequacy of resuscitation in burn patient that mainly reflects reexpansion of the intravascular compartment with fluid resuscitation. Except:",
+        "options": [
+            "Puls< 120/mn",
+            "urine output remains an excellent (0.5 to 1.0 cc/kg/hour in the adult)",
+            "Ischemic constrictions of muscle",
+            "A persistent metabolic acidosis indicates inadequate perfusion",
+            "Initial hemoconcentration is followed by a later decrease in hematocrit"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 97,
+        "question": "What is the appropriate treatment for frostbite?",
+        "options": [
+            "Slow warming",
+            "Rapid warming",
+            "Rubbing with warm hands",
+            "Use of blanket",
+            "Topical therapy"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 98,
+        "question": "To rewarm an area of the body that’s frostbitten, you should use:",
+        "options": [
+            "Hot water",
+            "Warm water",
+            "Saline solution",
+            "Cold water",
+            "Hot and cold water take turn"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 99,
+        "question": "When body tissue dies because of a lack of blood supply, as happens with deep frostbite, it is called:",
+        "options": [
+            "The tourniquet effect",
+            "Overexposure",
+            "Necrosis",
+            "Goosebumps",
+            "Burn"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 100,
+        "question": "Which injuries are considered life threatening requiring immediate needle decompression?",
+        "options": [
+            "Tension pneumothorax",
+            "Cardiac contusion and rib fractures",
+            "Clavicle fracture and pulmonary contusion",
+            "Pleural effusion",
+            "Massive hemothorax"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 101,
+        "question": "Which of the following accurately explains the pathophysiology of Peripheral arterial disease?",
+        "options": [
+            "Blood clot that has form in the lower extremity",
+            "A buildup of plaque within the artery",
+            "The deterioration of cartilage within the joint",
+            "Nerve damage to the legs and feet",
+            "A sound is heard over an artery indicating decreased blood flow"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 102,
+        "question": "which one is the ratio of systolic ankle blood pressure (BP) to systolic brachial BP is normal value?",
+        "options": [
+            "> 1.3",
+            "1.0-1.30",
+            "0.91-0.99",
+            "0.40-0.90",
+            "<0.40"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 103,
+        "question": "Which of the following is the most common way to diagnose PAD?",
+        "options": [
+            "Toe-brachial index",
+            "Ankle-brachial index",
+            "CT angiography",
+            "C- reactive protein and Interleukin-6 levels are typically decreased",
+            "MRI"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 104,
+        "question": "Based on Fountain Classification of PAD, stage 2 is defined as",
+        "options": [
+            "Symptomatic PAD",
+            "Pain on exertion",
+            "Pain at rest",
+            "Asymptomatic PAD",
+            "Necrosis or gangrene"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 105,
+        "question": "All are the clinical features of Peripheral Arteries Diseases (PAD) Except?",
+        "options": [
+            "Intermittent claudication(10-35% of patient)",
+            "Absent or diminished pulse",
+            "Trophic changes",
+            "Rest pain and Critical limb ischemia",
+            "Thrombophlebitis"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 106,
+        "question": "Initial anticoagulation drug use in MVT",
+        "options": [
+            "Warfarin",
+            "Heparin",
+            "Ribavarin",
+            "Apixaban",
+            "Aspirine"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 107,
+        "question": "The most comment Complications of Varicose Vein:",
+        "options": [
+            "Thrombophlebitis",
+            "Headache",
+            "Fever",
+            "Rash",
+            "dry gangrene"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 108,
+        "question": "Brodie -Trendlenburg test demonstrates-",
+        "options": [
+            "Mid thigh perforation",
+            "Deep vein thrombosis",
+            "Sapheno femoral incompetence",
+            "Calf perforators"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 109,
+        "question": "What are varicose veins?",
+        "options": [
+            "Veins that have become enlarged and disfigured",
+            "Veins that are clotted and can no longer carry blood",
+            "Veins that have been transformed through deep vein thrombosis into arteries that carry blood to the body",
+            "Veins that have narrowed through plaque accumulation and are not as efficient at carrying blood",
+            "Blood clot that has form in the lower extremity"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 110,
+        "question": "All the following are the factors increase risk of developing varicose vein , EXCEPT:",
+        "options": [
+            "Age",
+            "Pregnancy",
+            "Alcohol",
+            "Long standing",
+            "Obesity"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 111,
+        "question": "Why do women get varicose veins so much more than men?",
+        "options": [
+            "Because of hormonal change",
+            "Because they have thicker blood",
+            "Because their blood circulation more slowly",
+            "Because more of their body fat is distributed in the legs",
+            "Because they wear high heels"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 112,
+        "question": "What is the gold standard investigation that is used to compliment the diagnosis of varicose vein?",
+        "options": [
+            "MRI (Magnetic Resonance Imaging)",
+            "MRV (Magnetic Resonance Venography)",
+            "Duplex Ultrasound",
+            "Angiography",
+            "CT scan (Computerized Tomography Scan"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 113,
+        "question": "What are the possible progressions and complications of varicose veins? Except:",
+        "options": [
+            "Deep Vein Thrombosis",
+            "Leg Ulcer",
+            "Thrombophlebitis",
+            "Recurrence",
+            "Intermittent claudication"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 114,
+        "question": "Which vein mostly affect in varicose vein",
+        "options": [
+            "Saphenous veins",
+            "Popliteal veins",
+            "Fibular veins",
+            "Tibia veins",
+            "Femoral vein"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 115,
+        "question": "What are valves in our veins?",
+        "options": [
+            "Thin walls of the veins that direct blood flow",
+            "Cells that carry oxygen though the body and go through gas exchange at the capillaries",
+            "Doors that help push blood forward through the arteries",
+            "Doors that prevent blood back flow in veins",
+            "Veins that have become enlarged and disfigured"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 116,
+        "question": "Varicose veins of the lower limb.",
+        "options": [
+            "May require ligation of the femoral vein.",
+            "Painful ischemia.",
+            "May be injected with 3% phenol in almond oil.",
+            "Predispose to deep venous thrombosis",
+            "Usually cause ulcers in the toes"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 117,
+        "question": "Definition of varicose vein",
+        "options": [
+            "Permanently twisted, enlarged, elongated veins, edema, amputation. Commonly occur superficial vein such as saphenous veins.",
+            "Permanently twisted, enlarged, elongated veins. Commonly occur superficial vein such as saphenous veins.",
+            "Permanently twisted, enlarged, elongated veins, bleeding and edema. Commonly occur superficial vein such as saphenous veins",
+            "Permanently twisted, enlarged, elongated veins. Commonly occur superficial vein such as saphenous veins and iliac vein."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 118,
+        "question": "An obese patient develops acute oedematous lower limb following a Pelvic surgery. Deep vein thrombosis is suspected . The most useful investigation in this case would be",
+        "options": [
+            "Doppler imaging",
+            "Fibrinogen uptake",
+            "Venography",
+            "Plethysmography",
+            "arteriography"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 119,
+        "question": "Which statement below is incorrect about a deep vein thrombosis (DVT)?",
+        "options": [
+            "Veins that are most susceptible to a deep vein thrombosis are the peroneal, posterior tibial, popliteal and superficial femoral.",
+            "DVTs tend to mostly occur in the lower extremities but can occur in the upper extremities too.",
+            "A DVT is a type of venous thromboembolism (VTE), which is a blood clot that starts in the vein.",
+            "A deep vein thrombosis in the lower extremity has a low probability of becoming a pulmonary embolism.",
+            "Predispose to deep venous thrombosis"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 120,
+        "question": "All are the risk factors of Deep Vein Thrombosis (DVT) Exclude:",
+        "options": [
+            "Chronic heart failure",
+            "Family history of DVT",
+            "Obesity",
+            "Long standing",
+            "Post-operative infection."
+        ],
+        "answer": 4
+    },
+    {
+        "id": 121,
+        "question": "Polyhydramnios is frequently observed in all of the following conditions except:",
+        "options": [
+            "Esophageal atresia.",
+            "Duodenal atresia.",
+            "Pyloric atresia.",
+            "Hirschsprung's disease.",
+            "Congenital diaphragmatic hernia."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 122,
+        "question": "Which of the following statements about Hirschsprung's disease is/are true?",
+        "options": [
+            "There are no ganglion cells seen in Auerbach's plexus.",
+            "There is an increased incidence of Down syndrome.",
+            "It is more common in girls.",
+            "It may be associated with enterocolitis.",
+            "It may involve the small intestine.",
+            "There are no ganglion cells seen in Auerbach's plexus, There is an increased incidence of Down syndrome, It may be associated with enterocolitis, It may involve the small intestine."
+        ],
+        "answer": 5
+    },
+    {
+        "id": 123,
+        "question": "What is most important prognostic feature of rectal carcinoma",
+        "options": [
+            "Nodal involvement",
+            "Size",
+            "Histology",
+            "Location",
+            "Symptoms"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 124,
+        "question": "A 55 y/o man undergoes low anterior resection of a low rectal cancer returns to clinic 6 months later with constipation. You perform anoscopy in the office and notice a mass at the previous suture line. Biopsies show adenocarcinoma. After a metastatic disease workup, the next appropriate step is:",
+        "options": [
+            "Do nothing",
+            "Chemotherapy with Leucovorin",
+            "5000 rads of XRT",
+            "Abdominal perineal resection"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 125,
+        "question": "A 60 year old woman was found on routine screening to have irondeficiency anaemia. Which one of the following is the most appropriatemanagement of the patient.",
+        "options": [
+            "prescribe an iron supplement",
+            "arrange for the patient to undergo colonoscopy",
+            "commence hormone replacement therapy",
+            "arrange for a bone marrow aspirate",
+            "prescribe Vitamin"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 126,
+        "question": "Which one of the following individuals is at highest risk of colorectal cancer:",
+        "options": [
+            "a 40 year old man whose mother developed colon cancer at the age of 70 years",
+            "a 50 year old woman whose father developed colon cancer at the age of 45 years",
+            "a 40 year old man who was diagnosed to have ulcerative colitis two years previously",
+            "a 60 year old woman with a paternal aunt who developed rectal cancer at the age of 55 years",
+            "a 20 year old man whose uncle had a rectal cancer at the age of 60 years."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 127,
+        "question": "Which one of the following is indicated in an individual thought to be at high risk of colorectal cancer:",
+        "options": [
+            "faecal occult blood testing",
+            "rigid sigmoidoscopy",
+            "MRI of the abdomen",
+            "colonoscopy",
+            "endoluminal ultrasound"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 128,
+        "question": "Part of the peri-operative management of a patient with low rectal cancer would include",
+        "options": [
+            "prophylactic antibiotics",
+            "albumin infusion",
+            "prophylaxis against deep vein thrombosis",
+            "stoma counselling",
+            "cardiac pacing",
+            "prophylactic antibiotics, prophylaxis against deep vein thrombosis, stoma counselling"
+        ],
+        "answer": 5
+    },
+    {
+        "id": 129,
+        "question": "The “gold standard” surgical operation for low rectal cancer is:",
+        "options": [
+            "Hartmann’s procedure",
+            "anterior resection",
+            "total mesorectal excision",
+            "transverse colostomy",
+            "colonic J-pouch"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 130,
+        "question": "In locally advanced rectal cancer,",
+        "options": [
+            "a defunctioning ileostomy is the best option for treatment.",
+            "referral to a palliative care physician is appropriate.",
+            "3rd line chemotherapy is indicated.",
+            "radiofrequency ablation is used.",
+            "combined concurrent chemotherapy and radiotherapy may be useful for downstaging the tumour."
+        ],
+        "answer": 4
+    },
+    {
+        "id": 131,
+        "question": "Which of the following options is best defined as an oesophageal atresia?",
+        "options": [
+            "Narrowing of the esophagus due to congenital stenosis",
+            "An interruption in the continuity of the esophagus with or without tracheal fistula",
+            "A fistulous connection between the stomach and trachea",
+            "An acquired blockage of the esophagus"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 132,
+        "question": "Which of the following options is the most common type of oesophageal atresia according to Gross classification?",
+        "options": [
+            "Type A – Pure atresia without fistula",
+            "Type B – Upper pouch fistula with lower pouch atresia",
+            "Type C – Upper pouch atresia with distal fistula",
+            "Type D – Double fistula"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 133,
+        "question": "Which of the following options is raised in antenatal suspicion of oesophageal atresia?",
+        "options": [
+            "Polyhydramnios and small fetal stomach bubble",
+            "Oligohydramnios and large stomach bubble",
+            "Polyhydramnios and large stomach bubble",
+            "Oligohydramnios with dilated bowel loops"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 134,
+        "question": "Which of the following options is the most characteristic postnatal presentation of oesophageal atresia (OA)?",
+        "options": [
+            "Projectile vomiting",
+            "Delayed passage of meconium",
+            "Frothy saliva with choking and cyanotic attacks",
+            "Abdominal distension without vomiting"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 135,
+        "question": "Which of the following conditions is suspected in a newborn when a 10-Fr (10-gauge) catheter cannot be passed into the stomach?",
+        "options": [
+            "Duodenal atresia",
+            "Oesophageal atresia",
+            "Pyloric stenosis",
+            "Choanal atresia"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 136,
+        "question": "Which type of oesophageal atresia is associated with the presence of gas in the abdomen on a plain X-ray in a neonate?",
+        "options": [
+            "Pure OA (Type A)",
+            "Distal tracheo-oesophageal fistula",
+            "Proximal pouch fistula only",
+            "No associated fistula"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 137,
+        "question": "Which of the following is a contraindication to immediate surgical repair of oesophageal atresia (OA)?",
+        "options": [
+            "Full-term neonate without anomalies",
+            "Severe pneumonia",
+            "Distal fistula with gastric air",
+            "Availability of pediatric surgical facilities"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 138,
+        "question": "Which of the following options is the most common early complication of oesophageal atresia (OA)?",
+        "options": [
+            "Anastomotic stricture",
+            "Aspiration pneumonia",
+            "Recurrent tracheo-esophageal fistula",
+            "Gastroesophageal reflux"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 139,
+        "question": "Which of the following options is defined as complete interruption of oesophagus without trachea-oesophageal fistula according to Gross classification?",
+        "options": [
+            "Type A",
+            "Type B",
+            "Type C",
+            "Type D"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 140,
+        "question": "In congenital diaphragmatic hernia, through which defect does the hernia most commonly occur?",
+        "options": [
+            "Foramen of Morgagni",
+            "Esophageal hiatus",
+            "Foramen of Bochdalek",
+            "Eventration of diaphragm"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 141,
+        "question": "Munro’s point",
+        "options": [
+            "A point at the junction of the intersection of rectus sheath and the spinoumbilical line",
+            "A point at outer third or inner two third of spinoumbilical line",
+            "A point at the junction of the intersection of rectus sheath and the bispinal line",
+            "The point over the right side of the abdomen that is one-third of the distance from the two ASIS, on the bispinale line",
+            "The point over the right side of the abdomen that is 6 cm from the two ASIS, on the bispinale line"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 142,
+        "question": "Clado’s point",
+        "options": [
+            "A point at the junction of the intersection of rectus sheath and the bispinal line",
+            "A point at the junction of the intersection of rectus sheath and the spinoumbilical line",
+            "A point at outer third or inner two third of spinoumbilical line",
+            "A point at the junction of the intersection of rectus sheath and the bispinal line,A point over the right side of the abdomen that is one-third of the distance from the two ASIS, on the bispinale line",
+            "A point over the right side of the abdomen that is 6 cm from the two ASIS, on the bispinale line"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 143,
+        "question": "Lanz’s point",
+        "options": [
+            "A point over the right side of the abdomen that is one-third of the distance from the two ASIS, on the bispinale line",
+            "A point at the junction of the intersection of rectus sheath and the spinoumbilical line",
+            "A point at outer third or inner two third of spinoumbilical line",
+            "A point at the junction of the intersection of rectus sheath and the bispinal line",
+            "A point over the right side of the abdomen that is 6 cm from the two ASIS, on the bispinale line"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 144,
+        "question": "Lenzmann’s point",
+        "options": [
+            "A point over the right side of the abdomen that is 6 cm from the two ASIS, on the bispinale line",
+            "A point at the junction of the intersection of rectus sheath and the spinoumbilical line",
+            "A point at outer third or inner two third of spinoumbilical line",
+            "A point at the junction of the intersection of rectus sheath and the bispinal line",
+            "A point over the right side of the abdomen that is one-third of the distance from the two ASIS, on the bispinale line"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 145,
+        "question": "Munro’s point",
+        "options": [
+            "A point at the junction of the intersection of rectus sheath and the spinoumbilical line",
+            "A point at outer third or inner two third of spinoumbilical line",
+            "A point at the junction of the intersection of rectus sheath and the bispinal line",
+            "A point over the right side of the abdomen that is one-third of the distance from the two ASIS, on the bispinale line",
+            "A point over the right side of the abdomen that is 6 cm from the two ASIS, on the bispinale line"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 146,
+        "question": "Clado’s point",
+        "options": [
+            "A point at the junction of the intersection of rectus sheath and the bispinal line",
+            "A point at the junction of the intersection of rectus sheath and the spinoumbilical line",
+            "A point at outer third or inner two third of spinoumbilical line",
+            "A point at the junction of the intersection of rectus sheath and the bispinal line,",
+            "A point over the right side of the abdomen that is one-third of the distance from the two ASIS, on the bispinale line",
+            "A point over the right side of the abdomen that is 6 cm from the two ASIS, on the bispinale line"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 147,
+        "question": "Lanz’s point",
+        "options": [
+            "A point over the right side of the abdomen that is one-third of the distance from the two ASIS, on the bispinale line",
+            "A point at the junction of the intersection of rectus sheath and the spinoumbilical line",
+            "A point at outer third or inner two third of spinoumbilical line",
+            "A point at the junction of the intersection of rectus sheath and the bispinal line",
+            "A point over the right side of the abdomen that is 6 cm from the two ASIS, on the bispinale line"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 148,
+        "question": "Lenzmann’s point",
+        "options": [
+            "A point over the right side of the abdomen that is 6 cm from the two ASIS, on the bispinale line",
+            "A point at the junction of the intersection of rectus sheath and the spinoumbilical line",
+            "A point at outer third or inner two third of spinoumbilical line",
+            "A point at the junction of the intersection of rectus sheath and the bispinal line",
+            "A point over the right side of the abdomen that is one-third of the distance from the two ASIS, on the bispinale line"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 149,
+        "question": "Jalaguier point:",
+        "options": [
+            "A point is located in the middle of the line connecting the right anterior superior iliac spine and the pubic tubercle.",
+            "A point that lies one-third of distance laterally on a spinoumbilical line.",
+            "A point an inch and a half from the umbilicus in a spinoumbilical line.",
+            "A point at the intersection of the right edge of the rectus abdominis muscle (rectus sheath) and the spinoumbilical line.",
+            "A point is situated on intersection of rectus sheath and the bispinal line.",
+            "A point over the right side of the abdomen that is one-third of the bispinal line.",
+            "A point over the right side of the abdomen that is 6 cm from the two ASIS of the bispinal line."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 150,
+        "question": "Morris’ point:",
+        "options": [
+            "A point an inch and a half from the umbilicus in a spinoumbilical line.",
+            "A point that lies one-third of distance laterally on a spinoumbilical line.",
+            "A point at the intersection of the right edge of the rectus abdominis muscle (rectus sheath) and the spinoumbilical line.",
+            "A point is situated on intersection of rectus sheath and the bispinal line.",
+            "A point over the right side of the abdomen that is one-third of the bispinal line.",
+            "A point is located in the middle of the line connecting the right anterior superior iliac spine and the pubic tubercle.",
+            "A point over the right side of the abdomen that is 6 cm from the two ASIS of the bispinal line."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 151,
+        "question": "During your focused history and physical exam of a patient with a suspected abdominal injury:",
+        "options": [
+            "Remember that the radial pulse will normally be stronger than the femoral pulse.",
+            "Keep in mind that it takes about one liter of blood to expand the abdominal girth by 2 inches.",
+            "Discoloration around the umbilicus indicates bleeding is occurring inside the abdomen.",
+            "Palpate the abdomen, starting from the point closest to the pain."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 152,
+        "question": "Palpation of abdominal pain should begin:",
+        "options": [
+            "Farthest from the quadrant that hurts.",
+            "Immediately.",
+            "In the left upper quadrant.",
+            "In the quadrant that hurts."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 153,
+        "question": "Pulses in the abdominal pain patient should be checked:",
+        "options": [
+            "In each extremity.",
+            "Every 20 minutes.",
+            "Centrally.",
+            "Immediately."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 154,
+        "question": "_____ is a common respiratory sign in abdominal injuries.",
+        "options": [
+            "Rapid and shallow breathing",
+            "Slow and deep breathing",
+            "Slow and shallow breathing",
+            "Rapid and deep breathing"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 155,
+        "question": "The signs of an abdominal injury include all of the following except:",
+        "options": [
+            "Lacerations and puncture wounds to the lower back",
+            "Large bruises on the abdomen",
+            "Indications of developing shock",
+            "Contusions over the upper ribs"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 156,
+        "question": "Assign acuity: 75 year old male presents to ED after falling down \"head over heels\" approximately 15 stairs while carrying a television. Only complaint is left shoulder pain, denies LOC. BP 110/60 RR 20 HR 90. On further exam there is abrasion noted to knee and hip with hematoma to right flank.",
+        "options": [
+            "ESI Priority 1, prepare for transport",
+            "ESI Priority 2, requires priority provider assessment",
+            "ESI Priority 3, always a safe choice",
+            "ESI Priority 4 (Fast Track), the patient only c/o shoulder pain"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 157,
+        "question": "Protrusion or swelling abdominal may indicate:",
+        "options": [
+            "Perforated bowel.",
+            "Rib fracture.",
+            "Appendicitis.",
+            "Internal bleeding."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 158,
+        "question": "Abdominal pain radiating to the left shoulder.",
+        "options": [
+            "Kehr Sign",
+            "Areas of purple discolorization are suspicious for abdominal injury",
+            "Ecchymosis around the umbilicus means bleeding into the abdominal wall",
+            "Bluish discoloration in the flank area may indicate retroperitoneal hemorrhage"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 159,
+        "question": "Presence of dull percussion note in both flanks, constant on left but shifting with change of position on right side",
+        "options": [
+            "Ballance Sign",
+            "Grey Turner's Sign",
+            "Cullen's Sign",
+            "Seat Belt Sign"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 160,
+        "question": "Paralysis of lower portion of rectus abdomins muscle, involving the movement of the navel towards the head on flexing the neck.",
+        "options": [
+            "Beevor Sign",
+            "Grey Turner's Sign",
+            "Cullen's Sign",
+            "Seat Belt Sign"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 161,
+        "question": "Regarding the renal coliky pain, which of the preposition is correct?",
+        "options": [
+            "Refer to the renal pelvic and ureteral muscle spasm that radiated from verterbral angle down toward the lower anterior abdominal quadrant, along with the course of ureter.",
+            "Awaken the patient when certain position is assumed and relieved by a change of position.",
+            "Felt as dull and constant ache in the costovertebral angle just lateral to the scrospinalis muscle and just below the 12th rib.",
+            "The burning pain with voiding that accompanies acute cystitis felt in the distal urethra in females and in the glandular urethra in males."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 162,
+        "question": "Regarding the renal pain, which of the preposition is correct?",
+        "options": [
+            "Refer to the renal pelvic and ureteral muscle spasm that radiated from verterbral angle down toward the lower anterior abdominal quadrant, along with the course of ureter.",
+            "Awaken the patient when certain position is assumed and relieved by a change of position.",
+            "Felt as dull and constant ache in the costovertebral angle just lateral to the scrospinalis muscle and just below the 12th rib.",
+            "The burning pain with voiding that accompanies acute cystitis felt in the distal urethra in females and in the glandular urethra in males."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 163,
+        "question": "Regarding the bladder pain, which of the preposition is correct?",
+        "options": [
+            "Refer to the renal pelvic and ureteral muscle spasm that radiated from verterbral angle down toward the lower anterior abdominal quadrant, along with the course of ureter.",
+            "Awaken the patient when certain position is assumed and relieved by a change of position.",
+            "Felt as dull and constant ache in the costovertebral angle just lateral to the scrospinalis muscle and just below the 12th rib.",
+            "The burning pain with voiding that accompanies acute cystitis felt in the distal urethra in females and in the glandular urethra in males.",
+            "Agonizing pain in the suprapubic area, usually accompany by LUTS. The burning pain with voiding that accompanies acute cystitis felt in the distal urethra in females and in the glandular urethra in males."
+        ],
+        "answer": 4
+    },
+    {
+        "id": 164,
+        "question": "Digital rectal exam is very useful in the following diseases, which one is not the answer?",
+        "options": [
+            "Prostate Cancer",
+            "Acute/Chronic prostatitis",
+            "Bening prostate hyperplasia",
+            "Cystitis (Acute/Chronic)",
+            "Colorectal cancer"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 165,
+        "question": "A 20 years old female come for consultation for the fact that she has had urinary freqeuncy and buring urination for 2 days. You suspectred that she had acute bacterial cystitis. Which of the following examination can help you make accurate dignosis?",
+        "options": [
+            "KUB ultrasound",
+            "CT scan of KUB system",
+            "Urinary analysis",
+            "PCR for STD",
+            "Gene expert"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 166,
+        "question": "A 69-year-old man come hematuria on/off. He smokes and drink alcohol. Urinary analysis show blood 3+. You supected bladder tumor. Which of the following imaging modality that is rapid and easily accessible to help your diagnosis?",
+        "options": [
+            "KUB X ray",
+            "KUB ultrasound",
+            "CT of the KUB with injection",
+            "MRI of the pelvic",
+            "PET scan"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 167,
+        "question": "What is the most important risk of exposure to ionising radiation?",
+        "options": [
+            "Induction of malignancy",
+            "Alopecia",
+            "Cataracts",
+            "Diarrhoea",
+            "Skin irritation"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 168,
+        "question": "Which of the following patient categories is NOT at greater risk of having an adverse reaction to contrast media?",
+        "options": [
+            "Patients with asthma",
+            "Diabetic paitnets on metformin",
+            "Patient with chronic kidney diseases",
+            "Pregnant women",
+            "Patient with inflammatory bowel diseases"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 169,
+        "question": "Let’s imaging that you are in the US now where everything is available. You consult presents with a history suggestive of renal colic. You suspect ureteral stone. What is the best imaging test?",
+        "options": [
+            "Renal ultrasound",
+            "KUB",
+            "CTKUB (CT without contrast)",
+            "CT urogram (CT with contrast)"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 170,
+        "question": "What causes of the pain associated with a stone in the ureter?",
+        "options": [
+            "Urinary extravasation from a ruptured calyceal fornix",
+            "Excessive ureteric peristalsis in response to the obstructing stone",
+            "Obstruction of urine flow with distension of the renal capsule",
+            "Irritation of the ureteric mucosa by the stone",
+            "Irritation of the intramural ureter"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 171,
+        "question": "What is the most common cause of abdominal pain associated with visible haematuria?",
+        "options": [
+            "Benign prostatic enlargement",
+            "Urinray tract fistula",
+            "Urinary tract infection",
+            "Urinary tract calculi",
+            "Bladder cancer"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 172,
+        "question": "Which of the following statements is false?",
+        "options": [
+            "Female per vaginal examination can be done in the supine position",
+            "Rectal examination is done in the left lateral position",
+            "A sim’s speculum is used to examine women when in the supine position",
+            "Male doctors should examine female patient with a chaperone presents.",
+            "Examination starts by inspection"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 173,
+        "question": "Which of the following is used in the medical managmenet of male lower urinary tract symptoms (LUTS)?",
+        "options": [
+            "Beta-blocker",
+            "Calcium Channel blocker",
+            "5-Alpha-reductase inhibitors",
+            "Alpha-agnoists",
+            "ACE inhibitor"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 174,
+        "question": "Which of the following is an indication for transurethral resection of the prostate (TURP)?",
+        "options": [
+            "High pressure chronic retention",
+            "BPH < 60 g",
+            "BPH > 80g",
+            "IPSS 12/35",
+            "Urgency and frequency"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 175,
+        "question": "A teenage boy presents with left testicular pain. Which of the following options need to be excluded first?",
+        "options": [
+            "Orchitis",
+            "Epididymitis",
+            "Torsion of epididymal appendage",
+            "Testicular torsion",
+            "Testicular tumour"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 176,
+        "question": "A 50-year-old man presents with dysuria, cloudy urine and a tender swollen right testis. What is the most likely diagnosis?",
+        "options": [
+            "Orchitis",
+            "Epididymitis",
+            "Torsion of epididymal appendage",
+            "Testicular torsion",
+            "Testicular tumour"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 177,
+        "question": "A 22-year-old man presents with a day history of right testicular pain. On examination there is significant tenderness on the epididymis but not the testis. He has a history of unprotected intercourse and chlamydia. What is the most likely diagnosis?",
+        "options": [
+            "Orchitis",
+            "Epididymitis",
+            "Torsion of epididymal appendage",
+            "Testicular torsion",
+            "Testicular tumour"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 178,
+        "question": "A teenage boy presents with left testicular pain for 12 hours. The pain has gradually improved but there is an apparent swelling and a blue dot is visible under the skin on the upper pole of the testis. What is the most likely diagnosis?",
+        "options": [
+            "Orchitis",
+            "Epididymitis",
+            "Torsion of testicular appendage",
+            "Testicular torsion",
+            "Testicular tumour"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 179,
+        "question": "A 28-year-old man presented with a 2 month history of a dull ache in his left testis. On examination you can feel a hard lump on the testis which is tender. Which diagnosis needs to be excluded first?",
+        "options": [
+            "Orchitis",
+            "Epididymitis",
+            "Torsion of epididymal appendage",
+            "Testicular torsion",
+            "Testicular tumour"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 180,
+        "question": "A 64-year-old man presents with a 2-month history of painless visible haematuria, hypertension, weight loss, pyrexia and anaemia. What is the most likely diagnosis?",
+        "options": [
+            "Adenocarcinoma of the bladder",
+            "Urothelial bladder cancer",
+            "Prostate cancer",
+            "Renal cancer",
+            "Lower urinary tract infection"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 181,
+        "question": "In burn patient Myoglobinuria can result from",
+        "options": [
+            "Ischemic constrictions of muscle, crush injuries, or deep thermal or electrical burns of muscle.",
+            "poor tissue perfusion due to hypovolemia or to heart failure.",
+            "Peripheral vasoconstriction",
+            "Peripheral vasoconstriction",
+            "Acidosis"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 182,
+        "question": "Guideline for the adequacy of resuscitation in burn patient that mainly reflects reexpansion of the intravascular compartment with fluid resuscitation. Except :",
+        "options": [
+            "Puls< 120/mn",
+            "urine output remains an excellent (0.5 to 1.0 cc/kg/hour in the adult)",
+            "Ischemic constrictions of muscle",
+            "A persistent metabolic acidosis indicates inadequate perfusion",
+            "Initial hemoconcentration is followed by a later decrease in hematocrit"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 183,
+        "question": "Upon the wound classification system Class I or Clean wound :",
+        "options": [
+            "An uninfected, no inflammation A surgical wound in which the respiratory, alimentary, genital, or urinary tracts are entered",
+            "This includes open, fresh, accidental wounds. In addition, surgical procedures with major breaks in sterile technique.",
+            "This includes old traumatic wounds with retained devitalized tissue",
+            "An uninfected surgical wound in which no inflammation is encountered and the uninfected respiratory, alimentary, genital, or urinary tract is not entered.",
+            "An uninfected, no inflammation postoperative infection were present in the surgical field before the surgery."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 184,
+        "question": "Which of the following is not a malignant tumor? Regarding gas gangrene one of the following is correct:",
+        "options": [
+            "It is due to Clostridium Botulinum infection",
+            "Clostridial species are gram—negative spore forming anaerobes",
+            "The clinical featues are due to the release of protein endotoxin",
+            "Gas is invariably present in the muscle compartments"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 185,
+        "question": "What type of gangrene is likely to be caused by poor circulation within an area of the body?",
+        "options": [
+            "Gas gangrene",
+            "Dry gangrene",
+            "Wet gangrene",
+            "Viral gangrene",
+            "Not all of about"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 186,
+        "question": "In Burn patient hypoalbuminemia results from",
+        "options": [
+            "local hypoperfusion",
+            "the combination of dilutional effects of sodium-containing replacement fluids and loss of protein into the subeschar edema fluid",
+            "Peripheral vasoconstriction",
+            "local hypoperfusion"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 187,
+        "question": "All are the most causes of cardiac arrhythmias in burn patients except",
+        "options": [
+            "hypovolemia,",
+            "hypoxia,",
+            "Uremia",
+            "acidosis,",
+            "hyperkalemia."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 188,
+        "question": "Metabolic derangements in severe burns are all except- (PGI 2000)",
+        "options": [
+            "cortico steroid secretion",
+            "Hyperglycaemia",
+            "secretion of HCl",
+            "Neutrophil dysfunction"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 189,
+        "question": "A client who has had a full-thickness burn is being discharged from the hospital. Which information is most important for the nurse to provide prior to discharge?",
+        "options": [
+            "How to maintain home smoke detectors",
+            "Joining a community reintegration program",
+            "Learning to perform dressing changes",
+            "Options available for scar removal"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 190,
+        "question": "The client has a large burned area on the right arm. The burned area appears pink, has blisters, and is very painful. How will the nurse categorize this injury?",
+        "options": [
+            "Full-thickness (third Degree)",
+            "Partial-thickness superficial (Superficial Second degree)",
+            "Partial-thickness deep (deep second degree)",
+            "Superficial ( First degree)"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 191,
+        "question": "In newborn physical examination, the absence or misplace of anus, defines as:",
+        "options": [
+            "Anus imperforate",
+            "Defects in the development of the lowest portion of the intestinal and/or urogenital tracts.",
+            "Cloacal persistency",
+            "Anorectal agenesis"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 192,
+        "question": "In male newborn with absence of anal opening, the passage of meconium via urethra signifies high or low anorectal abnormality. All below investigations, which one the best for identifying the level of this abnormality?",
+        "options": [
+            "Invertogram",
+            "Ultrasonography: abdomino-pelvis",
+            "Uroculture",
+            "MRI",
+            "Micturating Cysto-Urethrogram"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 193,
+        "question": "Colostomy is very important for a newborn boy patient with.",
+        "options": [
+            "Rectobulbar urethral fistula",
+            "Rectoprostatic urethral fistula",
+            "Rectovesical fistula",
+            "Imperforate anus without fistula",
+            "Rectoperineal fistula",
+            "Rectal atresia"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 194,
+        "question": "Colostomy is very important for a newborn girl patient with.",
+        "options": [
+            "Rectovestibular fistula",
+            "Imperforate anus without fistula",
+            "Persistent cloaca",
+            "Rectal atresia",
+            "Rectovaginal fistula",
+            "Rectoperineal fistula"
+        ],
+        "answer": 5
+    },
+    {
+        "id": 195,
+        "question": "Patho-Etiology of Congenital Hernia and Hydrocele in children is:",
+        "options": [
+            "By excessive production of fluid within the sac",
+            "By defective absorption of fluid",
+            "By interference with lymphatic drainage of scrotal structure",
+            "By connection with the peritoneal cavity via a patent processus vaginalis",
+            "By stasis of pampiniform venous plexus of the scrotum"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 196,
+        "question": "In one year of age ,Simple congenital hydrocele mostly is:",
+        "options": [
+            "Resolved spontaneously",
+            "Needing urgently a surgical treatment",
+            "Haematocele complication",
+            "Rupture the vaginal sac",
+            "Testicular atrophy complication"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 197,
+        "question": "Complications of inguinal hernia is:",
+        "options": [
+            "Orchtis",
+            "Strongulation",
+            "Testis atrophy",
+            "Infertility"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 198,
+        "question": "Surgical Technic of uncomplicated congenital hydrocele and/or inguinal hernia is",
+        "options": [
+            "Laparoscopic repair",
+            "High ligation of patent processus vaginalis ( PPV)",
+            "Herniotomy with inguinal canal wall repair",
+            "Herniotomy + simple closure at the neck of sac + mesh"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 199,
+        "question": "Idiopathic intussusception commonly affects in",
+        "options": [
+            "Newborn",
+            "Toddlers",
+            "Older children",
+            "Adult",
+            "Old age"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 200,
+        "question": "Idiopathic intussusception frequently locates at",
+        "options": [
+            "Enterocolic",
+            "Ileo-Ileocolic",
+            "Ileo-Ileal,",
+            "Jejuno-Jejunal",
+            "Colocolic",
+            "Caecocolic"
+        ],
+        "answer": 0
+    }
+],
  
 
 
