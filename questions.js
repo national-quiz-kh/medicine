@@ -12310,7 +12310,7 @@ BasicNew: [
     }
   ],
 
-
+MedicineNew: [],
 
 
 
@@ -15862,7 +15862,8 @@ BasicNew: [
   ],
 
 
-
+ SurgeryNew: [],
+ 
 
 
 
@@ -18877,7 +18878,8 @@ BasicNew: [
   ],
 
 
-
+ GynecoNew: [],
+  
 
   
 
@@ -21191,24 +21193,10 @@ BasicNew: [
     }
   ],
 
-
+PediatricNew: []
 
 
               
-
-
-
-
-
-
-
-
-
-
-"MedicineNew": [],
-  "SurgeryNew": [],
-  "GynecoNew": [],
-  "PediatricNew": []
 
 
   
