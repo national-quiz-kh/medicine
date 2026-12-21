@@ -18942,8 +18942,8 @@ window.allModulesData = {
 
 
 
-"Basic New Add": 
-  [
+BasicNew: [
+  
   {
     "id": 1,
     "question": "What is another term for lymphatic nodules?",
@@ -21203,7 +21203,15 @@ window.allModulesData = {
     ],
     "answer": 1
   }
-]
+],
+
+MedicineNew: [],
+  SurgeryNew: [],
+  GynecoNew: [],
+  PediatricNew: []
+
+
+  
 };
 
 
