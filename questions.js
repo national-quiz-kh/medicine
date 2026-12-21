@@ -12310,7 +12310,2284 @@ BasicNew: [
     }
   ],
 
-MedicineNew: [],
+MedicineNew: [
+    {
+        "id": 1,
+        "question": "A key feature of dilated cardiomyopathy is:",
+        "options": [
+            "Small LV cavity with thick walls",
+            "Four chamber enlargement with systolic dysfunction",
+            "Normal chamber size with only diastolic dysfunction",
+            "Fixed LV outflow tract obstruction"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 2,
+        "question": "A patient with dilated cardiomyopathy often presents with:",
+        "options": [
+            "Edema, orthopnea, and rales",
+            "Pleuritic chest pain only",
+            "Isolated syncope only",
+            "Isolated hemoptysis"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 3,
+        "question": "ECG in dilated cardiomyopathy may show:",
+        "options": [
+            "Only normal findings",
+            "LVH, non specific ST-T changes, LBBB",
+            "Brugada pattern",
+            "Pre-excitation only"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 4,
+        "question": "Echo in dilated cardiomyopathy typically shows:",
+        "options": [
+            "Asymmetric septal hypertrophy",
+            "Global hypokinesia with LV and RV enlargement",
+            "Normal systolic function",
+            "Restrictive filling only"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 5,
+        "question": "Anticoagulation is reasonable in dilated cardiomyopathy when:",
+        "options": [
+            "EF above 55 percent",
+            "EF below 30 percent or mural thrombus present",
+            "No history of emboli",
+            "NYHA class I symptoms in all patients"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 6,
+        "question": "Hypertrophic cardiomyopathy is best described as:",
+        "options": [
+            "LV dilation with low EF",
+            "Marked LV hypertrophy with normal systolic function and impaired relaxation",
+            "Normal wall thickness with severe MR",
+            "Isolated RV failure"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 7,
+        "question": "A classic murmur in hypertrophic cardiomyopathy is:",
+        "options": [
+            "Early diastolic blowing murmur at left sternal border",
+            "Harsh mid-systolic murmur from outflow obstruction",
+            "Continuous machinery murmur",
+            "Fixed split S2 without murmur"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 8,
+        "question": "First line drugs for symptomatic hypertrophic cardiomyopathy are:",
+        "options": [
+            "Beta blocker or verapamil",
+            "High dose diuretics",
+            "Nitrates",
+            "Digoxin"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 9,
+        "question": "A clue favoring constrictive pericarditis rather than restrictive cardiomyopathy is a history of:",
+        "options": [
+            "Amyloidosis",
+            "Hemochromatosis",
+            "Tuberculosis or prior pericarditis",
+            "Systemic sclerosis"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 10,
+        "question": "DKA is most common in:",
+        "options": [
+            "Type 1 diabetes",
+            "Type 2 diabetes only",
+            "Non-diabetic patients",
+            "Pregnancy only"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 11,
+        "question": "The main problem in DKA is:",
+        "options": [
+            "Excess insulin",
+            "Absolute or severe relative insulin deficiency",
+            "Low glucagon",
+            "Low cortisol"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 12,
+        "question": "Which type of neuron carries information from organs to the spinal cord and brain?",
+        "options": [
+            "Motor neuron",
+            "Interneuron",
+            "Sensory neuron",
+            "Autonomic neuron"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 13,
+        "question": "The autonomic nervous system is responsible for:",
+        "options": [
+            "Voluntary muscle movement",
+            "Internal functioning such as heartbeat and digestion",
+            "Conscious thought and reasoning",
+            "Sensory interpretation only"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 14,
+        "question": "The sympathetic nervous system is best described as:",
+        "options": [
+            "Rest and digest",
+            "Fight or flight",
+            "Voluntary motor control",
+            "Sensory integration"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 15,
+        "question": "Which receptor is responsible for detecting pain?",
+        "options": [
+            "Photoreceptor",
+            "Thermoreceptor",
+            "Nociceptor",
+            "Proprioceptor"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 16,
+        "question": "Proprioceptors provide information about:",
+        "options": [
+            "Light intensity",
+            "Body position and skeletal movement",
+            "Chemical changes in the blood",
+            "Sound vibrations"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 17,
+        "question": "How many neurons are typically involved in a sensory pathway to the brain?",
+        "options": [
+            "One",
+            "Two",
+            "Three",
+            "Four"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 18,
+        "question": "Which tract carries fine touch and conscious proprioception?",
+        "options": [
+            "Spinothalamic tract",
+            "Spinocerebellar tract",
+            "Fasciculi gracilis and cuneatus",
+            "Corticospinal tract"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 19,
+        "question": "The spinocerebellar tracts are involved in:",
+        "options": [
+            "Conscious sensation of pain",
+            "Coordination of muscle activity",
+            "Fine skilled movements",
+            "Visual processing"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 20,
+        "question": "Damage to the spinal cord that affects all four limbs is called:",
+        "options": [
+            "Paraplegia",
+            "Hemiplegia",
+            "Quadriplegia",
+            "Paresthesia"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 21,
+        "question": "The direct (pyramidal motor pathway is responsible for:",
+        "options": [
+            "Posture and balance",
+            "Fast and fine skilled movements",
+            "Involuntary reflexes",
+            "Digestion and heart rate"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 22,
+        "question": "The following statements about Definition of BUDD-CHIARI SYNDROME are true, except:",
+        "options": [
+            "BCS can be defined as any pathophysiologic process that results in interruption of the normal blood flow out of the liver .",
+            "BCS is the diminution of the normal blood flow out of the liver.",
+            "BCS implies thrombosis of the hepatic veins and/or the intrahepatic or suprahepatic inferior vena cava.",
+            "BCS-can be physiologic process that the normal blood flow out freely from the liver."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 23,
+        "question": "The following statement about etiology of BUDD-CHIARI SYNDROME are true, except",
+        "options": [
+            "Antiphospholipid syndrome{ DVT, Miscarriages, Migrain headache…",
+            "Essential thrombocytosis (Primary bone marrow disorder DDx with polycythemia vera, secondary –iron deficiency, post spleenectomy,",
+            "Virus B,C"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 24,
+        "question": "Which of the following is the most confirmation diagnosis of BUDD-CHIARI SYNDROME all true ,except",
+        "options": [
+            "Ultrasonography -Thrombi can be visualized.",
+            "Magnetic resonance imaging (MRI scanning with pulsed sequencing.",
+            "CXRay and EKG."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 25,
+        "question": "Which of the following is the Pathophysiology of BUDD-CHIARI SYNDROME all true ,except",
+        "options": [
+            "The increased portal pressure causes: increased filtration of vascular fluid with the formation of protein-rich ascites in the abdomen.",
+            "Collateral venous flow through alternative veins leading to oesophageal, gastric and rectal varices.",
+            "Obstruction also causes centrilobular necrosis and peripheral lobule fatty change due to ischemia.",
+            "No change liver structure at all."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 26,
+        "question": "Which of the following is the clinical of BUDD-CHIARI SYNDROME all true ,except’",
+        "options": [
+            "The classic triad of abdominal pain, ascitis and hepatomegaly.",
+            "icterus, ascitis, hepatomegaly, splenomegaly, ankle edema, prominence of collateral veins.",
+            "Rapidly progressive : severe upper abdominal pain, mild jaundice, hepatomegaly, gross ascites resistant to therapy, elevated liver enzymes and eventual encephalopathy.",
+            "Lost weight gradualy."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 27,
+        "question": "Which of the following is the treatment of BUDD-CHIARI SYNDROME all true ,except",
+        "options": [
+            "No Supportive care,",
+            "Anticoagulation, and thrombolysis",
+            "Radiologic procedures (such as angioplasty, TIPS, and stenting",
+            "Surgical intervention (including shunting procedures and liver transplantation"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 28,
+        "question": "Which of the following is the same symptoms in cirrhosis and Budd Chiari syndrome all true except:",
+        "options": [
+            "The classic triad of abdominal pain, ascitis and hepatomegaly with the normal blood flow out of the liver is obstructed .",
+            "Any pathophysiologic process that results in interruption of the normal blood flow out of the liver as BCS and cirrhosis in interruption the normal blood flood in and out of the liver.",
+            "The platelet is decrease in Cirrhosis and BCS."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 29,
+        "question": "The following statement of the Cause of Crohn’s disease, all are true except:",
+        "options": [
+            "Unknown.Host factor,Immunologic factor",
+            "Bacteria and viruses also may play a major role",
+            "Environmental factors,Smokers",
+            "TB"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 30,
+        "question": "The following statement of the definition of Crohn’s disease, all are true except:",
+        "options": [
+            "A chronic granulomatous inflammatory disease of the GI tract.",
+            "Can involve any part of the GI tract from the mouth to the anus.",
+            "A chronic inflammation of the ENT."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 31,
+        "question": "The following statement of the pathophysiology of Crohn’s disease, all are true except:",
+        "options": [
+            "Tsupp cell/Tregcell-Th1TNFa,INFycell mediatedimmune response .",
+            "Dysfunction cellunregulated inflammation Tissue distruction ‘",
+            "Th2IL4,IL5,IL10Bcell plasma cell expression cytokin Production"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 32,
+        "question": "What is the pathognomonic sign of meningeal irritation, characterized by resistance to passive flexion?",
+        "options": [
+            "Kernig's sign",
+            "Brudzinski's sign",
+            "Nuchal rigidity (Stiff neck",
+            "Petechial rash",
+            "Headache"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 33,
+        "question": "What is the most common organism responsible for community-acquired bacterial meningitis, accounting for approximately 50% of cases?",
+        "options": [
+            "N. meningitidis",
+            "Group B streptococci",
+            "Listeria monocytogenes",
+            "S. pneumoniae",
+            "Hemophilus influenzae"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 34,
+        "question": "What is the recommended duration of antibiotic treatment for uncomplicated meningococcal meningitis?",
+        "options": [
+            "24-36 hours",
+            "2 weeks",
+            "3 weeks",
+            "7 day course",
+            "Until CSF culture is negative"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 35,
+        "question": "Which clinical finding is part of the Classical Triad of meningitis?",
+        "options": [
+            "Seizure",
+            "Decreased level of consciousness",
+            "Photophobia",
+            "Neck Stiffness",
+            "Vomiting"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 36,
+        "question": "Which organism is the most common cause of meningitis in individuals aged 2-20 years?",
+        "options": [
+            "S. pneumoniae",
+            "N. meningitidis",
+            "L. monocytogenes",
+            "Gram negative organisms",
+            "H. influenzae"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 37,
+        "question": "In a patient with Acute Bacterial Meningitis, which factor is associated with a poor prognosis?",
+        "options": [
+            "Female gender",
+            "Seizures >24 hours after onset",
+            "Decreased level of consciousness at admission",
+            "CSF glucose >40 mg/dl",
+            "CSF protein >300 mg/dl"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 38,
+        "question": "When administering Dexamethasone as adjunctive therapy for meningitis, when should it be given relative to antibiotic administration?",
+        "options": [
+            "30 minutes after antibiotics",
+            "Simultaneously with antibiotics",
+            "At least 4 hours after antibiotics",
+            "20 minutes before AB Rx",
+            "Only if the patient has raised ICP"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 39,
+        "question": "Meningism (or Pseudomeningitis is defined as the symptoms and signs of meningeal irritation but is associated with:",
+        "options": [
+            "Actual bacterial infection of the meninges.",
+            "Acute febrile illness or dehydration without actual infection of the meninges.",
+            "Cerebritis without encapsulation.",
+            "Direct brain tissue involvement.",
+            "Presence of a petechial rash."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 40,
+        "question": "Which cranial nerve (CN is sensory only and carries the sense of smell?",
+        "options": [
+            "CN II (Optic",
+            "CN I (Olfactory",
+            "CN V (Trigeminal",
+            "CN VII (Facial",
+            "CN VIII (Vestibulocochlear"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 41,
+        "question": "The Oculomotor nerve (CN III has which primary functions?",
+        "options": [
+            "Movement of the eyeball only.",
+            "Movement of the eyeball and upper eyelid, and pupil constriction (Parasympathetic.",
+            "Vision and pupillary light reflex.",
+            "Movement of the eyeball and chewing.",
+            "Pupil constriction and loss of taste."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 42,
+        "question": "What is the hallmark of NSTEMI in comparison to Unstable Angina (UA?",
+        "options": [
+            "Presence of ST-segment elevation",
+            "Absence of myocardial necrosis markers",
+            "Elevated cardiac biomarkers such as troponin",
+            "Immediate need for coronary artery bypass grafting"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 43,
+        "question": "Which of the following ECG changes is most indicative of NSTEMI?",
+        "options": [
+            "ST-segment elevation",
+            "ST-segment depression and/or T-wave inversion",
+            "Prolonged QT interval",
+            "Atrial fibrillation"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 44,
+        "question": "In the pathophysiology of ACS, which factor is most directly associated with plaque rupture?",
+        "options": [
+            "Vasoconstriction of the coronary arteries",
+            "Platelet aggregation and thrombus formation",
+            "Increased myocardial oxygen demand",
+            "Decreased left ventricular function"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 45,
+        "question": "What is the role of beta-blockers in the management of ACS?",
+        "options": [
+            "To prevent platelet aggregation",
+            "To reduce myocardial oxygen demand and heart rate",
+            "To reverse plaque rupture",
+            "To prevent arrhythmias during reperfusion"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 46,
+        "question": "Which of the following is most likely to be observed in a patient with STEMI?",
+        "options": [
+            "ST-segment elevation with elevated biomarkers",
+            "Subtle ECG changes without elevated troponin",
+            "Normal ECG with negative cardiac biomarkers",
+            "Non-specific chest pain with normal cardiac biomarkers"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 47,
+        "question": "Which biomarker is the gold standard for diagnosing myocardial necrosis in NSTEMI?",
+        "options": [
+            "Myoglobin",
+            "Creatine kinase MB (CK-MB",
+            "Cardiac troponin",
+            "B-type natriuretic peptide (BNP"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 48,
+        "question": "What is the first phase in the development of atherosclerosis?",
+        "options": [
+            "Fatty streak formation",
+            "Plaque rupture",
+            "Fibrous cap formation",
+            "Calcification"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 49,
+        "question": "What is the major risk factor for atherosclerosis in the general population?",
+        "options": [
+            "High LDL cholesterol levels",
+            "Low HDL cholesterol levels",
+            "Elevated triglycerides",
+            "High blood pressure"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 50,
+        "question": "Which of the following is most likely to occur when an atherosclerotic plaque ruptures?",
+        "options": [
+            "Increased coronary blood flow",
+            "Formation of a thrombus that may occlude the artery",
+            "Vasodilation in the affected artery",
+            "Formation of collateral circulation"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 51,
+        "question": "Which of the following is an important early step in the formation of atherosclerotic plaques?",
+        "options": [
+            "Endothelial injury and dysfunction",
+            "Thrombus formation",
+            "Cardiac hypertrophy",
+            "Arterial vasodilation"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 52,
+        "question": "Basic types of cardiac cells:",
+        "options": [
+            "Pacemaker cells (Conduction) and Myocardial cells (working)",
+            "Musculoskeletal cells",
+            "Smooth muscle"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 53,
+        "question": "Characteristics of cardiac cells",
+        "options": [
+            "Automaticity, Excitability, Conductivity and Contractility",
+            "Conductivity and Contractility",
+            "Automaticity and Contractility"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 54,
+        "question": "Electrical conduction system of the heart",
+        "options": [
+            "Sinoatrial node,Atrioventricular node",
+            "SA node, AV node, His bundle, Left and right bundle branches and purkinje fibers",
+            "SA node, AV node, His bundle and bundle branches",
+            "His bundle , Left and Right bundle branches, Purkinje fibers"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 55,
+        "question": "Cardiac action potential",
+        "options": [
+            "Changes in voltage, charged ion across the cell membrane of the heart.",
+            "Movement of charged ions across the membrane",
+            "The heart’s electrical activity"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 56,
+        "question": "Depolarization",
+        "options": [
+            "Movement of ions (Na+ ,K+ , Ca+ ) across cell membrane result in a relaxation",
+            "Movement of ions (Na+ ,K+ , Ca+ ) across cell membrane",
+            "Movement of ions becomeinside of cell to become more positive",
+            "Movement of ions (Na+ ,K+ , Ca+ ) across cell membrane result in a contraction"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 57,
+        "question": "Repolarization",
+        "options": [
+            "Movement of ions (Na+ ,K+ , Ca+ ) across cell membrane result in a relaxation",
+            "Movement of ions (Na+ ,K+ , Ca+ ) across cell membrane",
+            "Movement of ions become inside of cell restored tonegative",
+            "Movement of ions (Na+ ,K+ , Ca+ ) across cell membrane result in a contraction"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 58,
+        "question": "Cardiac action potentialof myocardium phase",
+        "options": [
+            "3 phases 1,2,3",
+            "4 phases 1,2,3,4",
+            "5 phases 0, 1,2 , 3, 4"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 59,
+        "question": "Refractoryperiod",
+        "options": [
+            "Absolute",
+            "Relative",
+            "Absolute and Relative"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 60,
+        "question": "Absoluterefractory period",
+        "options": [
+            "The membrane can not be stimulated",
+            "The membrane can be stimulated with a be strong stimulus.",
+            "The cells membrane can stimulated"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 61,
+        "question": "Relativerefractory period",
+        "options": [
+            "The membrane can not be stimulated,",
+            "The membrane can be stimulated with a be strong stimulus.",
+            "The cells membrane can stimulated"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 62,
+        "question": "Herpes Viruses (HVs), common morphologic features, the biologic and epidemiologic features of each of the HVs are",
+        "options": [
+            "similar",
+            "little different",
+            "different",
+            "most closely"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 63,
+        "question": "Epstein-Barr Infectious Mononucleosis",
+        "options": [
+            "Human Herpes Viruses Virus type 2",
+            "Human Herpes Viruses Virus type 5",
+            "Human herpes Virus type 3",
+            "Human herpes Virus type 4"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 64,
+        "question": "Cytomegalovirus is",
+        "options": [
+            "varicella-Zoster Virus type 3",
+            "causative agent of roseola",
+            "is another herpes virus linked with Kaposi’s sarcoma",
+            "human Herpes Viruses Virus type 5"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 65,
+        "question": "Varicella-Zoster Virus (VZV) infection causes",
+        "options": [
+            "causative agent of roseola",
+            "human Herpes Viruses Virus type 2",
+            "varicella and herpes zoster (shingles or zona)",
+            "two clinically not distinct forms of disease appeared on the skin"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 66,
+        "question": "The Primary VZV infection results in the diffuse vesicular rash of",
+        "options": [
+            "varicella or chickenpox",
+            "herpes zoster or shingles or zona",
+            "roseola",
+            "human herpes viruses Virus type 2"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 67,
+        "question": "Clinical resolution VZV infection is followed by the establishment of latent infection within",
+        "options": [
+            "spinal nerves",
+            "spinal Cord",
+            "nerve ending under the skin",
+            "sensory dorsal root ganglia"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 68,
+        "question": "Reactivation of this neurotropic virus leads to herpes zoster, or shingles,",
+        "options": [
+            "painful is not seen",
+            "Decline in VZV-specific humoral-mediated immunity.",
+            "unilateral vesicular eruption in a restricted dermatomal distribution",
+            "disseminated vesicular eruption is the most common"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 69,
+        "question": "Epidemiology of herpes zoster, shingles, incidence rates progressively increase with",
+        "options": [
+            "decline in VZV-specific humoral-mediated immunity",
+            "any age",
+            "Decline in VZV-specific cell-mediated immunity.",
+            "decline in humoral immunity"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 70,
+        "question": "In HIV infected person, risk of herpes zoster",
+        "options": [
+            "was not associated with the duration of HIV infection",
+            "predicted more rapid progression to AIDS",
+            "was associated with the duration of HIV infection",
+            "is the sing of advance stage of HIV"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 71,
+        "question": "VZV causes productive infection of activated CD4+ T cells, resulting in",
+        "options": [
+            "down-regulation of MHC class I expression.",
+            "up-regulation of MHC class I expression",
+            "down-regulation of MHC class II expression",
+            "up-regulation of MHC class II expression"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 72,
+        "question": "Enhance transport of VZV to cutaneous epithelia may",
+        "options": [
+            "Macrophage",
+            "B cells",
+            "CD4 T cells and expressing skin markers",
+            "Macrophage residential"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 73,
+        "question": "Prolonged incubation period, prior to the onset of skin lesions of VZV",
+        "options": [
+            "requires for VZV overcome on WBCs",
+            "requires for high dose of IFN-α production",
+            "required for VZV to overcome local immune-mediated barriers",
+            "requires IFN-α production by epidermal cells"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 74,
+        "question": "During acute infection, viremia uniformly occurs as shown by",
+        "options": [
+            "detection of VZV DNA in serum",
+            "peripheral blood PMN cells",
+            "characteristic by lesions as skin ulcer",
+            "fever and skin rash"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 75,
+        "question": "VZV-specific cell-mediated immune responses play a critical role in",
+        "options": [
+            "clearances of virus from blood and lymph",
+            "healing VZV latency",
+            "limiting the potential for reactivation",
+            "genetic transmission"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 76,
+        "question": "Immunity is linked directly to reactivated VZV syndromes, observations indicate that a decline in",
+        "options": [
+            "cell-mediated, rather than humoral",
+            "humoral, rather than cell-mediated",
+            "acquirer, rather than innate immunity",
+            "innate, rather than acquirer immunity"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 77,
+        "question": "Diagnosis of gall stone base on",
+        "options": [
+            "Blood tests",
+            "Urinary tests",
+            "Bilirubin tests",
+            "Ultrasonography of abdomen",
+            "Lipid profile"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 78,
+        "question": "Urinary infection is the presence of",
+        "options": [
+            "Number of WBC > 10 /mm3 in urinalysis",
+            "Number of WBC > 100/mm3 in urinalysis",
+            "Number of RBC > 10/mm3 in urinalysis",
+            "Number of RBC >100/mm3 in urinalysis",
+            "Number of bacteria > 10/mm3 in urinalysis"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 79,
+        "question": "Microscopic hematuria is the presence of",
+        "options": [
+            "Number of WBC > 10 /mm3 in urinalysis",
+            "Number of WBC > 100/mm3 in urinalysis",
+            "Number of RBC > 10/mm3 in urinalysis",
+            "Number of RBC >100/mm3 in urinalysis",
+            "Number of bacteria > 10/mm3 in urinalysis"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 80,
+        "question": "Normo-albuminuria detected by",
+        "options": [
+            "Albumin Creatinine Ratio <30 mg/g",
+            "Albumin Creatinine Ratio <300 mg/g",
+            "Albumin Creatinine Ratio > 300 mg/g",
+            "Albumin Creatinine Ratio <10 mg/g",
+            "Albumin Creatinine Ratio <20 mg/g"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 81,
+        "question": "Micro-albuminuria detected by",
+        "options": [
+            "Albumin Creatinine Ratio 30 to 300 mg/g",
+            "Albumin Creatinine Ratio <30 to 100 mg/g",
+            "Albumin Creatinine Ratio > 30 mg/g",
+            "Albumin Creatinine Ratio <30 mg/g",
+            "Albumin Creatinine Ratio > 130 mg/g"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 82,
+        "question": "Macro-albuminuria detected by",
+        "options": [
+            "Albumin Creatinine Ratio <30 mg/g",
+            "Albumin Creatinine Ratio > 100 mg/g",
+            "Albumin Creatinine Ratio > 200 mg/g",
+            "Albumin Creatinine Ratio > 300 mg/g",
+            "Albumin Creatinine Ratio > 380 mg/g"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 83,
+        "question": "Incubation period of hepatitis A virus",
+        "options": [
+            "2 to 3 weeks",
+            "1 to 2 months",
+            "2 to 3 months",
+            "1month",
+            "3 to 4days"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 84,
+        "question": "Acute complication of hepatitis A virus",
+        "options": [
+            "Acute fulminant hepatitis",
+            "Liver cirrhosis",
+            "Liver cancer",
+            "Chronic hepatitis",
+            "Biliary stenosis"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 85,
+        "question": "Prevention of hepatitis A virus",
+        "options": [
+            "Vaccination",
+            "Immunoglobulin therapy",
+            "Antiviral drug",
+            "Immunosuppressive drug",
+            "Corticosteroid"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 86,
+        "question": "Incubation period of hepatitis B virus",
+        "options": [
+            "1 to 2 weeks",
+            "2 to 3 weeks",
+            "1 to 5 months",
+            "5 to 7 days",
+            "More than 7 days"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 87,
+        "question": "Paraclinic tests of acute pancreatitis:",
+        "options": [
+            "Blood tests are not helpful?",
+            "Ultrasonography can be detected?",
+            "Urines analysis?",
+            "Hemoculture?",
+            "Occult blood test?"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 88,
+        "question": "Except one below caused by Portal hypertension in liver cirrhosis?",
+        "options": [
+            "Hepatomegaly",
+            "Splenomegaly",
+            "Esophageal varices",
+            "Gastropathy",
+            "Hemorrhoid"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 89,
+        "question": "The term 'portosystemic encephalopathy' (PSE) refers to",
+        "options": [
+            "A chronic neuropsychiatric syndrome secondary to chronic liver disease.",
+            "A chronic neuropsychiatric syndrome secondary to chronic kidney disease.",
+            "A chronic neuropsychiatric syndrome secondary to chronic heart disease.",
+            "A chronic neuropsychiatric syndrome secondary to chronic neurologic disease.",
+            "A chronic neuropsychiatric syndrome secondary to chronic psychiatric disease."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 90,
+        "question": "Factors precipitating portosystemic encephalopathy except:",
+        "options": [
+            "High dietary protein",
+            "Gastrointestinal haemorrhage",
+            "Constipation",
+            "Diarrhea",
+            "Infection, including spontaneous bacterial peritonitis"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 91,
+        "question": "Definition of diarrhea:",
+        "options": [
+            "Abnormal increase in stool frequency or liquidity in an otherwise healthy individual?",
+            "Liquid Stool more than 3times /day?",
+            "Liquid stool with deshydration?",
+            "Abnormal increase in stool frequency or liquidity in an otherwise healthy individual?, Liquid Stool more than 3times /day?, Liquid stool with deshydration?",
+            "Liquid Stool more than 3times /day?, Liquid stool with deshydration?"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 92,
+        "question": "Acute viral diarrhea (50–70%):",
+        "options": [
+            "Most common form; usually occurs for 1–3 days; self-limited?",
+            "Causes changes in small intestinal cell morphology, such as villous shortening and an increase in the number of crypt cells?",
+            "Antibiotherapy helps to reduce complication?",
+            "Most common form; usually occurs for 1–3 days; self-limited?, Causes changes in small intestinal cell morphology, such as villous shortening and an increase in the number of crypt cells?",
+            "Most common form; usually occurs for 1–3 days; self-limited?, Causes changes in small intestinal cell morphology, such as villous shortening and an increase in the number of crypt cells?, Antibiotherapy helps to reduce complication?"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 93,
+        "question": "Bacterial diarrhea (15–20%):",
+        "options": [
+            "Develop 6–24 hours after infected food ingested?",
+            "Suspect if simultaneous illness is present in others who have shared contaminated food?",
+            "Self limited diarrhea?",
+            "Develop 6–24 hours after infected food ingested?, Suspect if simultaneous illness is present in others who have shared contaminated food?",
+            "Develop 6–24 hours after infected food ingested?, Suspect if simultaneous illness is present in others who have shared contaminated food?, Self limited diarrhea?"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 94,
+        "question": "Protozoal infections (10–15%):",
+        "options": [
+            "Cause prolonged, watery diarrhea (travelers from areas with contaminated water supply)?",
+            "Rout of contamination fecalo-oral?",
+            "Prevented by vaccination?",
+            "Cause prolonged, watery diarrhea (travelers from areas with contaminated water supply)?, Rout of contamination fecalo-oral?",
+            "Cause prolonged, watery diarrhea (travelers from areas with contaminated water supply)?, Rout of contamination fecalo-oral?, Prevented by vaccination?"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 95,
+        "question": "Traveler’s diarrhea:",
+        "options": [
+            "Typically begins 3–7 days after arrival in foreign location?",
+            "Often quite acute?",
+            "Prevented by vaccination?",
+            "Typically begins 3–7 days after arrival in foreign location?, Often quite acute?",
+            "Typically begins 3–7 days after arrival in foreign location?, Often quite acute?, Prevented by vaccination?"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 96,
+        "question": "Dysentery:",
+        "options": [
+            "The stools often contain blood or pus and can be of small volume or large?",
+            "Liquid stools?",
+            "Melena stools?",
+            "The stools often contain blood or pus and can be of small volume or large?, Liquid stools?, Melena stools?",
+            "Liquid stools?, Melena stools?"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 97,
+        "question": "Paraclinic tests of acute pancreatitis:",
+        "options": [
+            "Blood tests are not helpful?",
+            "Ultrasonography can be detected?",
+            "Urines analysis?",
+            "Hemoculture?",
+            "Occult blood test?"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 98,
+        "question": "Pathophysiology of chronic pancreatitis:",
+        "options": [
+            "Calcification?",
+            "Fibrosis?",
+            "Pseudocysts?",
+            "Calcification?, Fibrosis?",
+            "Calcification?, Fibrosis?, Pseudocysts?"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 99,
+        "question": "Definition of anal fissure:",
+        "options": [
+            "Anal fissure is a benign anorectal disease characterized by a knifelike tearing sensation on defecation?",
+            "Fistula of anal canal?",
+            "Abscess of peri-anal?",
+            "Skin tag of peri-anal?",
+            "Anal fissure is a benign anorectal disease characterized by a knifelike tearing sensation on defecation?, Fistula of anal canal?"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 100,
+        "question": "General prevention of anal fissure:",
+        "options": [
+            "Avoid constipation?",
+            "Prolonged sitting on toilet?",
+            "Crohn` s disease?",
+            "Avoid constipation?, Prolonged sitting on toilet? , Crohn` s disease?",
+            "Avoid constipation?, Prolonged sitting on toilet?"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 101,
+        "question": "Definition of liver cirrhosis?",
+        "options": [
+            "Chronic inflammation of liver cell",
+            "Necrosis of liver cell",
+            "Stellate cell activation.",
+            "Fibrosis replaces normal liver tissue and destroys the liver's vascular and lobular architecture, progressively diminishing blood flow and decreasing its normal function.",
+            "All about are correct"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 102,
+        "question": "Definition:",
+        "options": [
+            "Malignant proliferation of myeloid cell in bone marrow?",
+            "Malignant proliferation of lymphoid cell in bone marrow?",
+            "Dysplasia of myeloid cell?",
+            "Dysplasia of lymphoid cell?",
+            "Malignant of lymphoide?"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 103,
+        "question": "Prognosis:",
+        "options": [
+            "10 years survival?",
+            "15 years survival?",
+            "20 years survival?",
+            "Reduces life expectancy?",
+            "Long term survival if a correct treatment?"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 104,
+        "question": "Risk factors?",
+        "options": [
+            "Overweight and obesity?",
+            "Under weight?",
+            "Immune disease?",
+            "Infectious disease?",
+            "Alcoholism?"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 105,
+        "question": "Prevalence:",
+        "options": [
+            "More than 95% among DM?",
+            "More common in urban people than rural people?",
+            "More common over 40 years old?",
+            "More common in developed country than developing country?",
+            "All choice are correct?"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 106,
+        "question": "Synonym(s) of myelodysplastic syndrome:",
+        "options": [
+            "Dysmyelopoietic syndrome?",
+            "Hemopoietic dysplasia?",
+            "Preleukemia; Smoldering or sub-acute myeloid?",
+            "Chronic myelo-monocytic leukemia (CMMoL)?",
+            "All choices are correct?"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 107,
+        "question": "Complication:",
+        "options": [
+            "Diabetic ketose acidosis?",
+            "Microvascular disease?",
+            "Macrovascular disease?",
+            "Hypoglycemia?",
+            "All choices are correct?"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 108,
+        "question": "Graves disease:",
+        "options": [
+            "An autoimmune disease?",
+            "TSH receptor antibody bind to TSH receptor causes hyper secretion of T3 and T4?",
+            "Goiter and exopthalmopathy are common?",
+            "Myxedema is rare?",
+            "All choices are correct?"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 109,
+        "question": "Risk factors:",
+        "options": [
+            "Increasing age?",
+            "Autoimmune diseases?",
+            "Previous postpartum thyroiditis?",
+            "Previous head or neck irradiation?",
+            "All choices are correct?"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 110,
+        "question": "Complications:",
+        "options": [
+            "Myxedema coma: Life threatening?",
+            "Increased susceptibility to infection?",
+            "Megacolon?",
+            "Organic psychosis with paranoia?",
+            "All choices are correct?"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 111,
+        "question": "Signs and symptoms:",
+        "options": [
+            "Skin manifestations: Digital ulcerations, Tightness, swelling, thickening of digits?",
+            "Peripheral vascular system manifestation: Reynaud phenomenon, telangiectasia?",
+            "Joints, bone, tendons and muscles manifestations?",
+            "GI tracts, kidneys, lungs, and nervous system manifestations?",
+            "All choices are correct?"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 112,
+        "question": "DM is a 62 year old man who has had poorly controlled hypertension for the past 10 years, and now presents with signs of ankle edema, a low GFR and a serum creatinine of 2.5 mg/dL. The most effective drug for producing a diuresis and fall in blood pressure in DM is:",
+        "options": [
+            "Amlodipine",
+            "Furosemide",
+            "Hydrochlorothiazide",
+            "Losartan",
+            "Ramipril"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 113,
+        "question": "A drug with modest antihypertensive effects that is often reserved for use in patients that develop hypokalemia in response to taking another more potent diuretic.",
+        "options": [
+            "Ethacrynic acid",
+            "Furosemide",
+            "Hydrochlorothiazide",
+            "Indapamide",
+            "Triamteren"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 114,
+        "question": "Reduces mortality by ~30% in patients with heart failure & LV dysfunction that develops after a myocardial infarction.",
+        "options": [
+            "Amlodipine",
+            "Amilioride",
+            "Furosemide",
+            "Mannitol",
+            "Spironolactone"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 115,
+        "question": "Your 60 year old male hypertensive patient who had an MI a year ago is now showing signs of CHF. You therefore add spironolactone to his drug regimen. What side effect should you warn him about?",
+        "options": [
+            "Gynecomastia",
+            "Hypokalemia",
+            "Lupus",
+            "Ototoxicity",
+            "Uricemia"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 116,
+        "question": "A diuretic used for treatment of hypertension & heart failure that can decrease glucose tolerance, produce hypokalemia (in high doses), aggrevate gout by interfering with uric acid secretion, and produce a small rise in LDL.",
+        "options": [
+            "Amiloride",
+            "Furosemide",
+            "Hydrochlorothiazide",
+            "Mannitol"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 117,
+        "question": "A 22 year old medical student has presented to his GP because he is concerned that his urine is dark: he’s worried that he has a urine infection. He has also had lower abdominal pain and non-specific joint pain. He presented yesterday with a sore throat and headache. On urine dip you note microscopic haematuria, alongside proteinuria. What investigation would be diagnostic for the cause of his presentation?",
+        "options": [
+            "Renal ultrasound",
+            "Urine protein: creatinine ration",
+            "Antiglomerular basement membrane antibodies",
+            "Renal biopsy",
+            "cANCA"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 118,
+        "question": "On the surgical ward, a 74 year old man has had a successful trial without catheter following a cholecystectomy. The nurse covering his bay has come to you to let you know that she had sent off a catheter specimen of urine yesterday, before the trial without catheter, which has come back positive for E. Coli. The patient himself has had no complaints of dysuria, urinary frequency or haematuria. He is apyrexial and oriented in place and time. What is the most appropriate action to take?",
+        "options": [
+            "Treat with trimethoprim",
+            "Treat with nitrofurantoin",
+            "Treat with fosfomycin",
+            "Contact microbiology for advice",
+            "Take no action"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 119,
+        "question": "An 88 year old man has been on the general medical ward for two weeks. Today he is complaining of bone pain. He has an extensive past medical history, including COPD, diabetes and hypertension. His most recent U&Es have come back as: creatinine 199 (normal 60- 120), urea 17 (normal 2.5-6.5), chloride 177 (95-110). This has been a slow progression. His eGFR is 13. His other bloods include: corrected calcium 2.01 (normal 2.25-2.5 mmol/L), Calcitriol 25 (normal >50), Phosphate 2.2 (normal 0.8-1.4), PTH 70 (normal 10-55). Which of the following processes is causing the patient’s abnormal bloods, and therefore bone pain?",
+        "options": [
+            "Reduced renal excretion of phosphate",
+            "Primary hyperparathyroidism",
+            "Poor dietary intake",
+            "Tumour Lysis Syndrome",
+            "Reduced renal conversion of Vitamin D into calcitriol"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 120,
+        "question": "A 4 year old boy has presented with sudden onset periorbital oedema, which has progressed to oedema across his entire body. He has been lethargic, with a poor appetite and his mum states that his urine has looked a bit ‘frothy’. On examination he has leukonychia. What is the most appropriate initial investigation for this presentation?",
+        "options": [
+            "Urine dipstick",
+            "Renal ultrasound",
+            "Renal biopsy",
+            "U&Es",
+            "Fasting glucose"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 121,
+        "question": "An 84 year old gentleman is seen on a medical ward round. He was admitted two weeks ago, ‘off legs’ with suspicion of a chest infection. This was treated successfully with antibiotics and he is close to discharge. He experienced a recurrence of longstanding shoulder pain two days ago, for which he was started on ibuprofen gel. You note that his U&Es, undertaken this morning are deranged. His creatinine is 185 (normal 60-120), which is an increase from 133 two days previously. He has only passed 100ml of urine in the past 24 hours, with zero urine output in the past 12 hours. He weighs 85kg. He had been clinically well until now, with a past medical history of COPD and osteoarthritis. He is apyrexial and is not tachycardic or tachypnoeic. What is the most likely cause of his Acute Kidney Injury?",
+        "options": [
+            "Sepsis",
+            "NSAIDs",
+            "Calculus",
+            "Glomerulonephritis",
+            "Pancreatitis"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 122,
+        "question": "Electrolyte balance in the body usually refers to the balance of ?",
+        "options": [
+            "Bases",
+            "Salts",
+            "Organic molecules",
+            "Acids"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 123,
+        "question": "Edema is the accumulation of fluid in the ?",
+        "options": [
+            "Interstitial space",
+            "Special fluid compartments",
+            "Plasma",
+            "Blood"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 124,
+        "question": "The most prevalent electrolyte in the extracellular fluid is ?",
+        "options": [
+            "Potassium",
+            "Calcium",
+            "Phosphate",
+            "Sodium"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 125,
+        "question": "The condition in which sodium level are too low is referred to as ?",
+        "options": [
+            "Hyponatremia",
+            "Hypokalemia",
+            "Aldosteronism",
+            "Hypernatremia"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 126,
+        "question": "Which patient is at most risk for fluid volume deficiency?",
+        "options": [
+            "A patient who has been vomiting and having diarrhea for 2 days",
+            "A patient with continuous nasogastric suction",
+            "A patient with an abdominal wound vac at intermittent suction",
+            "A patient who has been vomiting and having diarrhea for 2 days, A patient with continuous nasogastric suction, A patient with an abdominal wound vac at intermittent suction"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 127,
+        "question": "Which patient is at most risk for the hypomagnesemia ?",
+        "options": [
+            "A 55 year old chronic alcoholic",
+            "A 57 year old with hyperthyroidism",
+            "A patient reporting overuse of antacid and laxative",
+            "A 28 year old suffering from hypoglycemia"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 128,
+        "question": "All the following are important electrolyte in the body except?",
+        "options": [
+            "Potassium ion",
+            "Carbon ion",
+            "Chloride ion",
+            "Sodium ion"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 129,
+        "question": "Approximately one – third of the body water exist in the?",
+        "options": [
+            "Kidney and urinary bladder",
+            "Blood",
+            "Extracellular fluid compartment",
+            "Transcellular fluid compartment"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 130,
+        "question": "The intracellular fluid compartment refers to all the water found in ?",
+        "options": [
+            "The bones of the body",
+            "Area outside the body cell",
+            "Areas within the gastrointestinal tract",
+            "All cells of the body"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 131,
+        "question": "Which of the following is NOT an example of an electrolyte?",
+        "options": [
+            "Creatinine",
+            "Potassium",
+            "Magnesium",
+            "Calcium"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 132,
+        "question": "Intrarenal ARF may be recognized by a distinctive presentation of",
+        "options": [
+            "orthostatic hypotension.",
+            "edema of the extremities.",
+            "very high urine osmolality.",
+            "brownish, muddy appearance of urine."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 133,
+        "question": "Which of the following is not a typical symptom of kidney failure?",
+        "options": [
+            "Insomnia",
+            "Hallucinations",
+            "Itching",
+            "Restless legs",
+            "Nausea"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 134,
+        "question": "In a patient with diabetic nephropathy and proteinuria, which of the following is not associated with the rate of decline in GFR?",
+        "options": [
+            "Glycated haemoglobin (HbA1c) concentration",
+            "Mean arterial pressure",
+            "Serum bicarbonate",
+            "Serum total CO 2",
+            "Urinary angiotensinogen"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 135,
+        "question": "When should a patient be transferred to the multidisciplinary team to prepare them for dialysis?",
+        "options": [
+            "When the eGFR goes below 20 ml/min/1.73 m 2",
+            "When the patient develops symptoms of uraemia",
+            "When the eGFR goes below 10 ml/min/1.73 m 2",
+            "When the rate of decline in eGFR is greater than 10 ml/min/1.73 m 2 /year",
+            "When dialysis is likely to be needed within the next 12 months"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 136,
+        "question": "A 55-year-old male patient is admitted with a massive GI bleed. The patient is at risk for what type of acute kidney injury?",
+        "options": [
+            "Post-renal",
+            "Intra-renal",
+            "Pre-renal",
+            "Intrinsic renal"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 137,
+        "question": "Which of the following can cause a person to develop CKD?",
+        "options": [
+            "Chronic condition such as diabetes or hypertension",
+            "Taking medications as prescribed",
+            "Seeking medical treatment in a timely manner",
+            "Maintaining optimal blood sugar and blood pressure control"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 138,
+        "question": "What function of the kidneys is responsible for water homeostasis?",
+        "options": [
+            "Excretory",
+            "Metabolic",
+            "Endocrine",
+            "Digestive"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 139,
+        "question": "How frequently should subjective global assessments (SGAs) be completed on CKD patients?",
+        "options": [
+            "Monthly",
+            "Quarterly",
+            "Semiannually",
+            "Annually"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 140,
+        "question": "You are reviewing the latest lab results for a patient with stage 4 CKD with metabolic bone disease. He currently doesn’t take any type of phosphate binders, calcium supplements, or vitamin D therapy. His current lab results are phosphorus: 8 mg/dL; calcium: 9 mg/dL, andparathyroid hormone: 400 pg/mL. What course of treatment would you recommend?",
+        "options": [
+            "Initiate calcium supplementation",
+            "Initiate vitamin D3 supplement",
+            "Initiate vitamin D sterols, initiate phosphate binder therapy, and educate on dietary restrictions",
+            "Educate on restricting phosphorus in diet only"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 141,
+        "question": "You are reviewing the latest lab results for a patient with stage 4 CKD with metabolic bone disease. He currently doesn’t take any type of phosphate binders, calcium supplements, or vitamin D therapy. His current lab results are phosphorus: 8 mg/dL; calcium: 9 mg/dL, andparathyroid hormone: 400 pg/mL. What course of treatment would you recommend?",
+        "options": [
+            "Initiate calcium supplementation",
+            "Initiate vitamin D3 supplement",
+            "Initiate vitamin D sterols, initiate phosphate binder therapy, and educate on dietary restrictions",
+            "Educate on restricting phosphorus in diet only"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 142,
+        "question": "Definition of hyperparathyroidism?",
+        "options": [
+            "An acute or chronic hyper secretion of parathyroid hormone by parathyroid gland",
+            "An acute or chronic Hyposecretion of thyroid hormone by thyroid gland",
+            "An acute or chronic hyper secretion of calcitonin by thyroid hormone",
+            "A and B",
+            "A, B and C"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 143,
+        "question": "Hyperparathyroidism in pregnancy cause",
+        "options": [
+            "Intrauterine growth retardation,",
+            "low birth weight, preterm delivery,",
+            "intrauterine fetal demise, postpartum neonatal tetany,",
+            "permanent hypoparathyroidism",
+            "all about are correct"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 144,
+        "question": "Frequency of hyperparathyroidism",
+        "options": [
+            "Male more than 60 y o",
+            "Females more than 60 yo",
+            "Females more than male with sex ration 4:1",
+            "A, B and C",
+            "A and B"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 145,
+        "question": "Risks factors of hyperparathyroidism",
+        "options": [
+            "Age: >50 years",
+            "Female",
+            "Chronic lithium therapy",
+            "History of neck irradiation",
+            "All about are crrect"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 146,
+        "question": "Etiology of hyperparathyroidism",
+        "options": [
+            "Primary hyperparathyroidism caused by diseases of parathyroid gland",
+            "Secondary hyperparathyroidism caused by Adaptation of parathyroid gland hyperplasia and hyperfunction",
+            "Tertiary hyperparathyroidism causes by Hyperplasia resulting in autonomous PTH oversecretion",
+            "A, B and C",
+            "A and b"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 147,
+        "question": "Secretion of parathyroid hormone controlled by",
+        "options": [
+            "Hypothalamus",
+            "Pituitary gland",
+            "Concentration of calcium in blood",
+            "A and B",
+            "A, B and C"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 148,
+        "question": "Antagonist of parathyroid hormone",
+        "options": [
+            "Thyroid hormone",
+            "Calcitonin",
+            "Erythropoietin",
+            "A and B",
+            "A, B and C"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 149,
+        "question": "Parathyroid hormone secreted by",
+        "options": [
+            "Chief cell",
+            "Oxyphil cell",
+            "Red blood cell",
+            "A, B and C",
+            "B and C"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 150,
+        "question": "Target organs of parathyroid hormone",
+        "options": [
+            "Bone",
+            "Small intestine",
+            "Renal tubule",
+            "A, B and C",
+            "A and B"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 151,
+        "question": "You must think to hyperparathyroidism in patient more than 60 y o who complains of:",
+        "options": [
+            "Painful bones,",
+            "renal stones,",
+            "abdominal groans,",
+            "psychic moans.",
+            "All about are correct"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 152,
+        "question": "Born pain in hyperparathyroidism causes by",
+        "options": [
+            "Reabsorption of calcium from bone to blood",
+            "Absorption of calcium from GI tract to blood",
+            "Reabsorption of calcium from kidney to blood",
+            "A, B and C",
+            "B and C"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 153,
+        "question": "Renal signs and symptoms of hyperparathyroidism",
+        "options": [
+            "Nephrolithiasis,",
+            "nephrocalcinosis,",
+            "reduced glomerular filtration rate,",
+            "thirst, polydipsia, polyuria",
+            "all about are correct"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 154,
+        "question": "GI Signs and symptoms of hyperparathyroidism",
+        "options": [
+            "Abdominal distress, gastroduodenal ulcer,",
+            "pancreatitis, pancreatic calcification,",
+            "constipation, vomiting, anorexia, weight loss",
+            "A, B and C",
+            "A and B"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 155,
+        "question": "Skeletal signs and symptoms of hyperparathyroidism",
+        "options": [
+            "Bone pain, cystic bone lesions,",
+            "skeletal demineralization,",
+            "spontaneous fracture, vertebral collapse,",
+            "osteoporosis",
+            "All about are correct"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 156,
+        "question": "Mental signs and symptoms of hyperparathyroidism",
+        "options": [
+            "Fatigue, apathy, anxiety,",
+            "depression,",
+            "psychosis",
+            "A, B and C",
+            "A and B"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 157,
+        "question": "The following statement of the neuron’s definition are correct ,except;",
+        "options": [
+            "Nerve cells and nerve fibers)",
+            "Electrically excitable cells in the nervous system that function to process and transmit information.`",
+            "Neurons, also known as nerve cells, send and receive signals from your brain.",
+            "The cell body not carries genetic information, maintains the neuron’s structure, and provides energy to drive activities."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 158,
+        "question": "The following statement of Peripheral neuropathy are correct except;",
+        "options": [
+            "Not damage disease, or no dysfunction of one or more nerves especially of the peripheral nervous system .",
+            "That is typically marked by burning or shooting pain, numbness, tingling, or muscle weakness or atrophy, is often degenerative, and is usually caused by injury,",
+            "Infection, disease, drugs, toxins, or vitamin deficiency"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 159,
+        "question": "The Following statement of the three basic function of CNS are correct except;",
+        "options": [
+            "Sensory Functions: Sensory receptors detect both internal and external stimuli.",
+            "Integrative Functions: CNS integrates sensory input and makes decisions regarding appropriate responses",
+            "Motor Functions: Response to integration decisions.",
+            "The central nervous system consists of only the brain."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 160,
+        "question": "Count The following statement of the 12 cranial nerve are correct except",
+        "options": [
+            "The olfactory nerve , the optic nerve , Oculomotor nerve (trochlear nerve , trigeminal nerve ,",
+            "Abducens nerve , facial nerve , vestibule-cochlear nerve ,",
+            "Glossopharyngeal nerve , Vagus nerve , accessory nerve , and the hypoglossal nerve .",
+            "Sympathetic and parasympathetic nerve."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 161,
+        "question": "The following statement of type of neuron are true except",
+        "options": [
+            "Unipolar",
+            "Bipolar",
+            "Multipolar",
+            "Pseudomultipolar"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 162,
+        "question": "The following statement of Myasthenia gravis -are true, except",
+        "options": [
+            "Auto-antibodies against Ach receptors",
+            "Weakness of cranial nerves and proximal muscles and palpebral.",
+            "NOT Response quickly to pyridostigmine, anticholinesterase",
+            "Long-term with immunosuppression: steroids, azathioprine, cyclosporine"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 163,
+        "question": "The following statement of Steroid myopathy are true except.",
+        "options": [
+            "Long-term steroid high dose, muscle weakness with wasting.",
+            "Serum CPK is normal and muscle biopsy shows type II fiber atrophy.",
+            "No Recovery."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 164,
+        "question": "The following statement about Hypokalemic-are true except",
+        "options": [
+            "Induced by heavy meals => more insulin, which induce K+ goes into the cells",
+            "Muscle membrane is hypopolarized => nerve stimulation fails to elicit a muscle action potential",
+            "Diarrhea profuse",
+            "Prolong fever"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 165,
+        "question": "The following statement of hyperkalemie are the most accurate true except .",
+        "options": [
+            "Rare, due to persistent channel opening during prolonged depolarization",
+            "Muscle weakness (usually last than an hour) comes on during period of rest after prolonged exercise",
+            "Abdominal infection no eat no drink and diarrhea."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 166,
+        "question": "The following statement of Polio are the most accurate true except",
+        "options": [
+            "Poliovirus (orofecal transmission)",
+            "Damage the motor neurons of the brain stem and the ventral horns of the spinal cord",
+            "Pain, weakness, paralysis, muscle atrophy",
+            "No Supportive therapy"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 167,
+        "question": "The following statement of Doll’s eyes maneuver are true except.",
+        "options": [
+            "Oculocephalic-reflex: Holding open the upper eyelids and turn the head quickly",
+            "Intact brainstem: eyes move in the opposite direction",
+            "Loss of doll’s eye movements in a comatose patient,",
+            "suggests no lesion of midbrain"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 168,
+        "question": "The following statement of Signs of Meningeal Irritation are true except",
+        "options": [
+            "Neck stiffness : patient can’t flex neck to touch chin to chest ,due to pain and spasm.",
+            "Brudzinski’s sign : examiner flexes sign neck of supine patient . Patient tries to reduce neck pain by flexing hip ,",
+            "Kernig’s sign : patient resists sign straightening knee when hip is flexed to 90 degrees , due to pain",
+            "Both led cant flexed"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 169,
+        "question": "The following statement of Babinski sign are true except",
+        "options": [
+            "Toes down(flexion¬)",
+            "Fanning of Toe",
+            "Extensor plantar respond"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 170,
+        "question": "The following statement of Decortication are true except",
+        "options": [
+            "Bilateral damage in hemispheres above the midbrain",
+            "Bacterial Meningitis",
+            "URTI due to virus infection."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 171,
+        "question": "The following statement of Decerebration are true except",
+        "options": [
+            "Damage to corticospinal tract in the midbrain, caudal diencephalon",
+            "Damage to the CNS",
+            "Bacterial Meningitis"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 172,
+        "question": "Intrarenal ARF may be recognized by a distinctive presentation of",
+        "options": [
+            "orthostatic hypotension.",
+            "edema of the extremities.",
+            "very high urine osmolality.",
+            "brownish, muddy appearance of urine."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 173,
+        "question": "Which of the following is not a typical symptom of kidney failure?",
+        "options": [
+            "Insomnia",
+            "Hallucinations",
+            "Itching",
+            "Restless legs",
+            "Nausea"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 174,
+        "question": "In a patient with diabetic nephropathy and proteinuria, which of the following is not associated with the rate of decline in GFR?",
+        "options": [
+            "Glycated haemoglobin (HbA1c) concentration",
+            "Mean arterial pressure",
+            "Serum bicarbonate",
+            "Serum total CO 2",
+            "Urinary angiotensinogen"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 175,
+        "question": "When should a patient be transferred to the multidisciplinary team to prepare them for dialysis?",
+        "options": [
+            "When the eGFR goes below 20 ml/min/1.73 m 2",
+            "When the patient develops symptoms of uraemia",
+            "When the eGFR goes below 10 ml/min/1.73 m 2",
+            "When the rate of decline in eGFR is greater than 10 ml/min/1.73 m 2 /year",
+            "When dialysis is likely to be needed within the next 12 months"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 176,
+        "question": "A 55-year-old male patient is admitted with a massive GI bleed. The patient is at risk for what type of acute kidney injury?",
+        "options": [
+            "Post-renal",
+            "Intra-renal",
+            "Pre-renal",
+            "Intrinsic renal"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 177,
+        "question": "Which of the following can cause a person to develop CKD?",
+        "options": [
+            "Chronic condition such as diabetes or hypertension",
+            "Taking medications as prescribed",
+            "Seeking medical treatment in a timely manner",
+            "Maintaining optimal blood sugar and blood pressure control"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 178,
+        "question": "What function of the kidneys is responsible for water homeostasis?",
+        "options": [
+            "Excretory",
+            "Metabolic",
+            "Endocrine",
+            "Digestive"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 179,
+        "question": "How frequently should subjective global assessments (SGAs) be completed on CKD patients?",
+        "options": [
+            "Monthly",
+            "Quarterly",
+            "Semiannually",
+            "Annually"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 180,
+        "question": "You are reviewing the latest lab results for a patient with stage 4 CKD with metabolic bone disease. He currently doesn’t take any type of phosphate binders, calcium supplements, or vitamin D therapy. His current lab results are phosphorus: 8 mg/dL; calcium: 9 mg/dL, and parathyroid hormone: 400 pg/mL. What course of treatment would you recommend?",
+        "options": [
+            "Initiate calcium supplementation",
+            "Initiate vitamin D3 supplement",
+            "Initiate vitamin D sterols, initiate phosphate binder therapy, and educate on dietary restrictions",
+            "Educate on restricting phosphorus in diet only"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 181,
+        "question": "You are reviewing the latest lab results for a patient with stage 4 CKD with metabolic bone disease. He currently doesn’t take any type of phosphate binders, calcium supplements, or vitamin D therapy. His current lab results are phosphorus: 8 mg/dL; calcium: 9 mg/dL, and parathyroid hormone: 400 pg/mL. What course of treatment would you recommend?",
+        "options": [
+            "Initiate calcium supplementation",
+            "Initiate vitamin D3 supplement",
+            "Initiate vitamin D sterols, initiate phosphate binder therapy, and educate on dietary restrictions",
+            "Educate on restricting phosphorus in diet only"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 182,
+        "question": "Choose the CORRECT one of following:",
+        "options": [
+            "The pleural space contains normally 0,3ml/kg body weight of pleural fluid.",
+            "The pleural space is the cavity where no fluid.",
+            "Transudate pleural effusion meaning > protein 30g/L.",
+            "Exudate pleural effusion meaning < protein 30g/L."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 183,
+        "question": "What is the definition of pleural effusion? Choose the CORRECT one of following:",
+        "options": [
+            "Pleural effusion tuberculosis causing to transudate pleural effusion.",
+            "An excessive accumulation of air within the pleural space.",
+            "An excessive accumulation of fluid within the pleural space. It occurs as a result of increased fluid formation and/or reduced fluid resorption.",
+            "All pleural effusion is cause by tuberculosis"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 184,
+        "question": "Pathophysiology of pleural effusion. Choose the CORRECT one of following:",
+        "options": [
+            "Increase in permeability is cause of transudate",
+            "Decrease in microvascular pressure",
+            "Decrease in plasma osmotic pressure is cause of transudate",
+            "All pleural effusion is cause by tuberculosis"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 185,
+        "question": "Choose the CORRECT one of following:",
+        "options": [
+            "Increases in permeability of blood vessels result from inflammation, infection, or malignancy, all common causes of pleural effusions.",
+            "Low albumin or protein concentration may be a cause of tuberculosis effusion.",
+            "Hypoproteinemia (due to hypoalbuminemia) will increase the plasma oncotic pressure.",
+            "Tuberculosis is a cause of transudate pleural effusion"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 186,
+        "question": "Symptoms of pleural effusion. Choose the WRONG one of following:",
+        "options": [
+            "Dyspnea, the severity of dyspnea is only loosely correlated with the size of the effusion.",
+            "Nonproductive cough, when changed position.",
+            "With or without fever, purulent pleural effusion.",
+            "Not pleuritic chest pain"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 187,
+        "question": "Physical examination of pleural effusion. Choose the WRONG one of following:",
+        "options": [
+            "Reduced tactile vocal fremitus,",
+            "Hyperresonance on percussion,",
+            "Shifting dullness, and",
+            "Diminished or absent breath sounds."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 188,
+        "question": "Choose the CORRECT one of following:",
+        "options": [
+            "Chest X-ray: Standard Posteroanterior and lateral chest radiography remains the most important technique for initial diagnosis of pleural effusion.",
+            "Chest X-ray: Standard Antero-posterior and lateral chest radiography remains the most important technique for initial diagnosis of pleural effusion.",
+            "Chest X-ray is not important technique for initial diagnosis of pleural effusion.",
+            "Chest X-ray is very sensitivity than pleural ultrasound."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 189,
+        "question": "Choose the CORRECT one of following:",
+        "options": [
+            "The Postero-Anterior (PA) chest x-ray is abnormal in the presence of about 50 ml of pleural fluid.",
+            "The Postero-Anterior (PA) chest x-ray is abnormal in the presence of about 200 ml of pleural fluid.",
+            "The Antero-posterior (AP) chest x-ray is abnormal in the presence of about 200 ml of pleural fluid.",
+            "No one is correct"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 190,
+        "question": "Choose the NOT CORRECT one of following:",
+        "options": [
+            "Ultrasound examination of the pleura is more sensitive than chest radiography at detecting the presence of pleural fluid and differentiating pleural fluid from lung consolidation in the critically-ill patient",
+            "Only 50ml of pleural fluid can produce detectable posterior costophrenic angle blunting on a lateral chest x-ray.",
+            "The Postero-Anterior (PA) chest x-ray is abnormal in the presence of about 200 ml of pleural fluid",
+            "Ultrasound examination is not use in pleural effusion."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 191,
+        "question": "Pleural fluid is an exudate if one or more of the following criteria. Choose the FALSE one of following:",
+        "options": [
+            "Pleural fluid protein divided by serum protein > 0.5",
+            "Pleural fluid LDH divided by serum LDH > 0.6",
+            "Pleural fluid LDH > 200 IU/L (>2/3 the upper limits of laboratory normal value for serum LDH).",
+            "Light criteria is non useful in pleural effusion."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 192,
+        "question": "Definition of Bronchiectasis is defined as:",
+        "options": [
+            "A reversible inflammation of the smaller airways, characterized by wheezing.",
+            "An acute dilation of the alveoli resulting from severe pneumonia.",
+            "An irreversible and abnormal dilation of the bronchial tree that produces chronic respiratory symptoms",
+            "A form of restrictive lung disease caused primarily by smoking.",
+            "The dilation of air spaces distal to the terminal bronchioles, known as emphysema."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 193,
+        "question": "Confirmatory Diagnostic Test. What is considered the confirmatory imaging test for Bronchiectasis, which uses higher specificity and sensitivity than conventional CT?",
+        "options": [
+            "Chest X-ray",
+            "Pulmonary Function Test (Spirometry)",
+            "High-resolution computed tomography (HRCT)",
+            "Bronchoscopy",
+            "Arterial Blood Gas (ABG)"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 194,
+        "question": "Most Common Congenital Cause. Which of the following is cited as the Most common congenital cause of bronchiectasis?",
+        "options": [
+            "Alpha-1 antitrypsin deficiency",
+            "Primary ciliary dyskinesia (PCD)",
+            "Common variable immunodeficiency",
+            "Cystic fibrosis (CF)",
+            "Kartagener syndrome"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 195,
+        "question": "Clinical Hallmark Symptom. What is the most characteristic and common clinical feature of bronchiectasis, occurring in over 90% of patients?",
+        "options": [
+            "Clubbing of nails",
+            "Haemoptysis",
+            "Pleuritic chest pain",
+            "Chronic productive cough with copious mucopurulent sputum",
+            "Severe shortness of breath (Dyspnea)"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 196,
+        "question": "Radiology Sign for Cylindrical Bronchiectasis. The radiological sign described as the Parallel tram track sign or Tramline appearance on a CT scan is characteristic of which pathological classification of bronchiectasis?",
+        "options": [
+            "Varicose",
+            "Saccular",
+            "Cystic",
+            "Cylindrical or Tubular",
+            "Honeycombing"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 197,
+        "question": "What is the definition of effusion pleural? Choose the false answer one of the following sentences:",
+        "options": [
+            "A collection of air within the pleural space between the lung (visceral pleura) and the chest wall (parietal pleura) that can lead to partial or complete pulmonary collapse.",
+            "An abnormal collection of air in the space between the thin layer of tissue that covers the lungs and the chest cavity. This can cause all or part of the lung to collapse.",
+            "An abnormal collection of fluid in the space between the thin layer of tissue that covers the lungs and the chest cavity. This can cause all or part of the lung to collapse."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 198,
+        "question": "Etiology (Transudative Mechanism). Transudative pleural effusions are primarily caused by which pathophysiological mechanism?",
+        "options": [
+            "Direct inflammation and infection of the pleura.",
+            "Impaired lymphatic drainage from the pleural space.",
+            "Increased capillary permeability due to inflammatory mediators.",
+            "Imbalance of Starling forces (increased hydrostatic pressure or decreased oncotic pressure).",
+            "Rupture of a subpleural bleb or bulla."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 199,
+        "question": "Etiology (Specific Transudate Cause). Which condition below is least likely to cause a transudative pleural effusion?",
+        "options": [
+            "Congestive Heart Failure (CHF).",
+            "Nephrotic Syndrome.",
+            "Severe Hypoalbuminemia (from liver failure).",
+            "Tuberculosis (TB) pleuritis.",
+            "Peritoneal dialysis."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 200,
+        "question": "Etiology (Exudate Cause). Which condition is the most common non-infectious, malignant cause of an exudative pleural effusion?",
+        "options": [
+            "Rheumatoid arthritis.",
+            "Metastatic carcinoma (e.g., lung, breast).",
+            "Pulmonary embolism.",
+            "Dressler syndrome (Post-cardiac injury syndrome).",
+            "Pancreatitis."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 201,
+        "question": "Clinical Features (Most Common Symptom). What is the most frequent and characteristic symptom associated with a developing pleural effusion, especially as it becomes large?",
+        "options": [
+            "Chronic productive cough.",
+            "Sudden-onset sharp pleuritic chest pain.",
+            "Haemoptysis.",
+            "High-grade fever and chills.",
+            "Dyspnea (shortness of breath)."
+        ],
+        "answer": 4
+    }
+],
 
 
 
@@ -18878,7 +21155,1184 @@ MedicineNew: [],
   ],
 
 
- GynecoNew: [],
+ GynecoNew: [
+    {
+        "id": 1,
+        "question": "Uterine inversion means",
+        "options": [
+            "uterine inversion either partial or complete that usually occurs in the second stage of labour",
+            "uterine prolapse",
+            "uterine fibroid",
+            "cystocele",
+            "genital prolapse"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 2,
+        "question": "Causes of uterine inversion",
+        "options": [
+            "placenta previa",
+            "short umbilical cord",
+            "placenta abruption",
+            "threatened premature labor",
+            "premature rupture of membranes"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 3,
+        "question": "Causes of uterine inversion",
+        "options": [
+            "placenta previa",
+            "placenta abruption",
+            "excessive traction on the umbilical cord",
+            "threatened premature labor",
+            "premature rupture of membranes"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 4,
+        "question": "Causes of uterine inversion",
+        "options": [
+            "placenta previa",
+            "placenta abruption",
+            "threatened premature labor",
+            "excessive fundal pressure",
+            "premature rupture of membranes"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 5,
+        "question": "Causes of uterine inversion",
+        "options": [
+            "placenta previa",
+            "placenta abruption",
+            "threatened premature labor",
+            "premature rupture of membranes",
+            "fundal implantation of the placenta"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 6,
+        "question": "Causes of uterine inversion",
+        "options": [
+            "rapide or long labour",
+            "placenta previa",
+            "placenta abruption",
+            "threatened premature labor",
+            "premature rupture of membranes"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 7,
+        "question": "Causes of uterine inversion",
+        "options": [
+            "placenta previa",
+            "certain drugs such as magnesium sulphate",
+            "placenta abruption",
+            "threatened premature labor",
+            "premature rupture of membranes"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 8,
+        "question": "Symptom of uterine inversion",
+        "options": [
+            "vomiting",
+            "nausea",
+            "post-partum haemorrhage",
+            "head ach",
+            "hypertension"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 9,
+        "question": "Symptom of uterine inversion",
+        "options": [
+            "vomiting",
+            "pain extreme",
+            "nausea",
+            "head ach",
+            "hypertension"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 10,
+        "question": "Symptom of uterine inversion",
+        "options": [
+            "sudden appearance of a vaginal mass",
+            "nausea",
+            "head ach",
+            "vomiting",
+            "hypertension"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 11,
+        "question": "The small part of fetal head is face and firm skull. The firm skull compose:",
+        "options": [
+            "two frontal, two parietal, two temporal, and one occipital",
+            "one frontal, two parietal, two temporal, and one occipital",
+            "two frontal, two parietal, two temporal, and two occipital",
+            "one frontal, two parietal, two temporal, and two occipital",
+            "two frontal, one parietal, two temporal, and two occipital"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 12,
+        "question": "How about the firm skull?",
+        "options": [
+            "The firm skull is hard and separated",
+            "The firm skull isn’t hard and separated",
+            "The firm skull is hard and isn’t separated",
+            "The firm skull isn’t hard and isn’t separated",
+            "The firm skull not separated"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 13,
+        "question": "Describe all suture of fetal head, one answer is wrong?",
+        "options": [
+            "The frontal suture is between two frontal bones.",
+            "The sagittal suture is between parietal bones",
+            "The two coronal suture is between frontal and parietal bones",
+            "The two lambdoid suture is between the posterior margins of the parietal bones and upper margin of the occipital bone.",
+            "Temporal suture can be felt in the living fetus."
+        ],
+        "answer": 4
+    },
+    {
+        "id": 14,
+        "question": "Where is fontanel anterior?",
+        "options": [
+            "Is lozenge-shaped space, located at the intersection sagittal suture and coronal sutures .",
+            "lozenge-shaped space, located at the intersection sagittal suture and lumdoid sutures",
+            "Small triangular, located at the intersection sagittal suture and coronal sutures .",
+            "Cannot be felt during labor",
+            "Location of fontanel isn’t important"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 15,
+        "question": "Diameters of fetal head, the suboccipitobregmatic?",
+        "options": [
+            "8.0 cm",
+            "9.5 cm",
+            "10.5 cm",
+            "11.5 cm",
+            "12.5 cm"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 16,
+        "question": "Diameters of fetal head, the biparietal ?",
+        "options": [
+            "8.0 cm",
+            "9.5 cm",
+            "10.5 cm",
+            "11.5 cm",
+            "12.5 cm"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 17,
+        "question": "Diameters of fetal head, the bitemporal ?",
+        "options": [
+            "8.0 cm",
+            "9.5 cm",
+            "10.5 cm",
+            "11.5 cm",
+            "12.5 cm"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 18,
+        "question": "Diameters of fetal head, the occipitomental?",
+        "options": [
+            "8.0 cm",
+            "9.5 cm",
+            "10.5 cm",
+            "11.5 cm",
+            "12.5 cm"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 19,
+        "question": "Diameters of fetal head, the occipitofrontall ?",
+        "options": [
+            "8.0 cm",
+            "9.5 cm",
+            "10.5 cm",
+            "11.5 cm",
+            "12.5 cm"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 20,
+        "question": "The baby's neck can move like (one answer is wrong)?",
+        "options": [
+            "flexion",
+            "Extension",
+            "inclination lateral",
+            "Rotate 180 degrees",
+            "Rotate 380 degrees"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 21,
+        "question": "How is placenta accrete?",
+        "options": [
+            "Placenta adhesion in to uterine wall",
+            "Placenta adhesion on the cervix",
+            "Placenta adhesion in fundus uterine",
+            "Placenta adhesion in endometrium"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 22,
+        "question": "How is definition of Puerperium",
+        "options": [
+            "the period delivery of baby and placenta during 6-8weeks post –partum",
+            "The period 6weeks after abortion",
+            "The period 8weeks after caesarian section"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 23,
+        "question": "Where is the lochia original from?",
+        "options": [
+            "From cervix",
+            "From the implantation placenta",
+            "From the vaginal",
+            "From the cervical mucous, vaginal transudate and layer of decidua"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 24,
+        "question": "What is the Colostrum",
+        "options": [
+            "Colostrum is yellow or white fluid secreted by uterine",
+            "Colostrum is yellow milk secreted by gland mamaire",
+            "Colstrum is yellow milk secreted by breast after delivery baby and placenta"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 25,
+        "question": "How is post-partum hemorrhage?",
+        "options": [
+            "Is an excessive blood loose after delivery up 500ml",
+            "Is the blood loose up 500ml for delivery vaginal?",
+            "Is the hemorrhage up 1000ml?",
+            "Is an excessive blood loose up 500ml for delivery vaginal and d1000ml for Cesarean section."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 26,
+        "question": "What does Sign of clinic of retro-deviation uterine have?",
+        "options": [
+            "back pain",
+            "pelvic pain",
+            "Dysmenorrhea, pelvic pain and dyspareunia, back pain",
+            "Dyspareunia"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 27,
+        "question": "How is treatment of placenta accrete",
+        "options": [
+            "Cesarean section only",
+            "ligation of internal iliac arteries",
+            "Uterine artery embolization",
+            "Hysterectomy and blood transfusion and ligation of internal iliac arteries"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 28,
+        "question": "How sign of placenta is accrete?",
+        "options": [
+            "Hemorrhage during labor",
+            "HFR decrease",
+            "Manual removal will not succed",
+            "Antepartum hemorrhage and during delivery and manuel remove placenta not success"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 29,
+        "question": "Detail of etiology of placenta accrete",
+        "options": [
+            "Placenta Previa",
+            "Repeat curettage",
+            "Uterine fibroid",
+            "Caesarian section before and include all upper answer"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 30,
+        "question": "Count organs genital change after delivery",
+        "options": [
+            "Perineum",
+            "ovaries and vaginal",
+            "Uterus , ovaries, vaginal and perineum",
+            "Abdominal wall and breast"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 31,
+        "question": "definition?",
+        "options": [
+            "The pregnancy is developed outside of uterus cavity",
+            "The pregnancy is developed in the uterus cavity",
+            "Ectopic pregnancy is developed in the bladder",
+            "Ectopic pregnancy is developed in the stomach",
+            "Ectopic pregnancy is developed in the liver"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 32,
+        "question": "Location the most frequently of ectopic pregnancy",
+        "options": [
+            "peritoneal",
+            "ovarian",
+            "Tubal",
+            "cervix",
+            "Abdominal"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 33,
+        "question": "Location the most frequently of Tubal pregnancy is",
+        "options": [
+            "Ampullary",
+            "Isthmic",
+            "Fimbrial",
+            "Interstitial",
+            "Ovarian"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 34,
+        "question": "The complication of ectopic pregnancy are except one",
+        "options": [
+            "Tubal ruptured",
+            "tubal abortion",
+            "Large hemoperitoneum",
+            "hematocel encyst",
+            "Hydrocele"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 35,
+        "question": "Etiology of ectopic pregnancy? Except one?",
+        "options": [
+            "Salpingitis",
+            "Infection tubal",
+            "Previous operation on the tubal",
+            "Tumors extratubal or intratubal",
+            "Cystocel"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 36,
+        "question": "Symptoms and signs of ectopic pregnancy, what is the wrong anwser?",
+        "options": [
+            "Lower abdominal pain lateral site",
+            "The pains irradiate to thigh bone, lumbar, diaphragmatic, back, shoulder.",
+            "Vaginal spotting or bleeding",
+            "Shock",
+            "Vaginal discharge"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 37,
+        "question": "What is the result of culdocentesis (cul de sac puncture)",
+        "options": [
+            "Fluid contains white blood cell",
+            "Non clotting blood",
+            "Nothing",
+            "No fluid",
+            "Fluid and blood"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 38,
+        "question": "Indication operative of ectopic pregnancy, except one?",
+        "options": [
+            "Salpingectomy",
+            "Annexectomy",
+            "salpingostomy linear",
+            "Salpingectomy by coeliosurgery",
+            "Medical treatment"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 39,
+        "question": "Post term pregnancy we can call, except one",
+        "options": [
+            "Post term pregnancy",
+            "prolonged date",
+            "post mature",
+            "postdates",
+            "post partum"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 40,
+        "question": "Post term pregnancy will be cause of, except one",
+        "options": [
+            "fetal grow retardation",
+            "Fetal distress",
+            "Mortality prenatal",
+            "fetal death in uterus",
+            "fetal grow and development normal"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 41,
+        "question": "Amenorrhea",
+        "options": [
+            "the absence of menstrual bleeding",
+            "heavy menstrual bleeding",
+            "hypomenorrhia",
+            "menorrhagia",
+            "menometrorrhagia"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 42,
+        "question": "Primary amenorrhea",
+        "options": [
+            "the absence of menstrual bleeding in a woman who had been menstruating but later stops menstruating for three or more months",
+            "the absence of menstrual bleeding and secondary sexual characteristics (for example, breast development and pubic hair) in a girl by age 14 years",
+            "the absence of menstrual bleeding in a woman who had been menstruating but later stops menstruating for five or more months",
+            "the absence of menstrual bleeding in a woman who had been menstruating but later stops menstruating for seven or more months",
+            "the absence of menstrual bleeding in a woman who had been menstruating but later stops menstruating for one years or more months"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 43,
+        "question": "Secondary amenorrhea",
+        "options": [
+            "the absence of menstrual bleeding in a woman who had been menstruating but later stops menstruating for two or more months",
+            "the absence of menstrual bleeding in a woman who had been menstruating but later stops menstruating for three or more months",
+            "the absence of menstrual bleeding and secondary sexual characteristics (for example, breast development and pubic hair) in a girl by age 14 years",
+            "the absence of menstrual bleeding in a woman who had been menstruating but later stops menstruating for seven or more months",
+            "the absence of menstrual bleeding in a woman who had been menstruating but later stops menstruating for one years or more months"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 44,
+        "question": "Common causes of Asherman’s syndrome",
+        "options": [
+            "gonorrhea",
+            "chlamydia trachomatis",
+            "tuberculosis",
+            "trichomonas vaginalis",
+            "syphilis"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 45,
+        "question": "Causes of primary amenorrhea",
+        "options": [
+            "polycystic ovarian syndrome",
+            "hyperprolactinemia",
+            "imperforate hymen or transverse vaginal septum",
+            "Asherman’s syndrome",
+            "Premature ovarian failure"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 46,
+        "question": "Causes of primary amenorrhea",
+        "options": [
+            "polycystic ovarian syndrome",
+            "mullerian agenesis",
+            "Asherman’s syndrome",
+            "Premature ovarian failure",
+            "Hyperprolactinemia"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 47,
+        "question": "Dysmenorrhea",
+        "options": [
+            "experienced painful during sex intercourse",
+            "experienced painful menstrual cramps",
+            "menometrorrhagia",
+            "heavy menstrual bleeding",
+            "menometrorrhagia"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 48,
+        "question": "Primary dysmenorrhea",
+        "options": [
+            "menstrual pain that occurs around the time that menstrual periods",
+            "menstrual pain that develops later in women who have had normal periods",
+            "the absence of menstrual bleeding in a woman who had been menstruating but later stops menstruating for three or more months",
+            "the absence of menstrual bleeding and secondary sexual characteristics in a girl by age 14 years",
+            "experienced painful during sex intercourse"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 49,
+        "question": "Secondary dysmenorrhea",
+        "options": [
+            "menstrual pain that occurs around the time that menstrual periods",
+            "menstrual pain that develops later in women who have had normal periods",
+            "the absence of menstrual bleeding in a woman who had been menstruating but later stops menstruating for three or more months",
+            "the absence of menstrual bleeding and secondary sexual characteristics in a girl by age 14 years",
+            "experienced painful during sex intercourse"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 50,
+        "question": "Causes of secondary dysmenorrhea",
+        "options": [
+            "estrogen",
+            "progesterone",
+            "endometriosis",
+            "polycystic ovarian syndrome",
+            "cervicitis"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 51,
+        "question": "Which of the following is a functional ovarian cyst?",
+        "options": [
+            "Dermoid cyst",
+            "Corpus luteum cyst",
+            "Serous cystadenoma",
+            "Endometrioma"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 52,
+        "question": "Which ovarian tumor is most commonly benign and seen in young women?",
+        "options": [
+            "Serous cystadenocarcinoma",
+            "Dysgerminoma",
+            "Mature cystic teratoma (dermoid cyst)",
+            "Granulosa cell tumor"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 53,
+        "question": "A 45-year-old woman presents with abdominal bloating and weight loss. On exam, a fixed pelvic mass is noted. What tumor marker is most relevant for epithelial ovarian cancer?",
+        "options": [
+            "AFP",
+            "CA-125",
+            "hCG",
+            "CEA"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 54,
+        "question": "Which of the following is a germ cell tumor of the ovary?",
+        "options": [
+            "Fibroma",
+            "Serous cystadenoma",
+            "Dysgerminoma",
+            "Granulosa cell tumor"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 55,
+        "question": "What is uterine prolapse?",
+        "options": [
+            "Descent of the bladder into the vagina",
+            "Downward displacement of the uterus into or outside the vaginal canal",
+            "Protrusion of the rectum through the anal canal",
+            "Rotation of the uterus within the pelvic cavity"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 56,
+        "question": "Which of the following is NOT a known risk factor for uterine prolapse?",
+        "options": [
+            "Multiple vaginal deliveries",
+            "Menopause",
+            "Chronic cough",
+            "Nulliparity"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 57,
+        "question": "A common symptom of uterine prolapse is:",
+        "options": [
+            "Hematuria",
+            "Vaginal bleeding unrelated to menstruation",
+            "Sensation of pelvic pressure or “something coming down”",
+            "Severe abdominal pain"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 58,
+        "question": "Treatment options for uterine prolapse include all of the following EXCEPT:",
+        "options": [
+            "Vaginal pessary",
+            "Pelvic floor muscle training (Kegel exercises)",
+            "Chemotherapy",
+            "Surgical repair"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 59,
+        "question": "What is the primary purpose of a bimanual pelvic examination?",
+        "options": [
+            "To visualize the cervix",
+            "To detect breast lumps",
+            "To assess the size, shape, and mobility of the uterus and adnexa",
+            "To perform a Pap smear"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 60,
+        "question": "Which instrument is typically used to visualize the cervix during a pelvic exam?",
+        "options": [
+            "Tenaculum",
+            "Speculum",
+            "Sims retractor",
+            "Curette"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 61,
+        "question": "The most common site for endometriosis to be found is the:",
+        "options": [
+            "Uterine myometrium (adenomyosis)",
+            "Fallopian tubes",
+            "Ovary",
+            "Rectovaginal septum",
+            "Peritoneum of the bladder"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 62,
+        "question": "The classic triad of symptoms often associated with endometriosis includes:",
+        "options": [
+            "Menorrhagia, secondary amenorrhea, and dyspareunia",
+            "Dysmenorrhea (secondary), non-cyclical pelvic pain, and dyspareunia",
+            "Post-coital bleeding, intermenstrual bleeding, and dysuria",
+            "Pelvic heaviness, urinary frequency, and constipation",
+            "Primary dysmenorrhea, infertility, and chronic back pain"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 63,
+        "question": "The definitive diagnosis of endometriosis is typically made by:",
+        "options": [
+            "Transvaginal ultrasound (TVUS)",
+            "MRI of the pelvis",
+            "CA-125 blood test",
+            "Laparoscopy with biopsy",
+            "Detailed history and clinical examination"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 64,
+        "question": "A common medical treatment for endometriosis aimed at creating a \"pseudo-menopause\" state is the use of:",
+        "options": [
+            "Combined Oral Contraceptive Pills (COCPs)",
+            "Progestins (e.g., Dienogest)",
+            "Gonadotropin-Releasing Hormone (GnRH) agonists (e.g., Leuprolide)",
+            "Non-Steroidal Anti-Inflammatory Drugs (NSAIDs)",
+            "Danazol"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 65,
+        "question": "Endometriosis is characterized by the presence of endometrial tissue (glands and stroma) outside the uterus. Which theory best explains its presence in the ovaries and pelvic peritoneum?",
+        "options": [
+            "Lymphatic spread theory",
+            "Coelomic metaplasia theory",
+            "Sampson's (Retrograde Menstruation) theory",
+            "Induction theory",
+            "Direct extension theory"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 66,
+        "question": "Which physical examination finding is highly suggestive of pelvic endometriosis?",
+        "options": [
+            "A non-tender, symmetrically enlarged uterus",
+            "Tender nodularity in the posterior fornix and uterosacral ligaments",
+            "A mobile, small, and non-tender cervix",
+            "Painless, bilateral adnexal masses",
+            "Bluish discoloration of the vagina"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 67,
+        "question": "Primary dysmenorrhea is typically caused by:",
+        "options": [
+            "Endometriosis",
+            "Uterine fibroids",
+            "Chronic Pelvic Inflammatory Disease (PID)",
+            "Excessive prostaglandin production in the endometrium",
+            "Pelvic congestion syndrome"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 68,
+        "question": "Secondary dysmenorrhea is characterized by painful menses that typically:",
+        "options": [
+            "Starts within the first year of menarche",
+            "Develops later in life, often after years of pain-free cycles",
+            "Is relieved by NSAIDs alone",
+            "Is primarily associated with psychological stress",
+            "Only occurs in nulliparous women"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 69,
+        "question": "The first-line medical treatment for primary dysmenorrhea is usually:",
+        "options": [
+            "Combined oral contraceptives",
+            "Opioid analgesics",
+            "Non-Steroidal Anti-Inflammatory Drugs (NSAIDs)",
+            "GnRH agonists",
+            "Progestins"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 70,
+        "question": "Chronic pelvic pain is defined as non-cyclical pain lasting for at least:",
+        "options": [
+            "1 month",
+            "3 months",
+            "6 months",
+            "9 months",
+            "12 months"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 71,
+        "question": "How many week of definition Post term pregnancy?",
+        "options": [
+            "38 weeks",
+            "39 weeks",
+            "40 weeks",
+            "41 weeks",
+            "42 weeks"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 72,
+        "question": "How many day of definition Post term pregnancy?",
+        "options": [
+            "260 days",
+            "270 days",
+            "280 days",
+            "290 days",
+            "294 days"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 73,
+        "question": "The diagnosis of post term pregnancy made by? except one",
+        "options": [
+            "Ask the date of LMP",
+            "Ask the length of cycle ( 35days or 25days)",
+            "date of ovulation",
+            "date of perception of fetal movement",
+            "date of delivery"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 74,
+        "question": "Sonography diagnosis of Post term pregnancy made by? Except one",
+        "options": [
+            "Volume amniotic fluid",
+            "Calcification of placenta",
+            "Thin placenta",
+            "All answer above are True",
+            "Fatal movement"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 75,
+        "question": "In normal physiology of pregnancy When the volume of amniotic fluid decrease?",
+        "options": [
+            "36 weeks",
+            "37 weeks",
+            "38 weeks",
+            "39 weeks",
+            "40 weeks"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 76,
+        "question": "When the placenta dysfunction?",
+        "options": [
+            "38 weeks",
+            "39 weeks",
+            "40 weeks",
+            "41 weeks",
+            "42 weeks"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 77,
+        "question": "Risks of post term pregnancy, except one?",
+        "options": [
+            "fetal grow normal",
+            "fetal stop grow",
+            "feta distress",
+            "fetal death in uterus",
+            "fetal death perinatal"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 78,
+        "question": "Delivery of fetal death in uterus",
+        "options": [
+            "No uterine contractility",
+            "Hyper contraction",
+            "Uterine contraction may be normal or deficiency",
+            "Premature rupture of membrane",
+            "Urine catheter"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 79,
+        "question": "Etiology of fetal death in uterus? except one",
+        "options": [
+            "Infections maternal",
+            "Post term pregnancy",
+            "Umbilical cord very short",
+            "All answer above are True",
+            "Umbilical cord very long"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 80,
+        "question": "Signs/Symtoms of Fetal death in uterus .what is the wrong one?",
+        "options": [
+            "Loss of fetal movement",
+            "Breast tenderness disappear",
+            "Morning sick disappear",
+            "Uteus bigger than date",
+            "Uterus smaller than date"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 81,
+        "question": "Mastalgia definite",
+        "options": [
+            "breast pain",
+            "infection of the tissue of the breast",
+            "painful collection of pus that forms in the breast",
+            "lumps composed of fibrous and glandular tissue",
+            "composed of tissue that feels lumpy"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 82,
+        "question": "Cycle mastalgia",
+        "options": [
+            "breast pain doesn't vary with the menstrual cycle or with hormonal changes",
+            "breast pain related to the hormonal variations associated with the menstrual cycle",
+            "breast pain felt in the breast but originates from another location",
+            "breast pain results from changes that occur in the milk ducts or milk glands",
+            "breast pain present all the time"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 83,
+        "question": "Extramammary mastalgia",
+        "options": [
+            "breast pain related to the hormonal variations associated with the menstrual cycle",
+            "often decreases or disappears with pregnancy or menopause",
+            "begin to have pain around the time of ovulation",
+            "breast pain felt in the breast but originates from another location",
+            "more likely to affect women in their 20s and 30s"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 84,
+        "question": "Mastitis definite",
+        "options": [
+            "breast pain",
+            "painful collection of pus that forms in the breast",
+            "breast pain felt in the breast but originates from another location",
+            "breast pain results from changes that occur in the milk ducts or milk glands",
+            "infection of the tissue of the breast"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 85,
+        "question": "Puerperal mastitis",
+        "options": [
+            "inflammation of the breast in connection with pregnancy, breastfeeding or weaning",
+            "breast pain related to the hormonal variations associated with the menstrual cycle",
+            "breast pain felt in the breast but originates from another location",
+            "painful collection of pus that forms in the breast",
+            "breast pain doesn't vary with the menstrual cycle or with hormonal changes"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 86,
+        "question": "Risk factors of puerperal mastitis",
+        "options": [
+            "nipple retraction",
+            "obesity",
+            "sore and cracked nipples",
+            "smoking",
+            "reproductive factors"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 87,
+        "question": "Risk factors of puerperal mastitis",
+        "options": [
+            "nipple retraction",
+            "obesity",
+            "smoking",
+            "breast engorgement",
+            "reproductive factors"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 88,
+        "question": "Complication of puerperal mastitis",
+        "options": [
+            "mastalgia",
+            "breast abscess",
+            "breast fibroadenoma",
+            "fibrocystic breast changes",
+            "breast cancer"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 89,
+        "question": "Risk factors of mammary duct ectasia",
+        "options": [
+            "nipple inversion",
+            "sore and cracked nipples",
+            "history of mastitis after a previous pregnancy",
+            "breast engorgement",
+            "blocked milk ducts"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 90,
+        "question": "Complication of mammary duct ectasia",
+        "options": [
+            "mastalgia",
+            "breast fibroadenoma",
+            "nipple discharge",
+            "fibrocystic breast changes",
+            "breast cancer"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 91,
+        "question": "Clinically, which of the following options isn’t related to the Sign/symptom of cervix cancer in pregnancy?",
+        "options": [
+            "Metrorrhagia",
+            "Vagina discharge, purulent",
+            "Vagina discharge foul-smelling",
+            "Anemia",
+            "Genital wart"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 92,
+        "question": "Clinically, which of the following options is related to the palpation of cervix cancer in pregnancy?",
+        "options": [
+            "touched bleeding",
+            "soft cervix",
+            "Small cervix",
+            "Cervix open"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 93,
+        "question": "Which of the following options is the bad idea related to influence of cervix cancer on pregnancy?",
+        "options": [
+            "Spontaneous abortion",
+            "preterm birth",
+            "fetal death after birth",
+            "Vaginal delivery is a good idea",
+            "Post-partum hemorrhage"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 94,
+        "question": "Which of the following options is the related to the complication of vaginal delivery with cervical cancer in pregnancy?",
+        "options": [
+            "Severe hemorrhage",
+            "Cervix closed",
+            "Premature rupture of membrane",
+            "Fetal death",
+            "Cord prolapse"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 95,
+        "question": "Which of the following options is related to the dangerous management of Cervical cancer in pregnancy (fetus mature)?",
+        "options": [
+            "Caesarian section",
+            "Hysterectomy enlarges",
+            "Radiotherapy",
+            "Vaginal delivery",
+            "Curitherapy"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 96,
+        "question": "Which of the following options is related to the dangerous management of Cervical cancer with pregnancy (first trimmest)",
+        "options": [
+            "Evacuation the products of conception by hysterectomy",
+            "Hysterectomy with combine method",
+            "Manual vacuum aspiration",
+            "Hysterectomy enlarges",
+            "Hysterectomy with adnexectomy"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 97,
+        "question": "Which of the following options is related to the role of folic acid during pregnancy?",
+        "options": [
+            "develop white blood cell",
+            "develop red blood cell",
+            "develop platelet",
+            "develop hormone",
+            "Develop progesterone l"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 98,
+        "question": "Which of the following options is related to the definition of anemia in Pregnancy?",
+        "options": [
+            "Hematocrit < 20%, hemoglobin <8g/dl",
+            "Hematocrit < 25%, hemoglobin <9g/dl",
+            "Hematocrit < 30%, hemoglobin <10g/dl",
+            "Hematocrit > 30%, hemoglobin 8g/dl",
+            "Hematocrit > 33%, hemoglobin 9g/dl"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 99,
+        "question": "Clinically which of the following options is related to the sign symptom of anemia in Pregnancy with cause iron deficiency?",
+        "options": [
+            "fatigue and reduced exercise tolerance",
+            "No sign, symptom",
+            "physical activity is normal",
+            "Vomiting"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 100,
+        "question": "Which of the following options is related to the pregnancy women need iron?",
+        "options": [
+            "During pregnancy, especially during the second half of pregnancy.",
+            "Before pregnancy",
+            "During labor",
+            "Fetal distress",
+            "Puerperium period"
+        ],
+        "answer": 0
+    }
+],
   
 
   
@@ -21193,7 +24647,681 @@ MedicineNew: [],
     }
   ],
 
-PediatricNew: []
+PediatricNew: [
+    {
+        "id": 1,
+        "question": "Characteristics of DNA or RNA are often different. Statements below are correct, EXCEP:",
+        "options": [
+            "DNA is a double-stranded molecule",
+            "RNA is a single stranded molecule",
+            "DNA has 4 nitrogen bases: adenine, cytosine, guanine and thymine",
+            "RNA also has 4 nitrogen bases: adenine, cytosine, thymine and uracil."
+        ],
+        "answer": 3
+    },
+    {
+        "id": 2,
+        "question": "Some viruses are oncogenic and predispose to certain cancers. Viral infection below can cause cancers, EXCEPT:",
+        "options": [
+            "Epstein-Barr virus.",
+            "Papillomavirus",
+            "Mumps virus",
+            "Hepatitis B or C viruses"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 3,
+        "question": "Types of Viral Disorders: Categorizing viral infections by the organ system most commonly affected. Which organ is the most common infected?",
+        "options": [
+            "Respiratory system",
+            "Gastro-intestinal system",
+            "Central nervous system",
+            "Hepatic system",
+            "Muco-cutaneous system"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 4,
+        "question": "Human Herpesviruses: Of the more than 100 known herpesviruses, currently only #…..routine infect only humans ( called human herpesviruses).",
+        "options": [
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 5,
+        "question": "Human herpes virus 4 (HHV4) is also known as:",
+        "options": [
+            "Epstein-Barr virus",
+            "Cytomegalovirus",
+            "varicella-zoster virus"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 6,
+        "question": "Herpes whitlow is HSV infect of the",
+        "options": [
+            "Eye",
+            "Mouth",
+            "Fingers",
+            "Ear",
+            "Lip"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 7,
+        "question": "The most common site of herpes labialis is",
+        "options": [
+            "Eye",
+            "Abdomen",
+            "Fingers",
+            "Ear or Chin",
+            "Lip"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 8,
+        "question": "Treatment For gingivostomatitis due to HSV:",
+        "options": [
+            "Oral acyclovir (10 mg/kg/dose 4 times a day PO for 7 days)",
+            "Oral acyclovir (15 mg/kg/dose 5 times a day PO for 7 days)",
+            "Oral acyclovir (25 mg/kg/dose 5 times a day PO for 7 days)",
+            "Oral acyclovir (35 mg/kg/dose 3 times a day PO for 10 days)"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 9,
+        "question": "The hallmarks of common HSV infections are:",
+        "options": [
+            "skin vesicles and shallow ulcers.",
+            "skin petechia and purpura manifestation",
+            "skin rash and itching",
+            "exanthematous"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 10,
+        "question": "Varicella-zoster virus (VZV) causes primary, latent, and recurrent infections. All the following statements are true EXCEPT",
+        "options": [
+            "Varicella is a serious disease in young infants",
+            "Within households, transmission of VZV at a rate of 65-85%",
+            "Herpes zoster is very rare in healthy children younger than 15 y of age",
+            "Herpes zoster is more common in winter"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 11,
+        "question": "ប្រភពថាមពលដ៏ចំបងសម្រាប់រាងកាយគឺ៖",
+        "options": [
+            "ទឹក",
+            "ប្រូតេអ៊ីន",
+            "កាបូអ៊ីដ្រាត",
+            "វីតាមីន"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 12,
+        "question": "សារធាតុចិញ្ចឹមណាដែលផ្តល់ថាមពលច្រើនជាងគេក្នុងមនុស្ស?",
+        "options": [
+            "វីតាមីន",
+            "កាបូអ៊ីដ្រាត",
+            "ប្រូតេអ៊ីន",
+            "លីពីត"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 13,
+        "question": "ជាតិខ្លាញ់ផ្តល់ថាមពលក្នុងកម្រិត៖",
+        "options": [
+            "4 kcal/g",
+            "5 kcal/g",
+            "7 kcal/g",
+            "9 kcal/g"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 14,
+        "question": "កាបូអ៊ីដ្រាតផ្តល់ថាមពលក្នុងកម្រិត៖",
+        "options": [
+            "4 kcal/g",
+            "5 kcal/g",
+            "7 kcal/g",
+            "9 kcal/g"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 15,
+        "question": "ក្មេងស្រីអាយុ ១៥ ឆ្នាំ មានអាការៈអស់កម្លាំងខ្លាំង ពិនិត្យឃើញមានជាតិស្ករក្នុងឈាមទាប។ តើអាហារណាដែលអាចជួយឡើងថាមពលបានរហ័ស?",
+        "options": [
+            "ដំឡូងចំហុយ",
+            "ទឹកផ្លែឈើផ្អែម",
+            "សាច់មាន់អាំង",
+            "ស៊ុតចំហុយ"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 16,
+        "question": "ទារកទើបនឹងកើតត្រូវការទឹកដោះម្តាយជាប្រភពប្រូតេអ៊ីនដែលល្អបំផុត ព្រោះ:",
+        "options": [
+            "មានខ្លាញ់ច្រើន និងប្រព័ន្ធការពារ",
+            "មានស្ករច្រើន និងប្រព័ន្ធការពារ",
+            "មានអាស៊ីតអាមីនេសមស្របនិងប្រព័ន្ធការពារ",
+            "មានវីតាមីនច្រើន និងប្រព័ន្ធការពារ"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 17,
+        "question": "ទារកអាយុក្រោម ៦ ខែត្រូវទទួលទានអាហារដូចម្តេចសម្រាប់ការលូតលាស់ និងអភិវឌ្ឍន៍?",
+        "options": [
+            "ទឹកដោះម្តាយ",
+            "ទឹកដោះសិប្បនិម្មិត",
+            "ទឹកសណ្តែកសៀង",
+            "ទឹកដោះគោស្រស់"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 18,
+        "question": "តើអ្វីជាការណែនាំសម្រាប់អាហាររបស់ទារកអាយុ ៦–១២ ខែ?",
+        "options": [
+            "ទឹកដោះម្តាយ + អាហាររឹង",
+            "អាហាររឹងតែប៉ុណ្ណោះ",
+            "ទឹកដោះម្តាយតែប៉ុណ្ណោះ",
+            "ទឹកដោះគោតែប៉ុណ្ណោះ"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 19,
+        "question": "ទារកអាយុ ៩ ខែ ត្រូវទទួលបរិមាណអាហាររឹងប៉ុន្មានដងក្នុងមួយថ្ងៃ?",
+        "options": [
+            "១ ទៅ ២ ដង",
+            "២ ទៅ ៣ ដង",
+            "៣ ទៅ ៤ ដង",
+            "៤ ទៅ ៥ ដង"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 20,
+        "question": "នៅអាយុប៉ុន្មានទារកត្រូវចាប់ផ្តើមទទួលអាហាររឹង?",
+        "options": [
+            "៤-៦ ខែ",
+            "៦-៨ ខែ",
+            "៧-៩ ខែ",
+            "១២ ខែ"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 21,
+        "question": "A patient with serology positive in the disease it is",
+        "options": [
+            "Diagnosis",
+            "Clinical diagnosis",
+            "Laboratory diagnosis",
+            "Confirmation diagnosis"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 22,
+        "question": "A patient suspected Dengue hemorrhagic fever with low platelet and Hemoconcentration is",
+        "options": [
+            "Diagnosis",
+            "Clinical diagnosis",
+            "Laboratory diagnosis",
+            "Confirmation diagnosis"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 23,
+        "question": "Diagnosis microbiology help to diagnose of",
+        "options": [
+            "Infectious disease",
+            "Non infectious disease",
+            "Metabolic disease",
+            "Malignancy disease"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 24,
+        "question": "A patient was found the organism in microscopic examination is",
+        "options": [
+            "Microbiology diagnosis",
+            "Laboratory diagnosis",
+            "Clinically diagnosis",
+            "Supportive diagnosis"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 25,
+        "question": "The additional role of microbiology diagnosis support",
+        "options": [
+            "Nosocomial infection",
+            "Antimicrobial susceptibility testing",
+            "Hospital infection prevention",
+            "a and b and c"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 26,
+        "question": "Clamydia trachomatis is the cause of",
+        "options": [
+            "Thracoma",
+            "Conjunctivitis",
+            "Trachoma and conjunctivitis",
+            "Cancer"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 27,
+        "question": "The vector responsible of trachoma is",
+        "options": [
+            "Mosquito",
+            "Flee",
+            "Pig",
+            "Birth"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 28,
+        "question": "Trachoma is starting from",
+        "options": [
+            "Purulent Conjunctivitis",
+            "Follicular conjunctivitis",
+            "Corneal ulceration",
+            "Viral conjunctivitis"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 29,
+        "question": "WHO diagnosis of trachoma is",
+        "options": [
+            "Clinically diagnosis",
+            "Confirmation diagnosis",
+            "Laboratory diagnosis",
+            "Microscopic diagnosis"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 30,
+        "question": "How many criteria of WHO for diagnosis Trachoma",
+        "options": [
+            "4",
+            "5",
+            "2",
+            "7"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 31,
+        "question": "All the cause is Transition begins before delivery except one:",
+        "options": [
+            "Maternal health",
+            "Premature",
+            "Gestational age",
+            "physical defects/anomalies"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 32,
+        "question": "The history Considerations for Newborns in Transition Period is, except one",
+        "options": [
+            "Maternal…Medications",
+            "Labor and Delivery",
+            "physical defects/anomalies",
+            "Resuscitation Measures"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 33,
+        "question": "Which one Surfactant synthesis and storage begins to occur",
+        "options": [
+            "Between 24-28 weeks",
+            "Between 20-23 weeks",
+            "Between 30-31 weeks",
+            "Between 34-37 weeks"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 34,
+        "question": "The Fetal Shunts is, Except one",
+        "options": [
+            "Ductus Venosus- hepatic system",
+            "Foramen Ovale- between right & left atrium",
+            "Ductus Arteriosus- vein connects pulmonary artery to descending aorta",
+            "Atrial septal defect"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 35,
+        "question": "Among answer is Characteristics of Newborn respirations except one",
+        "options": [
+            "40-60 rate",
+            "pH=7",
+            "shallow and irregular",
+            "nose breathers"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 36,
+        "question": "Which one don t Characteristics of Cardiac Function Heart rate of newborn",
+        "options": [
+            "120 to 160",
+            "100-120",
+            "when the newborn cries the heart rate may exceed 180",
+            "Murmurs are usually produced"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 37,
+        "question": "Which one is a temperature of newborn",
+        "options": [
+            "36.5-37.3c°.",
+            "34-36",
+            "34-35",
+            "33.3-35.5"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 38,
+        "question": "Common problem in transition is,except one:",
+        "options": [
+            "Birth Asphyxia",
+            "Infection",
+            "C. section",
+            "Metabolic Problems"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 39,
+        "question": "Term newborns normally pass meconium (dark green to black) like , except one",
+        "options": [
+            "within 8 to 24 hours of life",
+            "within 3 to 6hours of life",
+            "almost always by 48 hrs.",
+            "At birth"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 40,
+        "question": "Immunity against common viral infections such as measles is :",
+        "options": [
+            "may last 4 to 8 months",
+            "may last 2 to 3 months",
+            "may last 1 to 2 months",
+            "may last 9 to 11 months"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 41,
+        "question": "All is Nursing Plan and Implementation except one",
+        "options": [
+            "Maintenance of cardiopulmonary function",
+            "Maintenance of a neutral thermal environment",
+            "Phototherapy",
+            "Promotion of adequate hydration and nutrition"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 42,
+        "question": "At-risk indicators for Cardiopulmonary is except one:",
+        "options": [
+            "Pallor",
+            "Cyanosis",
+            "Vomiting",
+            "apnea."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 43,
+        "question": "Pallor may be an early sign",
+        "options": [
+            "of hemorrhage",
+            "of Anemia",
+            "of Congenital Heard Disease",
+            "of Cyanotic cardiopathy"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 44,
+        "question": "All are Discharge Planning and Preparation,excep one :",
+        "options": [
+            "Sleep and activity",
+            "General instructions for newborn care",
+            "Kangaroo Mother care",
+            "Newborn screening and immunization Program"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 45,
+        "question": "Which one risk factor for mother need resuscitation newborn",
+        "options": [
+            "Mother infection",
+            "Obesity of mother",
+            "C.section",
+            "Pneumonia mother"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 46,
+        "question": "Management of Meconium stained amniotic fluid is except",
+        "options": [
+            "Airway and ventilatory support",
+            "Circulatory support :Assure adequate perfusion",
+            "Intubation",
+            "Hypothermia prevention"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 47,
+        "question": "Physical development is except one",
+        "options": [
+            "changes in body size",
+            "functioning of body systems",
+            "Motor capacities motor capacities motor capacities",
+            "Interaction"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 48,
+        "question": "Which day is the prenatal development?",
+        "options": [
+            "13 days",
+            "14 days",
+            "16 days",
+            "20 days"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 49,
+        "question": "In prenatal development, By which week we see sexual differences ?",
+        "options": [
+            "7 weeks",
+            "6 weeks",
+            "8 weeks",
+            "5 weeks"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 50,
+        "question": "In prenatal development,By which week the embryo becomes a fetus and organs develop?",
+        "options": [
+            "8 weeks",
+            "9 weeks",
+            "10 weeks",
+            "11 weeks"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 51,
+        "question": "Most of the volume of normal human blood is composed of:",
+        "options": [
+            "plasma",
+            "red cells",
+            "platelets",
+            "hemoglobin",
+            "white cells"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 52,
+        "question": "Which of the following statements is true concerning human blood?",
+        "options": [
+            "The blood of all normal humans contains red and white cells, platelets, and plasma.",
+            "Some human populations normally lack the ability to produce plasma.",
+            "Proteins are not normal components of human blood.",
+            "All human has the same amount of blood.",
+            "All of blood elements are outside of blood vessels."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 53,
+        "question": "What is the primary purpose of a Complete Blood Count (CBC) test?",
+        "options": [
+            "To determine blood type and compatibility for a transfusion.",
+            "To assess kidney and liver function.",
+            "To evaluate the quantity and characteristics of red blood cells, white blood cells, and platelets.",
+            "To measure blood glucose and lipid levels.",
+            "To measure the concentration of electrolytes."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 54,
+        "question": "A patient had a complete blood count (CBC) with differential test ordered. You asses the white blood cell count results and know that this laboratory test will also assess the count of what other types of WBCs. Which are not the type of white blood cell.",
+        "options": [
+            "Neutrophils",
+            "Lymphocytes",
+            "Eosinophils",
+            "Erythrocytes",
+            "Basophils, Monocytes"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 55,
+        "question": "Which result demonstrates polycythemia?",
+        "options": [
+            "WBC (white blood cell) greater than the normal range for age",
+            "Platelets greater than the normal range for age",
+            "RBC (red blood cell) greater than the normal range for age",
+            "WBC less than the normal range for age",
+            "hemoglobin less than the normal range for age"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 56,
+        "question": "Which represents the average size of red blood cells on the CBC result.",
+        "options": [
+            "MCHC (Mean Corpuscular Hemoglobin Concentration)",
+            "MCH (Mean Corpuscular Hemoglobin)",
+            "RDW (Red Cell Distribution)",
+            "MCV (Mean Corpuscular Volume)",
+            "Erythrocyte"
+        ],
+        "answer": 3
+    },
+    {
+        "id": 57,
+        "question": "You’re assessing the red blood cell indices on the complete blood count (CBC). What part of the indices represents the concentration of Hgb on the RBC",
+        "options": [
+            "Hb",
+            "MCH",
+            "MCHC",
+            "RDW",
+            "MCV"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 58,
+        "question": "Which result in the complete blood count (CBC) reflects the protein found on the red blood cell that helps carry oxygen throughout the body?",
+        "options": [
+            "MCH",
+            "RDW",
+            "Hct",
+            "Erythrocyte",
+            "Hb"
+        ],
+        "answer": 4
+    },
+    {
+        "id": 59,
+        "question": "What is the amount of hemoglobin relative to the size of the red pack cell (hemoglobin concentration) per volume of blood",
+        "options": [
+            "MCHC",
+            "MCH",
+            "RDW",
+            "MCV",
+            "Hb"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 60,
+        "question": "What does an elevated Red Cell Distribution Width (RDW) on a CBC primarily indicate?",
+        "options": [
+            "Thrombocytosis (high platelet count)",
+            "Anisocytosis, meaning a wide variation in the size of the patient's red blood cells",
+            "The average lifespan of the red blood cell population",
+            "High blood viscosity",
+            "Polychromasia (variation in color/staining)"
+        ],
+        "answer": 1
+    }
+],
 
 
               
